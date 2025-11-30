@@ -1,0 +1,113 @@
+'use client'
+import type {ReactNode} from 'react'
+import Box from '@libs/components/atoms/Box'
+import styled from '@libs/styles/styled'
+import {memo, useMemo, useEffect, useState, useRef} from 'react'
+import BottomNavigation from '@libs/components/BottomNavigation'
+import {EXCLUDE_PATHS, PWA_BOTTOM_NAVIGATION} from './constants'
+import {usePathname} from 'next/navigation'
+import Navbar from '@libs/components/Navbar'
+import Button from '@libs/components/atoms/Button'
+import {TICKET_DETAIL} from '@/constants/routes'
+
+interface Props {
+  children: ReactNode
+}
+
+function PwaLayout({children}: Readonly<Props>) {
+  const pathname = usePathname()
+  const [showPopup, setShowPopup] = useState(false)
+  const deferredPrompt = useRef<any>(null)
+  const popupRef = useRef<HTMLDivElement>(null)
+
+  const checkValidation = useMemo(
+    () => !EXCLUDE_PATHS.includes(pathname),
+    [pathname]
+  )
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: any) => {
+      e.preventDefault()
+      deferredPrompt.current = e
+      setShowPopup(true)
+    }
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+
+    return () => {
+      window.removeEventListener(
+        'beforeinstallprompt',
+        handleBeforeInstallPrompt
+      )
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (popupRef.current && !popupRef.current.contains(e.target as Node)) {
+        setShowPopup(false)
+      }
+    }
+    if (showPopup) {
+      document.addEventListener('click', handleClickOutside)
+    }
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [showPopup])
+
+  const handleInstallClick = async () => {
+    if (!deferredPrompt.current) return
+    deferredPrompt.current.prompt()
+    setShowPopup(false)
+  }
+
+  return (
+    <Wrapper>
+      <link rel='manifest' href='/manifest.json' />
+      <PageWrapper>
+        {checkValidation && <Navbar />}
+        {children}
+
+        {showPopup && (
+          <PopupHint ref={popupRef}>
+            <Button onClick={handleInstallClick}>نصب اپلیکیشن</Button>
+          </PopupHint>
+        )}
+        {checkValidation &&
+          !pathname.startsWith(TICKET_DETAIL.path.replace('/:id', '')) && (
+            <BottomNavigation items={PWA_BOTTOM_NAVIGATION} />
+          )}
+      </PageWrapper>
+    </Wrapper>
+  )
+}
+
+const PopupHint = styled(Box)(({theme}) => ({
+  position: 'fixed',
+  top: theme.spacing(2),
+  left: '50%',
+  transform: 'translateX(-50%)',
+  backgroundColor: theme.palette.grey[300],
+  color: theme.palette.common.white,
+  padding: theme.spacing(1.5, 3),
+  borderRadius: theme.spacing(1),
+  boxShadow: theme.shadows[4],
+  zIndex: 9999,
+  cursor: 'default',
+}))
+
+const PageWrapper = styled(Box)(({theme}) => ({
+  width: 400,
+  display: 'flex',
+  flexDirection: 'column',
+  backgroundColor: theme.palette.common.white,
+  gap: theme.spacing(4),
+  minHeight: '100vh',
+  paddingBottom: 120,
+}))
+
+const Wrapper = styled(Box)(({theme}) => ({
+  display: 'flex',
+  justifyContent: 'center',
+  backgroundColor: theme.palette.grey[200],
+}))
+
+export default memo(PwaLayout)

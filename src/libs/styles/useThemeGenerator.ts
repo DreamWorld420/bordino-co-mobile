@@ -1,0 +1,57 @@
+import {useMemo} from 'react'
+import useThemeModeStore from '@libs/uiHooks/useThemeModeStore'
+import {createTheme} from '@mui/material/styles'
+import {type Theme} from '@libs/styles/styled'
+import useFontVariants from './fontVariants'
+import {BDN_PALETTE} from './colorPalette'
+
+interface Props {
+  mode?: 'light' | 'dark'
+  direction?: 'rtl' | 'ltr'
+}
+
+const useDynamicTheme = ({direction = 'rtl'}: Props = {}) => {
+  const {mode} = useThemeModeStore()
+  const defaultTheme = createTheme()
+  const {typographyVariants} = useFontVariants()
+
+  const theme = useMemo(() => {
+    return {
+      typography: {
+        fontFamily: 'shabnam,sans-serif',
+        ...typographyVariants,
+      },
+      bdn: {
+        grey: {
+          g50: '#F9FAFB',
+          g100: '#F3F4F6',
+          g200: '#E5E7EB',
+          g500: '#6B7280',
+          g700: '#374151',
+          g800: '#1F2937',
+        },
+      },
+      direction,
+      palette: {
+        mode,
+        ...BDN_PALETTE,
+        text: {
+          primary: '#111827',
+        },
+        blue: {
+          400: '#60A5FA',
+        },
+      },
+      shadows: [
+        'none',
+        '0px 1px 3px 0px rgba(16, 24, 40, 0.1)',
+        '0px 12px 16px -4px #10182814',
+        ...defaultTheme.shadows.slice(3),
+      ] as Theme['shadows'],
+    }
+  }, [typographyVariants, direction, mode, defaultTheme.shadows])
+
+  return theme
+}
+
+export default useDynamicTheme

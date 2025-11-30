@@ -1,0 +1,80 @@
+import styled from '@libs/styles/styled'
+import Box from '@libs/components/atoms/Box'
+import ImageBox from '@/libs/components/ImageBox'
+import Typography from '@libs/components/atoms/Typography'
+import IconButton from '@/libs/components/atoms/IconButton'
+import ArrowBackIo from '@/libs/components/icons/components/ArrowBackIo'
+import {memo, useCallback} from 'react'
+import TicketIconImage from '@/libs/components/IconMessage/TicketIconImage'
+import Chip from '@libs/components/atoms/Chip'
+
+interface Props {
+  image: string
+  title: string
+  date: string
+  dateLabel?: string
+  deprecated?: boolean
+  onAction: () => void
+  ticketCount: number
+}
+
+function LotteryCard({
+  date,
+  dateLabel = 'زمان برگزاری',
+  image,
+  title,
+  deprecated = false,
+  onAction,
+  ticketCount,
+}: Readonly<Props>) {
+  const renderStatus = useCallback(() => {
+    if (deprecated) {
+      return <Chip label={'برگزار شده'} />
+    }
+    if (ticketCount) {
+      return <TicketIconImage ticket={ticketCount} />
+    }
+    return null
+  }, [deprecated, ticketCount])
+
+  return (
+    <LotteryCardWrapper>
+      <ImageBox
+        src={image}
+        alt='Lottery-image'
+        width={64}
+        sx={{borderRadius: 1, border: `1px solid #B4ABAB`}}
+      />
+      <Box display={'flex'} flexDirection={'column'} gap={1} flexGrow={1}>
+        <DetailWrapper>
+          <Typography variant='14-regular' color='#2F2F2F'>
+            {title}
+          </Typography>
+          {renderStatus()}
+        </DetailWrapper>
+        <DetailWrapper>
+          <Typography variant='12-medium' color='#878686'>
+            {dateLabel + ' : '}
+            {date}
+          </Typography>
+          <IconButton onClick={onAction}>
+            <ArrowBackIo fontSize={'small'} />
+          </IconButton>
+        </DetailWrapper>
+      </Box>
+    </LotteryCardWrapper>
+  )
+}
+
+export default memo(LotteryCard)
+
+const LotteryCardWrapper = styled(Box)(({theme}) => ({
+  display: 'flex',
+  gap: theme.spacing(2),
+  alignItems: 'center',
+}))
+const DetailWrapper = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+}))

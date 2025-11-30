@@ -1,0 +1,29 @@
+export const AUTH_URLS = {
+  LOGIN: 'login/',
+  REGISTER: 'registration/',
+  RESEND_OTP: 'resend_otp/',
+  REFRESH_TOKEN: '/token/refresh/',
+}
+
+export const CUSTOMER_URLS = {
+  PROFILE: 'customer/profile/me',
+  CUSTOMER_REGISTER: 'customer/step/profile-setup/',
+  PROFILE_SETUP: 'customer/step/profile-setup/me/',
+  DAILY_USAGE_TIME: 'customer/step/daily-usage-time/me/',
+  USAGE_GOAL: 'customer/step/usage-goal/me/',
+  INTEREST_SELECTION: 'customer/step/interest-selection/me/',
+}
+
+export const WALLET = {
+  GET_WALLET_ID: 'wallet/',
+  GET_WALLETS_LIST: 'wallet/customer/:id/',
+  GET_TRANSACTIONS_LIST: 'wallet/transactions/ticket/',
+}
+
+export const LOTTERY = {
+  GET_LOTTERY_LIST: 'lotteries/',
+  GET_LOTTERY_DETAIL: 'lotteries/:id/',
+  GET_LOTTERY_TICKETS: 'lotteries/:id/tickets/me/',
+  BUY_TICKET: 'lotteries/ticket/',
+  GET_TICKET_DETAIL: 'lotteries/ticket/:id/',
+}

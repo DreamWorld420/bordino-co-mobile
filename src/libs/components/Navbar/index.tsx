@@ -5,8 +5,9 @@ import RemainingDayIconMessage from '@libs/components/IconMessage/RemainingDayIc
 import Avatar from '@libs/components/atoms/Avatar'
 import useUserStore from '@/libs/stores/userStore'
 import useGetCustomerProfile from '@/api/customer/hooks/useGetCustomerProfile'
-import {useEffect} from 'react'
+import {useEffect, useMemo} from 'react'
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
+import {FEMALE, MALE} from '@/constants/imagePaths'
 
 export default function Navbar() {
   const {setUser} = useUserStore()
@@ -23,9 +24,16 @@ export default function Navbar() {
         gender: data.result.gender || '',
         birthdate: data.result.birthdate || '',
         phoneNumber: data.result.phone_number || '',
+        image_url: data.result.image_url || '',
       })
     }
   }, [data?.result, setUser])
+
+  const imageSrc = useMemo(() => {
+    if (data?.result.image_url) return data?.result.image_url
+    if (data?.result.gender === 'M') return MALE
+    return FEMALE
+  }, [data?.result.image_url, data?.result.gender])
 
   if (!data?.result || !tokenWalletData) return null
 
@@ -38,7 +46,7 @@ export default function Navbar() {
         />
       </AppBarItemWrapper>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
-        <Avatar sx={{width: 32, height: 32}} />
+        <Avatar sx={{width: 32, height: 32}} src={imageSrc} />
       </AppBarItemWrapper>
     </AppBar>
   )

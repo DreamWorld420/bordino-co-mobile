@@ -12,7 +12,7 @@ export type RegistrationStepName = keyof typeof RegistrationStepEnum
 interface CustomerProfileResponse {
   id: string
   username: string
-  gender: string
+  gender: 'F' | 'M'
   birthdate: string
   registration_step: string
   consecutive_active_days: number
@@ -22,6 +22,7 @@ interface CustomerProfileResponse {
   signup_reasons: string[]
   favorite_categories: string[]
   phone_number: string
+  image_url: string
 }
 
 export type CustomerProfileApiData = ResponseApiData<CustomerProfileResponse>

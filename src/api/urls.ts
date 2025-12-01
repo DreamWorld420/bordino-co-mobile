@@ -12,6 +12,7 @@ export const CUSTOMER_URLS = {
   DAILY_USAGE_TIME: 'customer/step/daily-usage-time/me/',
   USAGE_GOAL: 'customer/step/usage-goal/me/',
   INTEREST_SELECTION: 'customer/step/interest-selection/me/',
+  PROFILE_IMAGE: 'customer/profile-image/me/',
 }
 
 export const WALLET = {
@@ -26,4 +27,5 @@ export const LOTTERY = {
   GET_LOTTERY_TICKETS: 'lotteries/:id/tickets/me/',
   BUY_TICKET: 'lotteries/ticket/',
   GET_TICKET_DETAIL: 'lotteries/ticket/:id/',
+  GET_LOTTERY_FULL_DETAIL: 'lotteries/:id/results/',
 }

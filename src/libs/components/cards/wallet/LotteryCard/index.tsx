@@ -15,7 +15,7 @@ interface Props {
   dateLabel?: string
   deprecated?: boolean
   onAction: () => void
-  ticketCount: number
+  ticketCount?: number
 }
 
 function LotteryCard({

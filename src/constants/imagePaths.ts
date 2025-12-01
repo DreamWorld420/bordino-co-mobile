@@ -58,5 +58,8 @@ export const TICKET = '/media/App/ticket.svg'
 export const TICKET_V2 = '/media/App/ticket_v2.svg'
 
 /////////////////////lottery
-export const QuestionIcon = '/media/App/lottery/question.svg'
-export const TicketDetail = '/media/App/lottery/ticketDetail/ticket-detail.svg'
+export const QUESTION_ICON = '/media/App/lottery/question.svg'
+export const TICKET_DETAIL = '/media/App/lottery/ticketDetail/ticket-detail.svg'
+export const FLYING_MONEY = '/media/App/lottery/lotteryDetail/flying-money.svg'
+export const DEFAULT_LOTTERY_BANNER_IMAGE =
+  '/media/App/lottery/lotteryDetail/default-lottery-image.svg'

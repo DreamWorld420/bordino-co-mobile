@@ -25,5 +25,9 @@ export default function useExtractLotteries() {
     return 0
   }, [activeLotteries?.end_date])
 
-  return {lotteryData, activeLotteries, remainingTime}
+  const notActiveLotteries = useMemo(() => {
+    return lotteryData.filter(lottery => lottery.status !== 'active')
+  }, [lotteryData])
+
+  return {lotteryData, activeLotteries, remainingTime, notActiveLotteries}
 }

@@ -8,7 +8,7 @@ import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
 import Link from '@/libs/components/Link'
 import Box from '@libs/components/atoms/Box'
 import styled from '@libs/styles/styled'
-import {QuestionIcon} from '@/constants/imagePaths'
+import {QUESTION_ICON} from '@/constants/imagePaths'
 import BigLotteryCountdown from '@/libs/components/common/BigLotteryCountdown'
 import BasicTabs from '@/libs/components/Tabs'
 import useLottery from './useLottery'
@@ -31,7 +31,7 @@ export default function Lottery() {
             <HomeIcon strokeColor='black' />
           </Link>
           <IconButton>
-            <ImageBox src={QuestionIcon} />
+            <ImageBox src={QUESTION_ICON} />
           </IconButton>
         </Box>
       </HeaderWrapper>

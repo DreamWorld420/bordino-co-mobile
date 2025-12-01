@@ -1,8 +1,6 @@
 'use client'
 import PwaAppLayout from '@/libs/components/layouts/PwaAppLayout'
-import React from 'react'
 import HeaderProfile from './HeaderProfile'
-import {MALE} from '@/constants/imagePaths'
 import TitleComponent from '@/libs/components/TitleComponent'
 import ProfileGroup from './ProfileGroup'
 import {
@@ -20,10 +18,10 @@ export default function Profile() {
   return (
     <PwaAppLayout sx={{gap: 3}}>
       <HeaderProfile
-        image={MALE}
+        profileImage={user.image_url}
+        gender={user.gender}
         name={user.username}
         phoneNumber={user.phoneNumber}
-        onEditProfile={() => alert('edit profile')}
       />
       <TitleComponent title='تنظیمات حساب'>
         <ProfileGroup items={ACCOUNT_SETTINGS_ITEMS} />

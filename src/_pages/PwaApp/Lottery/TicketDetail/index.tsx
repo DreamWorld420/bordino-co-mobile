@@ -10,7 +10,7 @@ import useGetTicketDetail from '@/api/lottery/hooks/useGetTIcketDetail'
 import Ball from '../components/Ball'
 import {Fragment, useCallback, useEffect, useMemo} from 'react'
 import Divider from '@/libs/components/atoms/Divider'
-import {TicketDetail as TicketDetailImage} from '@/constants/imagePaths'
+import {TICKET_DETAIL as TicketDetailImage} from '@/constants/imagePaths'
 import ImageBox from '@/libs/components/ImageBox'
 import Button from '@/libs/components/atoms/Button'
 import {BUY_TICKET, LOTTERY, MAIN_APP} from '@/constants/routes'
@@ -136,6 +136,7 @@ export default function TicketDetail() {
           alt='ticket-detail'
           width={250}
           height={210}
+          sx={{mx: 'auto'}}
         />
         <Button
           onClick={actionButtonOnClick}

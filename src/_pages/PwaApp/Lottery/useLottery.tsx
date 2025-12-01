@@ -1,7 +1,7 @@
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
 import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
-import {LotteryContentWrapper} from './styledComponents'
 import RenderActiveTickets from './components/RenderActiveTickets'
+import RenderPassLotteries from './components/RenderPassLotteries'
 
 export default function useLottery() {
   const {tokenWalletData} = useExtractWallets()
@@ -14,7 +14,7 @@ export default function useLottery() {
     },
     {
       label: 'قرعه‌کشی‌های قبلی',
-      content: <LotteryContentWrapper>قرعه‌کشی‌های قبلی</LotteryContentWrapper>,
+      content: <RenderPassLotteries />,
     },
   ]
 

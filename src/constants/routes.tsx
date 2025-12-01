@@ -73,6 +73,12 @@ export const BUY_TICKET = {
 
 export const TICKET_DETAIL = {
   title: 'جزئیات بلیط',
-  path: `${LOTTERY.path}/detail/:id`,
+  path: `${LOTTERY.path}/ticket-detail/:id`,
+  icon: '',
+}
+
+export const LOTTERY_DETAIL = {
+  title: 'جزئیات قرعه کشی',
+  path: `${LOTTERY.path}/lottery-detail/:id`,
   icon: '',
 }

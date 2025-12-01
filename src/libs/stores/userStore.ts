@@ -4,9 +4,10 @@ import {persist, createJSONStorage} from 'zustand/middleware'
 interface User {
   id: string
   username: string
-  gender: string
+  gender: 'F' | 'M'
   birthdate: string
   phoneNumber: string
+  image_url: string
 }
 
 interface UserState {

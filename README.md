@@ -3,7 +3,7 @@
 ## Quick Start
 
 ```shell
-git clone https://github.com/Lottery-System/Frontend.git
+git clone https://github.com/Bordino-co/Bordino_Frontend.git
 cd Frontend
 
 nvm use || nvm install

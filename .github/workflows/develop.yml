@@ -2,17 +2,17 @@ name: Bordino Frontend CICD Stage Server
 
 on:
   push:
-    branches: [stage]
+    branches: [develop]
   workflow_dispatch:
 
 env:
-  NEXT_PUBLIC_API_BASE_URL: http://194.5.188.36:8000/api/v1/
-  NEXT_PUBLIC_BORDINO_BASE_URL: https://bordino.co
+  NEXT_PUBLIC_API_BASE_URL: https://api.dev.bordino.co/api/v1/
+  NEXT_PUBLIC_BORDINO_BASE_URL: https://dev.bordino.co
 
 
 jobs:
   build:
-    runs-on: stage_frontend
+    runs-on: bordino-frontend-dev
 
     strategy:
       matrix:
@@ -45,13 +45,13 @@ jobs:
 
       - name: Prepare deployment directory
         run: |
-          DEPLOY_DIR="/home/$(whoami)/app/Frontend"
+          DEPLOY_DIR="/home/$(whoami)/Frontend/Bordino_Frontend"
           BACKUP_DIR="/home/$(whoami)/CI-CD/Frontend/backup"
           mkdir -p $DEPLOY_DIR $BACKUP_DIR
 
       - name: Backup current deployment if it exists
         run: |
-          DEPLOY_DIR="/home/$(whoami)/app/Frontend"
+          DEPLOY_DIR="/home/$(whoami)/Frontend/Bordino_Frontend"
           BACKUP_DIR="/home/$(whoami)/CI-CD/Frontend/backup"
           if [ -d "$DEPLOY_DIR" ]; then
             tar -cvf "$BACKUP_DIR/frontend-$(date +%m-%d-%Y_%H-%M-%S).tar" -C "$DEPLOY_DIR" .
@@ -59,11 +59,11 @@ jobs:
           fi
 
       - name: Delete old deployment files
-        run: rm -rf /home/$(whoami)/app/Frontend/*
+        run: rm -rf /home/$(whoami)/Frontend/Bordino_Frontend/*
 
       - name: Copy built files to the deployment directory
         run: |
-          DEPLOY_DIR="/home/$(whoami)/app/Frontend"
+          DEPLOY_DIR="/home/$(whoami)/Frontend/Bordino_Frontend"
           shopt -s dotglob
           cp -r .next "$DEPLOY_DIR"
           cp -r public "$DEPLOY_DIR"

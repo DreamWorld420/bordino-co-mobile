@@ -26,6 +26,8 @@ function PwaLayout({children}: Readonly<Props>) {
   )
 
   useEffect(() => {
+    if (typeof window === 'undefined') return
+
     const handleBeforeInstallPrompt = (e: any) => {
       e.preventDefault()
       deferredPrompt.current = e
@@ -42,6 +44,8 @@ function PwaLayout({children}: Readonly<Props>) {
   }, [])
 
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return
+
     const handleClickOutside = (e: MouseEvent) => {
       if (popupRef.current && !popupRef.current.contains(e.target as Node)) {
         setShowPopup(false)

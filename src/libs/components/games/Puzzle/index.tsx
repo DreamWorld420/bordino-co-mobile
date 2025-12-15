@@ -1,3 +1,4 @@
+'use client'
 import React, {memo} from 'react'
 import Box from '@libs/components/atoms/Box'
 import Grid2 from '@libs/components/atoms/Grid2'

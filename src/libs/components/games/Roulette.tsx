@@ -1,11 +1,15 @@
 'use client'
 import type {WheelDataType} from 'react-custom-roulette'
-import {Wheel} from 'react-custom-roulette'
 import Box from '@libs/components/atoms/Box'
 import {useCallback, useState} from 'react'
 import Typography from '@libs/components/atoms/Typography'
-import confetti from 'canvas-confetti'
 import Button from '@libs/components/atoms/Button'
+import dynamic from 'next/dynamic'
+
+const Wheel = dynamic(
+  () => import('react-custom-roulette').then(mod => mod.Wheel),
+  {ssr: false}
+)
 interface Props {
   items: WheelDataType[]
   onStopSpinning?: () => void
@@ -32,15 +36,18 @@ export default function LuckyWheel({
   }
 
   const handleWinner = useCallback(
-    (prize: string) => {
+    async (prize: string) => {
       setWinner(prize)
       setIsSpinning(false)
       if (prize !== 'پوچ') {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: {y: 0.6},
-        })
+        if (typeof window !== 'undefined') {
+          const confetti = (await import('canvas-confetti')).default
+          confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: {y: 0.6},
+          })
+        }
         handleWin?.(prize)
       }
     },

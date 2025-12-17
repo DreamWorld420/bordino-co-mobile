@@ -61,7 +61,7 @@ export default function Register() {
 
   return (
     <PwaOnBoardingPageLayout>
-      <ImageBox src={PANDA_AUTH} />
+      <ImageBox src={PANDA_AUTH} width={280} height={320} />
       <Box display={'flex'} flexDirection={'column'} gap={4}>
         <Box display={'flex'} flexDirection={'column'} gap={1.5}>
           <Typography variant={'20-bold'}>ورود | ثبت‌نام</Typography>

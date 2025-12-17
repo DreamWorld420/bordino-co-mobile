@@ -37,7 +37,11 @@ function MultiPictureChoiceFields<V extends FieldValues>({
   return (
     <Box display='flex' flexDirection='column' gap={2} mb={2}>
       <FormGroup
-        sx={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2}}
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: {xs: 1, sm: 2},
+        }}
       >
         {options.map(option => {
           const isSelected = value.includes(option.value)
@@ -59,7 +63,15 @@ function MultiPictureChoiceFields<V extends FieldValues>({
               }}
               onClick={() => handleCheckboxChange(option.value)}
             >
-              <ImageBox src={option.icon} />
+              <ImageBox
+                src={option.icon}
+                sx={{
+                  width: {xs: '86px', sm: '100px'},
+                  height: {xs: '80px', sm: '100px'},
+                  aspectRatio: '1 / 1',
+                  objectFit: 'cover',
+                }}
+              />
               <Checkbox
                 checked={isSelected}
                 onChange={() => handleCheckboxChange(option.value)}

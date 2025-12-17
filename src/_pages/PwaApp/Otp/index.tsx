@@ -109,7 +109,7 @@ export default function SendOtp() {
 
   return (
     <PwaOnBoardingPageLayout>
-      <ImageBox src={PANDA_AUTH} />
+      <ImageBox src={PANDA_AUTH} width={280} height={320} />
       <Wrapper>
         <ContentWrapper>
           <Box display='flex' flexDirection='column' gap={1.5}>
@@ -137,10 +137,10 @@ export default function SendOtp() {
               onChange={handleChangeOtp}
               numInputs={6}
               renderInput={props => <input {...props} />}
-              containerStyle={{gap: 14, flexDirection: 'row-reverse'}}
+              containerStyle={{gap: 12, flexDirection: 'row-reverse'}}
               inputStyle={{
-                width: 40,
-                height: 40,
+                width: 32,
+                height: 32,
                 fontSize: 14,
                 borderRadius: 12,
                 textAlign: 'center',

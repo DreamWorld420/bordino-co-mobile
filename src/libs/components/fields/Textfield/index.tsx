@@ -20,8 +20,9 @@ interface MultilineProps {
   minRows?: number
 }
 
-export interface TextFieldProps<V extends FieldValues>
-  extends FieldBaseProps<V> {
+export interface TextFieldProps<
+  V extends FieldValues,
+> extends FieldBaseProps<V> {
   required?: boolean
   inputType?: 'number' | 'string'
   maxLen?: number
@@ -98,37 +99,67 @@ export default function TextField<V extends FieldValues>(
     <Controller
       name={name}
       control={form.control}
-      render={({field}) => (
-        <MuiTextField
-          helperText={errorMessage}
-          error={hasError}
-          label={label}
-          onChange={e => handleChange(e, field)}
-          sx={sx}
-          disabled={disable}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          required={required}
-          multiline={Boolean(multilineProps)}
-          maxRows={multilineProps?.maxRows}
-          minRows={multilineProps?.minRows ?? 4}
-          slotProps={{
-            inputLabel: labelProps,
-            input: {
-              ...InputProps,
-              readOnly: disable,
-              endAdornment: minLen ? (
-                <Counter {...{form, name, length: minLen}} />
-              ) : null,
-            },
-            htmlInput: {
-              ...form.register(name),
-              ...(maxLen ? {maxLength: maxLen} : {}),
-            },
-          }}
-          fullWidth
-        />
-      )}
+      render={({field}) => {
+        const hasValue = Boolean(field.value)
+        return (
+          <MuiTextField
+            helperText={errorMessage}
+            error={hasError}
+            label={label}
+            onChange={e => handleChange(e, field)}
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                borderRadius: '12px',
+                '& fieldset': {
+                  border: '1px solid #ADADAD',
+                },
+                '&:hover fieldset': {
+                  border: '1px solid #ADADAD',
+                },
+                '&.Mui-focused fieldset': {
+                  border: hasValue ? '1px solid #1F2937' : '1px solid #1F2937',
+                },
+                '&.Mui-error fieldset': {
+                  border: '1px solid #E64056',
+                },
+                '&.Mui-error.Mui-focused fieldset': {
+                  border: '1px solid #E64056',
+                },
+                ...(hasValue && !hasError
+                  ? {
+                      '& fieldset': {
+                        border: '1px solid #1F2937',
+                      },
+                    }
+                  : {}),
+              },
+              ...sx,
+            }}
+            disabled={disable}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            required={required}
+            multiline={Boolean(multilineProps)}
+            maxRows={multilineProps?.maxRows}
+            minRows={multilineProps?.minRows ?? 4}
+            slotProps={{
+              inputLabel: labelProps,
+              input: {
+                ...InputProps,
+                readOnly: disable,
+                endAdornment: minLen ? (
+                  <Counter {...{form, name, length: minLen}} />
+                ) : null,
+              },
+              htmlInput: {
+                ...form.register(name),
+                ...(maxLen ? {maxLength: maxLen} : {}),
+              },
+            }}
+            fullWidth
+          />
+        )
+      }}
     />
   )
 }

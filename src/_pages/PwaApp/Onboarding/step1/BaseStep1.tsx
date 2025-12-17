@@ -54,13 +54,24 @@ export default function BaseStep1({
       />
       <Box display={'flex'} flexDirection={'column'} gap={1}>
         <Typography variant={'14-medium'}>جنسیت</Typography>
-        <Box display={'flex'} gap={3}>
+        <Box
+          display={'flex'}
+          gap={{xs: 1.5, sm: 3}}
+          sx={{
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
           <ImageBox
             src={FEMALE}
             sx={{
               cursor: 'pointer',
               border: selectedGender === 'F' ? '2px solid #E37D33' : 'none',
               borderRadius: '50%',
+              width: {xs: '120px', sm: '150px'},
+              height: {xs: '120px', sm: '150px'},
+              aspectRatio: '1 / 1',
+              objectFit: 'cover',
             }}
             onClick={onFemaleClick}
           />
@@ -70,6 +81,10 @@ export default function BaseStep1({
               cursor: 'pointer',
               border: selectedGender === 'M' ? '2px solid #E37D33' : 'none',
               borderRadius: '50%',
+              width: {xs: '120px', sm: '150px'},
+              height: {xs: '120px', sm: '150px'},
+              aspectRatio: '1 / 1',
+              objectFit: 'cover',
             }}
             onClick={onMaleClick}
           />

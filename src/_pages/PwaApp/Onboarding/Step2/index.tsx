@@ -58,7 +58,17 @@ export default function Step2({
           name='daily_usage_minutes'
           options={STEP2_OPTIONS}
         />
-        <ImageBox src={PANDA_UPDATE_INFO} />
+        <ImageBox
+          src={PANDA_UPDATE_INFO}
+          sx={{
+            width: {xs: '100%', sm: 'auto'},
+            maxWidth: {xs: '280px', sm: 'none'},
+            height: 'auto',
+            aspectRatio: 'auto',
+            alignSelf: 'center',
+            objectFit: 'contain',
+          }}
+        />
       </Box>
     </LinearStepper>
   )

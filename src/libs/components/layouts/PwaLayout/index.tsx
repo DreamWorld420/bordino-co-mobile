@@ -99,7 +99,8 @@ const PopupHint = styled(Box)(({theme}) => ({
 }))
 
 const PageWrapper = styled(Box)(({theme}) => ({
-  width: 400,
+  width: '100%',
+  minWidth: 320,
   display: 'flex',
   flexDirection: 'column',
   backgroundColor: theme.palette.common.white,

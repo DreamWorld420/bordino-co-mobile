@@ -70,7 +70,7 @@ function Stepper({steps, onComplete}: Readonly<Props>) {
         <ImageBox
           src={steps[activeStep].image}
           alt={steps[activeStep].title}
-          width={390}
+          width={280}
           height={320}
         />
         <Typography variant={'20-bold'}>{steps[activeStep].title}</Typography>

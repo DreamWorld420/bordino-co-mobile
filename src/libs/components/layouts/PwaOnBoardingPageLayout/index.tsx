@@ -17,4 +17,5 @@ const Wrapper = styled(Box)(({theme}) => ({
   height: '100vh',
   justifyContent: 'space-evenly',
   alignItems: 'center',
+  backgroundColor: '#E9EEF3',
 }))

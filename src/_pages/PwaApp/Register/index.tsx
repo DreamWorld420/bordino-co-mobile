@@ -11,7 +11,6 @@ import Link from '@/libs/components/Link'
 import {OTP, RULES} from '@/constants/routes'
 import type {registerFormValue} from './registerForm/validations'
 import {useRouter} from 'next/navigation'
-import PwaOnBoardingPageLayout from '@/libs/components/layouts/PwaOnBoardingPageLayout'
 import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
 import useResendOtp from '@/api/login/hooks/useResendOtp'
 import type {RegisterApiDataResponse} from '@/api/login/types/registerType'
@@ -60,9 +59,57 @@ export default function Register() {
   }, [form, submitHandler])
 
   return (
-    <PwaOnBoardingPageLayout>
-      <ImageBox src={PANDA_AUTH} width={280} height={320} />
-      <Box display={'flex'} flexDirection={'column'} gap={4}>
+    <Box
+      sx={{
+        position: 'relative',
+        width: '100%',
+        height: '100vh',
+        maxHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: '#E9EEF3',
+        overflow: 'hidden',
+      }}
+    >
+      <Box
+        sx={{
+          flex: '1 1 auto',
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingTop: {xs: 2, sm: 3},
+          paddingX: {xs: 2, sm: 3},
+          overflow: 'hidden',
+        }}
+      >
+        <ImageBox
+          src={PANDA_AUTH}
+          sx={{
+            width: {xs: '200px', sm: '280px'},
+            maxWidth: '100%',
+            aspectRatio: 'auto',
+            objectFit: 'contain',
+          }}
+        />
+      </Box>
+      <Box
+        sx={{
+          width: '100%',
+          flexShrink: 0,
+          backgroundColor: 'common.white',
+          padding: {xs: '20px 16px', sm: '24px 20px'},
+          borderRadius: {xs: '40px 40px 0 0', sm: '40px 60px 0 0'},
+          boxSizing: 'border-box',
+          boxShadow: '0px 2px 4px -1px #00000033, 0px 4px 5px 0px #00000024',
+          maxHeight: {xs: '50vh', sm: '55vh'},
+          overflowY: 'auto',
+        }}
+        display={'flex'}
+        flexDirection={'column'}
+        gap={{xs: 3, sm: 4}}
+      >
         <Box display={'flex'} flexDirection={'column'} gap={1.5}>
           <Typography variant={'20-bold'}>ورود | ثبت‌نام</Typography>
           <Typography variant={'16-regular'}>
@@ -70,7 +117,6 @@ export default function Register() {
           </Typography>
         </Box>
         <TextField
-          maxLen={10}
           name={'phone_number'}
           form={form}
           label='شماره همراه'
@@ -90,11 +136,11 @@ export default function Register() {
             ورود
           </LoadingButton>
           <Typography variant={'12-regular'}>
-            با ثبت‌نام در چنسی،
+            با ثبت‌نام در بوردینو،
             <Link href={RULES.path}>شرایط و قوانین</Link> را قبول میکنم!
           </Typography>
         </Box>
       </Box>
-    </PwaOnBoardingPageLayout>
+    </Box>
   )
 }

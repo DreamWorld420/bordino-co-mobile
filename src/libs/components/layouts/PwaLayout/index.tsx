@@ -106,7 +106,6 @@ const PageWrapper = styled(Box)(({theme}) => ({
   backgroundColor: theme.palette.common.white,
   gap: theme.spacing(4),
   minHeight: '100vh',
-  paddingBottom: 120,
 }))
 
 const Wrapper = styled(Box)(({theme}) => ({

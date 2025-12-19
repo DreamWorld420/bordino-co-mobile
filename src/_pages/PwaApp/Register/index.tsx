@@ -87,8 +87,9 @@ export default function Register() {
         <ImageBox
           src={PANDA_AUTH}
           sx={{
-            width: {xs: '200px', sm: '280px'},
+            width: {xs: '280px'},
             maxWidth: '100%',
+            height: 'auto',
             aspectRatio: 'auto',
             objectFit: 'contain',
           }}
@@ -99,29 +100,30 @@ export default function Register() {
           width: '100%',
           flexShrink: 0,
           backgroundColor: 'common.white',
-          padding: {xs: '20px 16px', sm: '24px 20px'},
+          padding: {xs: '20px 18px'},
           borderRadius: {xs: '40px 40px 0 0', sm: '40px 60px 0 0'},
           boxSizing: 'border-box',
           boxShadow: '0px 2px 4px -1px #00000033, 0px 4px 5px 0px #00000024',
-          maxHeight: {xs: '50vh', sm: '55vh'},
+          display: 'flex',
+          flexDirection: 'column',
+          gap: {xs: 2.5, sm: 3},
+          height: {xs: '55vh'},
           overflowY: 'auto',
+          justifyContent: 'space-between',
         }}
-        display={'flex'}
-        flexDirection={'column'}
-        gap={{xs: 3, sm: 4}}
       >
         <Box display={'flex'} flexDirection={'column'} gap={1.5}>
           <Typography variant={'20-bold'}>ورود | ثبت‌نام</Typography>
           <Typography variant={'16-regular'}>
             برای ورود یا ثبت‌نام شماره همراه خود را وارد کنید.
           </Typography>
+          <TextField
+            name={'phone_number'}
+            form={form}
+            label='شماره همراه'
+            inputType='number'
+          />
         </Box>
-        <TextField
-          name={'phone_number'}
-          form={form}
-          label='شماره همراه'
-          inputType='number'
-        />
         <Box
           display={'flex'}
           flexDirection={'column'}
@@ -132,6 +134,7 @@ export default function Register() {
             fullWidth
             onClick={handleButtonClick}
             isLoading={isSending}
+            sx={{borderRadius: '12px'}}
           >
             ورود
           </LoadingButton>

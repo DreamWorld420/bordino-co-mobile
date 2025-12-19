@@ -2,12 +2,11 @@
 import React, {useEffect, useState, useCallback} from 'react'
 import {useRouter} from 'next/navigation'
 import OtpInput from 'react-otp-input'
-import styled, {useTheme} from '@libs/styles/styled'
+import {useTheme} from '@libs/styles/styled'
 import Box from '@libs/components/atoms/Box'
 import Typography from '@libs/components/atoms/Typography'
 import ImageBox from '@/libs/components/ImageBox'
 import Button from '@libs/components/atoms/Button'
-import PwaOnBoardingPageLayout from '@/libs/components/layouts/PwaOnBoardingPageLayout'
 import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
 import useVariants from '@/libs/uiHooks/useVariants'
 import useCounter from '@/libs/uiHooks/useCounter'
@@ -108,28 +107,77 @@ export default function SendOtp() {
   )
 
   return (
-    <PwaOnBoardingPageLayout>
-      <ImageBox src={PANDA_AUTH} width={280} height={320} />
-      <Wrapper>
-        <ContentWrapper>
-          <Box display='flex' flexDirection='column' gap={1.5}>
-            <Typography variant={bold20}>تایید شماره موبایل</Typography>
-            <Typography variant={regular16} color='grey.500'>
-              کد ارسال شده به شماره {phone_number} را وارد کنید.
-            </Typography>
-            <Typography
-              sx={{cursor: 'pointer'}}
-              onClick={() => push(REGISTER.path)}
-              color='secondary.600'
-            >
-              ویرایش شماره
-            </Typography>
-          </Box>
+    <Box
+      sx={{
+        position: 'relative',
+        width: '100%',
+        height: '100vh',
+        maxHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: '#E9EEF3',
+        overflow: 'hidden',
+      }}
+    >
+      <Box
+        sx={{
+          flex: '1 1 auto',
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingTop: {xs: 2, sm: 3},
+          paddingX: {xs: 2, sm: 3},
+          overflow: 'hidden',
+        }}
+      >
+        <ImageBox
+          src={PANDA_AUTH}
+          sx={{
+            width: {xs: '280px'},
+            maxWidth: '100%',
+            height: 'auto',
+            aspectRatio: 'auto',
+            objectFit: 'contain',
+          }}
+        />
+      </Box>
+      <Box
+        sx={{
+          width: '100%',
+          flexShrink: 0,
+          backgroundColor: 'common.white',
+          padding: {xs: '20px 18px'},
+          borderRadius: {xs: '40px 40px 0 0', sm: '40px 60px 0 0'},
+          boxSizing: 'border-box',
+          boxShadow: '0px 2px 4px -1px #00000033, 0px 4px 5px 0px #00000024',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: {xs: 2.5, sm: 3},
+          height: {xs: '55vh'},
+          overflowY: 'auto',
+          justifyContent: 'space-between',
+        }}
+      >
+        <Box display='flex' flexDirection='column' gap={1.5}>
+          <Typography variant={bold20}>تایید شماره موبایل</Typography>
+          <Typography variant={regular16} color='grey.500'>
+            کد ارسال شده به شماره {phone_number} را وارد کنید.
+          </Typography>
+          <Typography
+            sx={{cursor: 'pointer'}}
+            onClick={() => push(REGISTER.path)}
+            color='secondary.600'
+          >
+            ویرایش شماره
+          </Typography>
           <Box
             display='flex'
             flexDirection='column'
             gap={3}
             alignItems='center'
+            sx={{paddingTop: 2}}
           >
             <OtpInput
               value={otp}
@@ -169,28 +217,17 @@ export default function SendOtp() {
               </Button>
             )}
           </Box>
-        </ContentWrapper>
+        </Box>
         <LoadingButton
           disabled={otp.length !== 6 || !phone_number}
           onClick={handleSubmit(submitHandler)}
           isLoading={isSending || isLoading}
+          fullWidth
+          sx={{borderRadius: '12px'}}
         >
           تایید و ادامه
         </LoadingButton>
-      </Wrapper>
-    </PwaOnBoardingPageLayout>
+      </Box>
+    </Box>
   )
 }
-
-const Wrapper = styled(Box)(({theme}) => ({
-  display: 'flex',
-  gap: theme.spacing(6),
-  flexDirection: 'column',
-  paddingBlock: theme.spacing(6),
-}))
-
-const ContentWrapper = styled(Box)(({theme}) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(3),
-}))

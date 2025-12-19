@@ -19,8 +19,8 @@ export const PANDA_AUTH = '/media/App/auth/1.svg'
 //////////onboarding
 
 ////step1
-export const MALE = '/media/App/onboarding/step1/male.svg'
-export const FEMALE = '/media/App/onboarding/step1/female.svg'
+export const MALE = '/media/App/onboarding/step1/malee.svg'
+export const FEMALE = '/media/App/onboarding/step1/femalee.svg'
 ////step2
 export const PANDA_UPDATE_INFO = '/media/App/onboarding/step2/update-info.svg'
 ////step3

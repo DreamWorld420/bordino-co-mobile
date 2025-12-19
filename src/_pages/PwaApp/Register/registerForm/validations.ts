@@ -5,11 +5,16 @@ export const registerSchema = yup.object({
     .string()
     .trim()
     .required('این فیلد اجباری میباشد')
-    .test('start-with-9', 'شماره تلفن باید با ۹ شروع شود', value => {
-      return value?.startsWith('9')
+    .test('start-with-0-or-9', 'شماره تلفن باید با ۰ یا ۹ شروع شود', value => {
+      return value?.startsWith('0') || value?.startsWith('9')
     })
-    .max(10, 'شماره تلفن نمیتواند بیشتر از 10 رقم باشد')
-    .min(10, 'شماره تلفن باید 10 رقم باشد'),
+    .test('length', 'شماره تلفن باید 10 یا 11 رقم باشد', value => {
+      if (!value) return false
+      if (value.startsWith('0')) {
+        return value.length === 11
+      }
+      return value.length === 10
+    }),
 })
 
 export type registerFormValue = yup.InferType<typeof registerSchema>

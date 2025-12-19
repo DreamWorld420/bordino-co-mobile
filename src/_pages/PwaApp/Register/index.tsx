@@ -32,20 +32,24 @@ export default function Register() {
   const registerOnSuccess = useCallback(
     (data: RegisterApiDataResponse) => {
       const phoneNumber = form.getValues('phone_number')
+      // Remove leading 0 if present for storage and API calls
+      const normalizedPhoneNumber = phoneNumber.startsWith('0')
+        ? phoneNumber.substring(1)
+        : phoneNumber
       if (data.result.status === RegistrationType.isRegisteredBefore) {
-        resendOtp(phoneNumber, {
+        resendOtp(normalizedPhoneNumber, {
           onSuccess: () => push(OTP.path),
-          onFinally: () => setPhoneNumber(phoneNumber),
+          onFinally: () => setPhoneNumber(normalizedPhoneNumber),
         })
       } else {
         push(OTP.path)
-        setPhoneNumber(phoneNumber)
+        setPhoneNumber(normalizedPhoneNumber)
       }
     },
     [form, push, resendOtp, setPhoneNumber]
   )
 
-  const {submitHandler, isSending} = useMutate<
+  const {submitHandler: baseSubmitHandler, isSending} = useMutate<
     RegisterApiDataResponse,
     registerFormValue
   >({
@@ -53,6 +57,17 @@ export default function Register() {
     onSuccess: registerOnSuccess,
     hasHeader: false,
   })
+
+  const submitHandler = useCallback(
+    (data: registerFormValue) => {
+      // Remove leading 0 if present before sending to API
+      const phoneNumber = data.phone_number.startsWith('0')
+        ? data.phone_number.substring(1)
+        : data.phone_number
+      baseSubmitHandler({...data, phone_number: phoneNumber})
+    },
+    [baseSubmitHandler]
+  )
 
   const handleButtonClick = useCallback(() => {
     form.handleSubmit(submitHandler)()

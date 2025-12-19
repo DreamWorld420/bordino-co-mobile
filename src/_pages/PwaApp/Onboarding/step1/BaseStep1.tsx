@@ -9,7 +9,9 @@ import type {SubmitHandler, UseFormReturn} from 'react-hook-form'
 import type {StepProps} from '@/libs/components/Stepper/LinearStepper/interfaces'
 import type {Step1FormValue} from './form/validations'
 import type {GENDER} from './interfaces'
-
+import InputAdornment from '@/libs/components/atoms/InputAdornment'
+// eslint-disable-next-line no-restricted-imports
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined'
 interface Props extends Omit<StepProps, 'handleNext'> {
   form: UseFormReturn<Step1FormValue>
   selectedGender: GENDER
@@ -45,6 +47,13 @@ export default function BaseStep1({
         name='username'
         label='نام کاربری'
         placeholder='مثلا Mahdi1324'
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position='start'>
+              <AccountCircleOutlinedIcon />
+            </InputAdornment>
+          ),
+        }}
       />
       <DatePicker
         label={'سال تولد'}

@@ -145,11 +145,14 @@ export default function TextField<V extends FieldValues>(
             slotProps={{
               inputLabel: labelProps,
               input: {
-                ...InputProps,
                 readOnly: disable,
+                ...(InputProps || {}),
+                startAdornment: InputProps?.startAdornment,
                 endAdornment: minLen ? (
                   <Counter {...{form, name, length: minLen}} />
-                ) : null,
+                ) : (
+                  InputProps?.endAdornment
+                ),
               },
               htmlInput: {
                 ...form.register(name),

@@ -13,7 +13,8 @@ import useDatePickerStyles from './datePickerStyles'
 import type {FieldValues} from 'react-hook-form'
 import {useController} from 'react-hook-form'
 import useFieldError from '../useFieldError'
-import Calendar from '@libs/components/icons/components/Calendar'
+// eslint-disable-next-line no-restricted-imports
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined'
 
 type Props<T extends FieldValues> = Omit<DatePickerProps<T>, 'label'>
 
@@ -112,9 +113,14 @@ export default function useDatePicker<T extends FieldValues>({
           error: hasError,
           helperText: hasError && errorMessage,
           InputProps: {
-            endAdornment: hasEndAdornmentDefaultIcon ? (
-              <IconButton onClick={() => setOpen(!open)}>
-                <Calendar />
+            startAdornment: hasEndAdornmentDefaultIcon ? (
+              <IconButton
+                onClick={() => setOpen(!open)}
+                sx={{
+                  mr: 1,
+                }}
+              >
+                <CalendarMonthOutlinedIcon />
               </IconButton>
             ) : null,
           },

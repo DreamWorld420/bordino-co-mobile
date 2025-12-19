@@ -223,7 +223,7 @@ export default function SendOtp() {
           onClick={handleSubmit(submitHandler)}
           isLoading={isSending || isLoading}
           fullWidth
-          sx={{borderRadius: '12px'}}
+          sx={{borderRadius: '12px', mb: '16px'}}
         >
           تایید و ادامه
         </LoadingButton>

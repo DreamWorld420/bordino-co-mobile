@@ -89,8 +89,9 @@ const BorderLinearProgress = styled(LinearProgress)(({theme}) => ({
     backgroundColor: theme.palette.grey[200],
   },
   [`& .${linearProgressClasses.bar}`]: {
-    borderRadius: 5,
+    borderRadius: 40,
     backgroundColor: theme.palette.primary[500],
+    boxShadow: 'inset 0px 2px 4px rgba(0, 0, 0, 0.15)',
   },
   rotate: '180deg',
 }))

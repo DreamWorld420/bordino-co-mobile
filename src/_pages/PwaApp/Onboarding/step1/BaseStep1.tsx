@@ -58,36 +58,54 @@ export default function BaseStep1({
           display={'flex'}
           gap={{xs: 1.5, sm: 3}}
           sx={{
-            justifyContent: 'center',
+            justifyContent: 'space-between',
             alignItems: 'center',
           }}
         >
-          <ImageBox
-            src={FEMALE}
-            sx={{
-              cursor: 'pointer',
-              border: selectedGender === 'F' ? '2px solid #E37D33' : 'none',
-              borderRadius: '50%',
-              width: {xs: '120px', sm: '150px'},
-              height: {xs: '120px', sm: '150px'},
-              aspectRatio: '1 / 1',
-              objectFit: 'cover',
-            }}
-            onClick={onFemaleClick}
-          />
-          <ImageBox
-            src={MALE}
-            sx={{
-              cursor: 'pointer',
-              border: selectedGender === 'M' ? '2px solid #E37D33' : 'none',
-              borderRadius: '50%',
-              width: {xs: '120px', sm: '150px'},
-              height: {xs: '120px', sm: '150px'},
-              aspectRatio: '1 / 1',
-              objectFit: 'cover',
-            }}
-            onClick={onMaleClick}
-          />
+          <Box
+            display={'flex'}
+            justifyContent={'center'}
+            flexDirection={'column'}
+            gap={1}
+            alignItems={'center'}
+          >
+            <ImageBox
+              src={FEMALE}
+              sx={{
+                cursor: 'pointer',
+                border: selectedGender === 'F' ? '2px solid #E37D33' : 'none',
+                borderRadius: '50%',
+                width: {xs: '130px', sm: '150px'},
+                height: {xs: '130px', sm: '150px'},
+                aspectRatio: '1 / 1',
+                objectFit: 'cover',
+              }}
+              onClick={onFemaleClick}
+            />
+            <Typography>زن</Typography>
+          </Box>
+          <Box
+            display={'flex'}
+            justifyContent={'center'}
+            flexDirection={'column'}
+            gap={1}
+            alignItems={'center'}
+          >
+            <ImageBox
+              src={MALE}
+              sx={{
+                cursor: 'pointer',
+                border: selectedGender === 'M' ? '2px solid #E37D33' : 'none',
+                borderRadius: '50%',
+                width: {xs: '130px', sm: '150px'},
+                height: {xs: '130px', sm: '150px'},
+                aspectRatio: '1 / 1',
+                objectFit: 'cover',
+              }}
+              onClick={onMaleClick}
+            />
+            <Typography>مرد</Typography>
+          </Box>
         </Box>
       </Box>
     </LinearStepper>

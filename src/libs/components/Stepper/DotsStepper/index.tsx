@@ -171,7 +171,7 @@ function Stepper({steps, onComplete}: Readonly<Props>) {
           fullWidth
           variant='contained'
           color='primary'
-          sx={{borderRadius: '12px'}}
+          sx={{borderRadius: '12px', mb: '16px'}}
         >
           {activeStep === steps.length - 1 ? 'شروع' : 'ادامه'}
         </Button>

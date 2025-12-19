@@ -129,6 +129,7 @@ export default function Register() {
           flexDirection={'column'}
           gap={3}
           alignItems={'center'}
+          mb={'16px'}
         >
           <LoadingButton
             fullWidth

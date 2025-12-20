@@ -58,9 +58,7 @@ export default function LinearStepper<F extends FieldValues>({
         onClick={form.handleSubmit(submitHandler)}
         fullWidth
       >
-        {stepsCount === activeStep
-          ? 'ورود به برنامه'
-          : `بعدی ${activeStep}/${stepsCount}`}
+        {stepsCount === activeStep ? 'ورود به برنامه' : `تایید و ادامه`}
       </LoadingButton>
     </Wrapper>
   )

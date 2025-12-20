@@ -12,11 +12,15 @@ export default function useOnboarding() {
   const extractCurrentStep = useMemo(() => {
     const stepName = data?.result.registration_step
     if (stepName) {
-      return (
+      const calculatedStep =
         RegistrationStepEnum[
           data?.result.registration_step as RegistrationStepName
         ] + 1
-      )
+      // Skip Step2, Step3, Step4 - go directly to Step5
+      if (calculatedStep >= 2 && calculatedStep <= 4) {
+        return 5
+      }
+      return calculatedStep
     } else {
       return 1
     }
@@ -28,7 +32,10 @@ export default function useOnboarding() {
     setStep(extractCurrentStep)
   }, [extractCurrentStep])
   useEffect(() => {
-    if (step > 7) {
+    // Redirect if step is 2, 3, or 4 (should skip these)
+    if (step >= 2 && step <= 4) {
+      setStep(5)
+    } else if (step > 7) {
       push(MAIN_APP.path)
     }
   }, [push, step])
@@ -44,12 +51,30 @@ export default function useOnboarding() {
   }, [data, error])
 
   const handleNext = useCallback(() => {
-    setStep(prevStep => prevStep + 1)
+    setStep(prevStep => {
+      const nextStep = prevStep + 1
+      // Skip Step2, Step3, Step4 - go directly to Step5
+      if (nextStep >= 2 && nextStep <= 4) {
+        return 5
+      }
+      return nextStep
+    })
   }, [])
 
   const handlePrev = useCallback(() => {
-    setStep(prevStep => prevStep - 1)
+    setStep(prevStep => {
+      const prevStepNum = prevStep - 1
+      // If going back from Step5, go to Step1 (skip Step2, Step3, Step4)
+      if (prevStepNum >= 2 && prevStepNum <= 4) {
+        return 1
+      }
+      return prevStepNum
+    })
   }, [])
 
-  return {step, handleNext, handlePrev, mustRegisterUser}
+  const setStepDirectly = useCallback((stepNumber: number) => {
+    setStep(stepNumber)
+  }, [])
+
+  return {step, handleNext, handlePrev, mustRegisterUser, setStepDirectly}
 }

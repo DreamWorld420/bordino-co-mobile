@@ -13,7 +13,7 @@ import InputAdornment from '@/libs/components/atoms/InputAdornment'
 // eslint-disable-next-line no-restricted-imports
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined'
 // eslint-disable-next-line no-restricted-imports
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined'
 import Modal from '@/libs/components/atoms/Modal'
 import Button from '@libs/components/atoms/Button'
 import IconButton from '@libs/components/atoms/IconButton'
@@ -151,7 +151,8 @@ export default function BaseStep1({
       >
         <Box
           sx={{
-            padding: '24px',
+            px: '38px',
+            py: '18px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -164,25 +165,22 @@ export default function BaseStep1({
             sx={{
               position: 'absolute',
               top: 8,
-              left: 8,
+              right: 8,
             }}
           >
             <CloseIcon />
           </IconButton>
           <Typography variant='20-bold'>بوردینو</Typography>
-          <EmojiEventsIcon
+          <EmojiEventsOutlinedIcon
             sx={{
-              fontSize: 64,
+              fontSize: 24,
               color: '#FFA721',
             }}
           />
-          <Box
-            display='flex'
-            flexDirection='column'
-            alignItems='center'
-            gap={1}
-          >
-            <Typography variant='16-bold'>{username}</Typography>
+          <Box display='flex' flexDirection='column' alignItems='center'>
+            <Typography variant='16-bold' color='primary.main'>
+              {username}
+            </Typography>
             <Typography variant='16-regular' textAlign='center'>
               به بردینو خوش آمدی!
             </Typography>
@@ -198,7 +196,7 @@ export default function BaseStep1({
             variant='contained'
             fullWidth
             onClick={handleWelcomeDialogClose}
-            sx={{borderRadius: '12px', mt: 2}}
+            sx={{borderRadius: '12px', mt: 2, py: '12px'}}
           >
             بزن بریم!
           </Button>

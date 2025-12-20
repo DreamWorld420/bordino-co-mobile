@@ -3,7 +3,7 @@ import type {RegistrationStepName} from '@/api/customer/types/getCustomerProfile
 import {RegistrationStepEnum} from '@/api/customer/types/getCustomerProfileType'
 import {MAIN_APP} from '@/constants/routes'
 import {useRouter} from 'next/navigation'
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState, useRef} from 'react'
 
 export default function useOnboarding() {
   const {data, error} = useGetCustomerProfile()
@@ -16,7 +16,6 @@ export default function useOnboarding() {
         RegistrationStepEnum[
           data?.result.registration_step as RegistrationStepName
         ] + 1
-      // Skip Step2, Step3, Step4 - go directly to Step5
       if (calculatedStep >= 2 && calculatedStep <= 4) {
         return 5
       }
@@ -27,13 +26,19 @@ export default function useOnboarding() {
   }, [data?.result.registration_step])
 
   const [step, setStep] = useState(extractCurrentStep)
+  const isManualStepRef = useRef(false)
 
   useEffect(() => {
-    setStep(extractCurrentStep)
-  }, [extractCurrentStep])
+    if (isManualStepRef.current || step >= 5) {
+      return
+    }
+    if (extractCurrentStep !== step) {
+      setStep(extractCurrentStep)
+    }
+  }, [extractCurrentStep, step])
   useEffect(() => {
-    // Redirect if step is 2, 3, or 4 (should skip these)
     if (step >= 2 && step <= 4) {
+      isManualStepRef.current = true
       setStep(5)
     } else if (step > 7) {
       push(MAIN_APP.path)
@@ -51,9 +56,9 @@ export default function useOnboarding() {
   }, [data, error])
 
   const handleNext = useCallback(() => {
+    isManualStepRef.current = true
     setStep(prevStep => {
       const nextStep = prevStep + 1
-      // Skip Step2, Step3, Step4 - go directly to Step5
       if (nextStep >= 2 && nextStep <= 4) {
         return 5
       }
@@ -64,7 +69,6 @@ export default function useOnboarding() {
   const handlePrev = useCallback(() => {
     setStep(prevStep => {
       const prevStepNum = prevStep - 1
-      // If going back from Step5, go to Step1 (skip Step2, Step3, Step4)
       if (prevStepNum >= 2 && prevStepNum <= 4) {
         return 1
       }
@@ -73,7 +77,11 @@ export default function useOnboarding() {
   }, [])
 
   const setStepDirectly = useCallback((stepNumber: number) => {
-    setStep(stepNumber)
+    isManualStepRef.current = true
+    setStep(() => stepNumber)
+    if (stepNumber >= 5) {
+      isManualStepRef.current = true
+    }
   }, [])
 
   return {step, handleNext, handlePrev, mustRegisterUser, setStepDirectly}

@@ -1,16 +1,14 @@
 'use client'
-import Stepper from '@/libs/components/Stepper/DotsStepper'
-import {useRouter} from 'next/navigation'
-import React, {useCallback} from 'react'
-import {INTRO_DATA} from './constants'
 import {REGISTER} from '@/constants/routes'
+import {useRouter} from 'next/navigation'
+import {useEffect} from 'react'
 
 export default function Intro() {
   const {push} = useRouter()
 
-  const onComplete = useCallback(() => {
+  useEffect(() => {
     push(REGISTER.path)
   }, [push])
 
-  return <Stepper steps={INTRO_DATA} onComplete={onComplete} />
+  return null
 }

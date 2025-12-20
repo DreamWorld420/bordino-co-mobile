@@ -12,27 +12,22 @@ import useVariants from '@/libs/uiHooks/useVariants'
 import useCounter from '@/libs/uiHooks/useCounter'
 import useAuthStore from '@/libs/stores/authStore'
 import useLoginForm from './loginForm/useForm'
-import {AUTH_URLS, CUSTOMER_URLS} from '@/api/urls'
+import {AUTH_URLS} from '@/api/urls'
 import {PANDA_AUTH} from '@/constants/imagePaths'
-import {MAIN_APP, ONBOARDING, REGISTER} from '@/constants/routes'
+import {ONBOARDING, REGISTER} from '@/constants/routes'
 import {persianNumberConverter} from '@/libs/utils/persianNumberConverter'
 import type {loginFormValue} from './loginForm/validations'
 import useResendOtp from '@/api/login/hooks/useResendOtp'
 import type {LoginApiDataResponse} from '@/api/login/types/loginType'
-import type {ApiError} from '@/libs/http/requester'
-import requester from '@/libs/http/requester'
-import type {
-  CustomerProfileApiData,
-  RegistrationStepName,
-} from '@/api/customer/types/getCustomerProfileType'
-import {RegistrationStepEnum} from '@/api/customer/types/getCustomerProfileType'
-import type {AxiosResponse} from 'axios'
 import useMutate from '@/libs/http/useMutate'
 import LoadingButton from '@/libs/components/loading/LoadingButton'
+import Modal from '@/libs/components/atoms/Modal'
+import Slide from '@/libs/components/atoms/Slide'
+import TextField from '@/libs/components/fields/Textfield'
 
 export default function SendOtp() {
   const [otp, setOtp] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
+  const [isReferralModalOpen, setIsReferralModalOpen] = useState(false)
   const {push} = useRouter()
   const {phone_number} = useRegisterPhoneNumberStore()
   const {bold20, regular16, regular12} = useVariants()
@@ -40,7 +35,8 @@ export default function SendOtp() {
   const {time, counter, resetCounter} = useCounter()
   const {resendOtp} = useResendOtp()
   const {login, accessToken} = useAuthStore()
-  const {handleSubmit, setValue} = useLoginForm()
+  const loginForm = useLoginForm()
+  const {handleSubmit, setValue} = loginForm
 
   useEffect(() => {
     if (phone_number) {
@@ -66,36 +62,9 @@ export default function SendOtp() {
   }, [response?.result?.tokens, login])
 
   useEffect(() => {
-    const fetchProfileData = async () => {
-      if (!accessToken) return
-      setIsLoading(true)
-      try {
-        const response: AxiosResponse<CustomerProfileApiData> =
-          await requester.get(CUSTOMER_URLS.PROFILE, {
-            headers: {Authorization: `Bearer ${accessToken}`},
-          })
-
-        const stepNumber =
-          RegistrationStepEnum[
-            response.data.result.registration_step as RegistrationStepName
-          ]
-
-        if (stepNumber !== RegistrationStepEnum['InterestSelection']) {
-          push(ONBOARDING.path)
-        } else {
-          push(MAIN_APP.path)
-        }
-      } catch (error: unknown) {
-        const err = error as ApiError<unknown>
-        if (err.status === 404) {
-          push(ONBOARDING.path)
-        }
-      } finally {
-        setIsLoading(false)
-      }
+    if (accessToken) {
+      push(ONBOARDING.path)
     }
-
-    fetchProfileData()
   }, [accessToken, push])
 
   const handleChangeOtp = useCallback(
@@ -216,18 +185,83 @@ export default function SendOtp() {
                 ارسال مجدد
               </Button>
             )}
+            <Typography
+              sx={{cursor: 'pointer', textAlign: 'left', width: '100%'}}
+              onClick={() => setIsReferralModalOpen(true)}
+              color='secondary.600'
+              variant={regular16}
+            >
+              آیا کد معرف دارید؟
+            </Typography>
           </Box>
         </Box>
         <LoadingButton
           disabled={otp.length !== 6 || !phone_number}
           onClick={handleSubmit(submitHandler)}
-          isLoading={isSending || isLoading}
+          isLoading={isSending}
           fullWidth
           sx={{borderRadius: '12px', mb: '16px'}}
         >
           تایید و ادامه
         </LoadingButton>
       </Box>
+      <Modal
+        open={isReferralModalOpen}
+        onClose={() => setIsReferralModalOpen(false)}
+        TransitionComponent={Slide}
+        TransitionProps={
+          {
+            direction: 'up',
+          } as any
+        }
+        sx={{
+          '& .MuiDialog-container': {
+            alignItems: 'flex-end',
+          },
+          '& .MuiDialog-paper': {
+            margin: 0,
+            width: '100%',
+            maxWidth: '100%',
+            borderRadius: '24px 24px 0 0',
+            padding: 0,
+            maxHeight: 'auto',
+          },
+        }}
+      >
+        <Box
+          sx={{
+            padding: '20px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 5,
+          }}
+        >
+          <Box display='flex' flexDirection='column' gap={3}>
+            <Typography variant={'14-medium'} color='grey.700'>
+              کد معرف را وارد کنید.
+            </Typography>
+            <TextField
+              form={loginForm}
+              name='referral_code'
+              label='کد معرف'
+              placeholder='کد معرف را وارد نمایید'
+              inputType='string'
+            />
+          </Box>
+          <Box display='flex' gap={1} sx={{paddingTop: 1, pb: '16px'}}>
+            <Button
+              variant='contained'
+              color='info'
+              onClick={() => {
+                setIsReferralModalOpen(false)
+              }}
+              sx={{borderRadius: '12px', flex: 1}}
+            >
+              ثبت
+            </Button>
+          </Box>
+        </Box>
+      </Modal>
     </Box>
   )
 }

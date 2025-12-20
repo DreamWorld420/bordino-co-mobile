@@ -7,19 +7,17 @@ import useStep4Form from './useForm'
 import {CUSTOMER_URLS} from '@/api/urls'
 import MultiPictureChoiceFields from '@/libs/components/fields/Choice/Multi/MultiPictureChoiceFields'
 import useStep4 from './useStep4'
-import {useRouter} from 'next/navigation'
-import {MAIN_APP} from '@/constants/routes'
 import useMutate from '@/libs/http/useMutate'
 
 export default function Step4({
   activeStep,
+  handleNext,
   handlePrev,
   stepsCount,
-}: Readonly<Omit<StepProps, 'handleNext'>>) {
+}: Readonly<StepProps>) {
   const form = useStep4Form()
   const {data} = useGetInterestSelection()
   const {STEP4_OPTIONS} = useStep4()
-  const {push} = useRouter()
 
   useEffect(() => {
     if (data?.result) {
@@ -27,12 +25,11 @@ export default function Step4({
     }
   }, [data?.result, form])
 
-  const {onSuccess} = useGeneralStepOnSuccess()
+  const {onSuccess} = useGeneralStepOnSuccess({handleNext})
 
   const handleOnSuccess = useCallback(() => {
     onSuccess()
-    push(MAIN_APP.path)
-  }, [onSuccess, push])
+  }, [onSuccess])
 
   const {submitHandler, isSending} = useMutate({
     url: CUSTOMER_URLS.INTEREST_SELECTION,

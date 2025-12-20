@@ -28,10 +28,10 @@ export default function useOnboarding() {
     setStep(extractCurrentStep)
   }, [extractCurrentStep])
   useEffect(() => {
-    if (step > 4) {
+    if (step > 7) {
       push(MAIN_APP.path)
     }
-  }, [extractCurrentStep, push, step])
+  }, [push, step])
 
   const mustRegisterUser = useMemo(() => {
     if (error && error.status === 404) {

@@ -10,6 +10,7 @@ export const loginSchema = yup.object({
     .string()
     .required('این فیلد اجباری است')
     .max(6, 'کد باید 6 رقم باشد.'),
+  referral_code: yup.string().optional(),
 })
 
 export type loginFormValue = yup.InferType<typeof loginSchema>

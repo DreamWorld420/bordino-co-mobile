@@ -1,29 +1,28 @@
 'use client'
-import React, {useEffect, useState, useCallback} from 'react'
-import {useRouter} from 'next/navigation'
-import OtpInput from 'react-otp-input'
-import {useTheme} from '@libs/styles/styled'
-import Box from '@libs/components/atoms/Box'
-import Typography from '@libs/components/atoms/Typography'
-import ImageBox from '@/libs/components/ImageBox'
-import Button from '@libs/components/atoms/Button'
-import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
-import useVariants from '@/libs/uiHooks/useVariants'
-import useCounter from '@/libs/uiHooks/useCounter'
-import useAuthStore from '@/libs/stores/authStore'
-import useLoginForm from './loginForm/useForm'
+import useResendOtp from '@/api/login/hooks/useResendOtp'
+import type {LoginApiDataResponse} from '@/api/login/types/loginType'
 import {AUTH_URLS} from '@/api/urls'
 import {PANDA_AUTH} from '@/constants/imagePaths'
 import {ONBOARDING, REGISTER} from '@/constants/routes'
-import {persianNumberConverter} from '@/libs/utils/persianNumberConverter'
-import type {loginFormValue} from './loginForm/validations'
-import useResendOtp from '@/api/login/hooks/useResendOtp'
-import type {LoginApiDataResponse} from '@/api/login/types/loginType'
-import useMutate from '@/libs/http/useMutate'
-import LoadingButton from '@/libs/components/loading/LoadingButton'
 import Modal from '@/libs/components/atoms/Modal'
 import Slide from '@/libs/components/atoms/Slide'
 import TextField from '@/libs/components/fields/Textfield'
+import ImageBox from '@/libs/components/ImageBox'
+import LoadingButton from '@/libs/components/loading/LoadingButton'
+import useMutate from '@/libs/http/useMutate'
+import useAuthStore from '@/libs/stores/authStore'
+import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
+import useCounter from '@/libs/uiHooks/useCounter'
+import useVariants from '@/libs/uiHooks/useVariants'
+import {persianNumberConverter} from '@/libs/utils/persianNumberConverter'
+import Box from '@libs/components/atoms/Box'
+import Button from '@libs/components/atoms/Button'
+import Typography from '@libs/components/atoms/Typography'
+import {useRouter} from 'next/navigation'
+import {useCallback, useEffect, useState} from 'react'
+import OtpInput from 'react-otp-input'
+import useLoginForm from './loginForm/useForm'
+import type {loginFormValue} from './loginForm/validations'
 
 export default function SendOtp() {
   const [otp, setOtp] = useState('')
@@ -31,7 +30,6 @@ export default function SendOtp() {
   const {push} = useRouter()
   const {phone_number} = useRegisterPhoneNumberStore()
   const {bold20, regular16, regular12} = useVariants()
-  const theme = useTheme()
   const {time, counter, resetCounter} = useCounter()
   const {resendOtp} = useResendOtp()
   const {login, accessToken} = useAuthStore()
@@ -52,6 +50,9 @@ export default function SendOtp() {
   >({
     url: AUTH_URLS.LOGIN,
     hasHeader: false,
+    onError(error) {
+      console.log(error)
+    },
   })
 
   useEffect(() => {
@@ -159,9 +160,9 @@ export default function SendOtp() {
                 width: 32,
                 height: 32,
                 fontSize: 14,
-                borderRadius: 12,
+                borderRadius: '12px',
                 textAlign: 'center',
-                border: `1px solid ${theme.palette.grey[200]}`,
+                border: `1px solid #235789`,
                 WebkitAppearance: 'none',
                 MozAppearance: 'textfield',
               }}
@@ -178,6 +179,7 @@ export default function SendOtp() {
                   resendOtp(phone_number, {
                     onSuccess: () => {
                       resetCounter()
+                      setOtp('')
                     },
                   })
                 }

@@ -1,22 +1,18 @@
-import {Fragment, useCallback, useMemo, useState} from 'react'
-import useGetTransactionsList from '@/api/wallet/hooks/useGetTransactionsList'
-import LotteryCard from '@/libs/components/cards/wallet/LotteryCard'
-import TransactionsCard from '@/libs/components/cards/wallet/TransactionsCard'
-import Box from '@libs/components/atoms/Box'
-import Divider from '@libs/components/atoms/Divider'
-import {DEFAULT_IMAGE} from '@/constants/imagePaths'
-import {isoStringToString} from '@/libs/utils/date'
-import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
 import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
-import {useRouter} from 'next/navigation'
-import {BUY_TICKET} from '@/constants/routes'
-import {addSearchParamsToUrl} from '@/libs/utils/urls'
+import useGetTransactionsList from '@/api/wallet/hooks/useGetTransactionsList'
+import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
+import {DEFAULT_IMAGE} from '@/constants/imagePaths'
+import LotteryCard from '@/libs/components/cards/wallet/LotteryCard'
+import TransactionsCard from '@/libs/components/cards/wallet/TransactionsCard'
+import {isoStringToString} from '@/libs/utils/date'
+import Box from '@libs/components/atoms/Box'
+import Divider from '@libs/components/atoms/Divider'
+import {Fragment, useCallback, useMemo, useState} from 'react'
 
 export default function useWallet() {
   const {tokenWalletData} = useExtractWallets()
   const {lotteryData} = useExtractLotteries()
-  const {push} = useRouter()
   const {data: transactions} = useGetTransactionsList()
 
   const transactionsData = useMemo(() => {
@@ -75,16 +71,7 @@ export default function useWallet() {
     },
   ]
 
-  const handleBuyTicket = useCallback(
-    (ticketCount: number) => {
-      push(
-        addSearchParamsToUrl(BUY_TICKET.path, {
-          ticketCount: ticketCount.toString(),
-        })
-      )
-    },
-    [push]
-  )
+  const handleBuyTicket = useCallback(() => alert('hi'), [])
 
   return {
     tokenWalletData,

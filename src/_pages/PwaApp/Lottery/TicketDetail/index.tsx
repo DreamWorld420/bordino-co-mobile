@@ -1,20 +1,19 @@
 'use client'
 
+import useGetTicketDetail from '@/api/lottery/hooks/useGetTIcketDetail'
+import {TICKET_DETAIL as TicketDetailImage} from '@/constants/imagePaths'
+import {MAIN_APP} from '@/constants/routes'
+import ImageBox from '@/libs/components/ImageBox'
+import Box from '@/libs/components/atoms/Box'
+import Button from '@/libs/components/atoms/Button'
+import Divider from '@/libs/components/atoms/Divider'
 import Typography from '@/libs/components/atoms/Typography'
 import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
 import styled from '@/libs/styles/styled'
-import Box from '@/libs/components/atoms/Box'
-import {SelectedBallsRow} from '../BuyTicket'
 import {useParams, useRouter, useSearchParams} from 'next/navigation'
-import useGetTicketDetail from '@/api/lottery/hooks/useGetTIcketDetail'
-import Ball from '../components/Ball'
 import {Fragment, useCallback, useEffect, useMemo} from 'react'
-import Divider from '@/libs/components/atoms/Divider'
-import {TICKET_DETAIL as TicketDetailImage} from '@/constants/imagePaths'
-import ImageBox from '@/libs/components/ImageBox'
-import Button from '@/libs/components/atoms/Button'
-import {BUY_TICKET, LOTTERY, MAIN_APP} from '@/constants/routes'
-import {addSearchParamsToUrl} from '@/libs/utils/urls'
+import {SelectedBallsRow} from '../BuyTicket'
+import Ball from '../components/Ball'
 
 const transformName = {
   title: 'عنوان بلیط',
@@ -42,15 +41,10 @@ export default function TicketDetail() {
 
   const actionButtonOnClick = useCallback(() => {
     if (ticketCount === boughtCount) {
-      push(LOTTERY.path)
+      push(MAIN_APP.path)
     }
     if (boughtCount < ticketCount) {
-      push(
-        addSearchParamsToUrl(BUY_TICKET.path, {
-          ticketCount: ticketCount.toString(),
-          boughtCount: boughtCount.toString(),
-        })
-      )
+      alert('hi')
     }
   }, [boughtCount, push, ticketCount])
 

@@ -1,7 +1,7 @@
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
 import {LOTTERY as LOTTERY_URLS} from '@/api/urls'
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
-import {TICKET_DETAIL, WALLET} from '@/constants/routes'
+import {MAIN_APP, WALLET} from '@/constants/routes'
 import type {ResponseApiData} from '@/libs/http/interfaces'
 // import {LOTTERY, TICKET_DETAIL, WALLET} from '@/constants/routes'
 import useMutate from '@/libs/http/useMutate'
@@ -59,7 +59,7 @@ export default function useButTicket() {
     (data: ResponseApiData<BuyTicketResponse>) => {
       push(
         addSearchParamsToUrl(
-          addParamsToUrl(TICKET_DETAIL.path, {
+          addParamsToUrl(MAIN_APP.path, {
             id: data.result.id,
           }),
           {

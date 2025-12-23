@@ -6,7 +6,7 @@ import TicketComponent from './Ticket'
 import {type BoxProps} from '@/libs/components/atoms/Box'
 import {useRouter} from 'next/navigation'
 import {addParamsToUrl} from '@/libs/utils/urls'
-import {TICKET_DETAIL} from '@/constants/routes'
+import {MAIN_APP} from '@/constants/routes'
 
 interface Props {
   ballSx?: BoxProps['sx']
@@ -27,7 +27,7 @@ export default function RenderActiveTickets({ballSx, sx}: Readonly<Props>) {
             ballSx={ballSx}
             onShowDetails={() => {
               push(
-                addParamsToUrl(TICKET_DETAIL.path, {
+                addParamsToUrl(MAIN_APP.path, {
                   id: ticket.id,
                 })
               )

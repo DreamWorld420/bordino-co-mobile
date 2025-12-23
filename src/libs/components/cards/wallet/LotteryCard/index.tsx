@@ -39,28 +39,33 @@ function LotteryCard({
 
   return (
     <LotteryCardWrapper>
-      <ImageBox
-        src={image}
-        alt='Lottery-image'
-        width={64}
-        sx={{borderRadius: 1, border: `1px solid #B4ABAB`}}
-      />
-      <Box display={'flex'} flexDirection={'column'} gap={1} flexGrow={1}>
-        <DetailWrapper>
-          <Typography variant='14-regular' color='#2F2F2F'>
-            {title}
-          </Typography>
-          {renderStatus()}
-        </DetailWrapper>
-        <DetailWrapper>
-          <Typography variant='12-medium' color='#878686'>
-            {dateLabel + ' : '}
-            {date}
-          </Typography>
-          <IconButton onClick={onAction}>
-            <ArrowBackIo fontSize={'small'} />
-          </IconButton>
-        </DetailWrapper>
+      <Box display='flex' gap={2} alignItems='center' flexGrow={1}>
+        <ImageBox
+          src={image}
+          alt='Lottery-image'
+          width={64}
+          height={64}
+          sx={{borderRadius: 1, border: `1px solid #B4ABAB`, flexShrink: 0}}
+        />
+        <Box display={'flex'} flexDirection={'column'} gap={1} flexGrow={1}>
+          <DetailWrapper>
+            <Box display='flex' alignItems='center' gap={1}>
+              {renderStatus() && renderStatus()}
+              <Typography variant='14-regular' color='#2F2F2F'>
+                {title}
+              </Typography>
+            </Box>
+            <IconButton onClick={onAction}>
+              <ArrowBackIo fontSize={'small'} />
+            </IconButton>
+          </DetailWrapper>
+          <DetailWrapper>
+            <Typography variant='12-medium' color='#878686'>
+              {dateLabel + ' : '}
+              {date}
+            </Typography>
+          </DetailWrapper>
+        </Box>
       </Box>
     </LotteryCardWrapper>
   )
@@ -72,6 +77,7 @@ const LotteryCardWrapper = styled(Box)(({theme}) => ({
   display: 'flex',
   gap: theme.spacing(2),
   alignItems: 'center',
+  position: 'relative',
 }))
 const DetailWrapper = styled(Box)(() => ({
   display: 'flex',

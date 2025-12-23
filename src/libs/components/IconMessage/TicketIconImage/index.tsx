@@ -11,7 +11,7 @@ function TicketIconMessage({ticket}: Readonly<Props>) {
   return (
     <BaseIconMessage
       firstIcon={TICKET}
-      messagePrefix={'بلیط'}
+      messagePrefix={'بلیت داری'}
       message={ticket}
       backgroundColor={'#EAF3FF'}
       color={'#3E55DC'}

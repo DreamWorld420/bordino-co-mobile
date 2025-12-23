@@ -1,24 +1,21 @@
 import {
-  GAME_NET,
-  MAIN_APP,
-  PROFILE,
-  SHOP,
-  WALLET,
-  REGISTER,
-  OTP,
-  ONBOARDING,
   APP_HOME,
-  LOTTERY,
-  BUY_TICKET,
+  MAIN_APP,
+  ONBOARDING,
+  OTP,
+  PROFILE,
+  REGISTER,
+  // SHOP,
+  WALLET,
 } from '@/constants/routes'
 
-export const PWA_BOTTOM_NAVIGATION = [MAIN_APP, GAME_NET, SHOP, WALLET, PROFILE]
+export const PWA_BOTTOM_NAVIGATION = [MAIN_APP, WALLET, PROFILE]
 
 export const EXCLUDE_PATHS = [
   APP_HOME.path,
   REGISTER.path,
   OTP.path,
   ONBOARDING.path,
-  LOTTERY.path,
-  BUY_TICKET.path,
+  // LOTTERY.path,
+  // BUY_TICKET.path,
 ]

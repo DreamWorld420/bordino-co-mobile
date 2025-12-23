@@ -8,7 +8,7 @@ import {EXCLUDE_PATHS, PWA_BOTTOM_NAVIGATION} from './constants'
 import {usePathname} from 'next/navigation'
 import Navbar from '@libs/components/Navbar'
 import Button from '@libs/components/atoms/Button'
-import {TICKET_DETAIL} from '@/constants/routes'
+// import {TICKET_DETAIL} from '@/constants/routes'
 
 interface Props {
   children: ReactNode
@@ -75,10 +75,7 @@ function PwaLayout({children}: Readonly<Props>) {
             <Button onClick={handleInstallClick}>نصب اپلیکیشن</Button>
           </PopupHint>
         )}
-        {checkValidation &&
-          !pathname.startsWith(TICKET_DETAIL.path.replace('/:id', '')) && (
-            <BottomNavigation items={PWA_BOTTOM_NAVIGATION} />
-          )}
+        {checkValidation && <BottomNavigation items={PWA_BOTTOM_NAVIGATION} />}
       </PageWrapper>
     </Wrapper>
   )

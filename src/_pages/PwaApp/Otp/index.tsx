@@ -153,12 +153,17 @@ export default function SendOtp() {
               value={otp}
               inputType='tel'
               onChange={handleChangeOtp}
-              numInputs={6}
+              numInputs={4}
               renderInput={props => <input {...props} />}
-              containerStyle={{gap: 12, flexDirection: 'row-reverse'}}
+              containerStyle={{
+                gap: 12,
+                flexDirection: 'row-reverse',
+                width: '100%',
+                display: 'flex',
+              }}
               inputStyle={{
-                width: 32,
-                height: 32,
+                flex: 1,
+                height: '48px',
                 fontSize: 14,
                 borderRadius: '12px',
                 textAlign: 'center',

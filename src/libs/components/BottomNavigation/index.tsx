@@ -74,7 +74,9 @@ export const BottomNavigationWrapper = styled(Paper)(({theme}) => ({
   position: 'fixed',
   zIndex: 1,
   bottom: 0,
-  width: 350,
+  width: '90%',
+  minWidth: 320,
+  maxWidth: 600,
   left: '50%',
   transform: 'translateX(-50%)',
 }))

@@ -1,5 +1,4 @@
 'use client'
-import {LOTTERY} from '@/constants/routes'
 import Snackbar from '@/libs/components/atoms/Snackbar'
 import React from 'react'
 import Ball from '../components/Ball'
@@ -21,7 +20,6 @@ export default function BuyTicket() {
     handleCloseSnackbar,
     handleBallClick,
     handleSubmit,
-    push,
     isSubmitting,
     selectedBalls,
     setSelectedBalls,
@@ -37,7 +35,6 @@ export default function BuyTicket() {
         alignItems={'center'}
         gap={1}
         mt={2}
-        onClick={() => push(LOTTERY.path)}
         sx={{cursor: 'pointer'}}
       >
         <ArrowBackIo sx={{rotate: '180deg'}} />

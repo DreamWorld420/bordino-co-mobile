@@ -28,6 +28,8 @@ function BaseDrawer({
 }: Readonly<BaseDrawerModalProps>) {
   return (
     <StyledDrawer open={open} onClose={onClose} anchor={anchor} sx={sx}>
+      <DragIndicator />
+
       <Title>
         {title && <Typography variant={titleVariant}>{title}</Typography>}
       </Title>
@@ -44,6 +46,15 @@ const StyledDrawer = styled(Drawer)(() => ({
     maxWidth: '400px',
     margin: '0 auto',
   },
+}))
+
+const DragIndicator = styled(Box)(({theme}) => ({
+  width: 40,
+  height: 4,
+  backgroundColor: theme.palette.grey[400],
+  borderRadius: 2,
+  margin: '0 auto',
+  marginTop: theme.spacing(1),
 }))
 
 const Title = styled(Box)(({theme}) => ({

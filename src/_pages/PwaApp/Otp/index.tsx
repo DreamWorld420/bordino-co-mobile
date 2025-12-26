@@ -32,7 +32,7 @@ export default function SendOtp() {
   const {bold20, regular16, regular12} = useVariants()
   const {time, counter, resetCounter} = useCounter()
   const {resendOtp} = useResendOtp()
-  const {login, accessToken} = useAuthStore()
+  const {login, accessToken, userAlreadyExist} = useAuthStore()
   const loginForm = useLoginForm()
   const {handleSubmit, setValue} = loginForm
 
@@ -192,18 +192,20 @@ export default function SendOtp() {
                 ارسال مجدد
               </Button>
             )}
-            <Typography
-              sx={{cursor: 'pointer', textAlign: 'left', width: '100%'}}
-              onClick={() => setIsReferralModalOpen(true)}
-              color='secondary.600'
-              variant={regular16}
-            >
-              آیا کد معرف دارید؟
-            </Typography>
+            {!userAlreadyExist && (
+              <Typography
+                sx={{cursor: 'pointer', textAlign: 'left', width: '100%'}}
+                onClick={() => setIsReferralModalOpen(true)}
+                color='secondary.600'
+                variant={regular16}
+              >
+                آیا کد معرف دارید؟
+              </Typography>
+            )}
           </Box>
         </Box>
         <LoadingButton
-          disabled={otp.length !== 6 || !phone_number}
+          disabled={otp.length !== 4 || !phone_number}
           onClick={handleSubmit(submitHandler)}
           isLoading={isSending}
           fullWidth

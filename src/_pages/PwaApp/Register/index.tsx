@@ -1,26 +1,28 @@
 'use client'
-import React, {useCallback, useEffect} from 'react'
-import Box from '@libs/components/atoms/Box'
-import ImageBox from '@libs/components/ImageBox'
-import {PANDA_AUTH} from '@/constants/imagePaths'
-import useRegisterForm from './registerForm/useForm'
-import {AUTH_URLS} from '@/api/urls'
-import Typography from '@libs/components/atoms/Typography'
-import TextField from '@/libs/components/fields/Textfield'
-import Link from '@/libs/components/Link'
-import {OTP, RULES} from '@/constants/routes'
-import type {registerFormValue} from './registerForm/validations'
-import {useRouter} from 'next/navigation'
-import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
 import useResendOtp from '@/api/login/hooks/useResendOtp'
 import type {RegisterApiDataResponse} from '@/api/login/types/registerType'
 import {RegistrationType} from '@/api/login/types/registerType'
-import useMutate from '@/libs/http/useMutate'
+import {AUTH_URLS} from '@/api/urls'
+import {PANDA_AUTH} from '@/constants/imagePaths'
+import {OTP, RULES} from '@/constants/routes'
+import TextField from '@/libs/components/fields/Textfield'
+import Link from '@/libs/components/Link'
 import LoadingButton from '@/libs/components/loading/LoadingButton'
+import useMutate from '@/libs/http/useMutate'
+import useAuthStore from '@/libs/stores/authStore'
+import {useRegisterPhoneNumberStore} from '@/libs/stores/useUerRegisterPhoneNumber'
+import Box from '@libs/components/atoms/Box'
+import Typography from '@libs/components/atoms/Typography'
+import ImageBox from '@libs/components/ImageBox'
+import {useRouter} from 'next/navigation'
+import {useCallback, useEffect} from 'react'
+import useRegisterForm from './registerForm/useForm'
+import type {registerFormValue} from './registerForm/validations'
 
 export default function Register() {
   const form = useRegisterForm()
   const {setPhoneNumber, phone_number} = useRegisterPhoneNumberStore()
+  const {setAlreadyExist} = useAuthStore()
   const {push} = useRouter()
 
   useEffect(() => {
@@ -32,21 +34,24 @@ export default function Register() {
   const registerOnSuccess = useCallback(
     (data: RegisterApiDataResponse) => {
       const phoneNumber = form.getValues('phone_number')
-      // Remove leading 0 if present for storage and API calls
       const normalizedPhoneNumber = phoneNumber.startsWith('0')
         ? phoneNumber.substring(1)
         : phoneNumber
       if (data.result.status === RegistrationType.isRegisteredBefore) {
         resendOtp(normalizedPhoneNumber, {
           onSuccess: () => push(OTP.path),
-          onFinally: () => setPhoneNumber(normalizedPhoneNumber),
+          onFinally: () => {
+            setPhoneNumber(normalizedPhoneNumber)
+            setAlreadyExist(true)
+          },
         })
       } else {
         push(OTP.path)
         setPhoneNumber(normalizedPhoneNumber)
+        setAlreadyExist(false)
       }
     },
-    [form, push, resendOtp, setPhoneNumber]
+    [form, push, resendOtp, setPhoneNumber, setAlreadyExist]
   )
 
   const {submitHandler: baseSubmitHandler, isSending} = useMutate<

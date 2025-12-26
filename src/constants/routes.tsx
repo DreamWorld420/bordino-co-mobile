@@ -1,6 +1,7 @@
 import GameIcon from '@/libs/components/icons/components/Game'
 import HomeIcon from '@/libs/components/icons/components/Home'
 import ProfileIcon from '@/libs/components/icons/components/Profile'
+import ShopIcon from '@/libs/components/icons/components/Shop'
 import WalletIcon from '@/libs/components/icons/components/Wallet'
 
 export const APP_HOME = {
@@ -40,11 +41,11 @@ export const GAME_NET = {
   icon: <GameIcon />,
 }
 
-// export const SHOP = {
-//   title: 'فروشگاه',
-//   path: `${APP_HOME.path}/shop`,
-//   icon: <ShopIcon />,
-// }
+export const SHOP = {
+  title: 'فروشگاه',
+  path: `${APP_HOME.path}/shop`,
+  icon: <ShopIcon />,
+}
 
 export const WALLET = {
   title: 'کیف‌پول',
@@ -58,26 +59,26 @@ export const PROFILE = {
   icon: <ProfileIcon />,
 }
 
-// export const LOTTERY = {
-//   title: 'قرعه کشی',
-//   path: `${APP_HOME.path}/lottery`,
-//   icon: '',
-// }
+export const LOTTERY = {
+  title: 'قرعه کشی',
+  path: `${APP_HOME.path}/lottery`,
+  icon: '',
+}
 
-// export const BUY_TICKET = {
-//   title: 'خرید بلیط',
-//   path: `${LOTTERY.path}/buy-ticket`,
-//   icon: '',
-// }
+export const BUY_TICKET = {
+  title: 'خرید بلیط',
+  path: `${LOTTERY.path}/buy-ticket`,
+  icon: '',
+}
 
-// export const TICKET_DETAIL = {
-//   title: 'جزئیات بلیط',
-//   path: `${LOTTERY.path}/ticket-detail/:id`,
-//   icon: '',
-// }
+export const TICKET_DETAIL = {
+  title: 'جزئیات بلیط',
+  path: `${LOTTERY.path}/ticket-detail/:id`,
+  icon: '',
+}
 
-// export const LOTTERY_DETAIL = {
-//   title: 'جزئیات قرعه کشی',
-//   path: `${LOTTERY.path}/lottery-detail/:id`,
-//   icon: '',
-// }
+export const LOTTERY_DETAIL = {
+  title: 'جزئیات قرعه کشی',
+  path: `${LOTTERY.path}/lottery-detail/:id`,
+  icon: '',
+}

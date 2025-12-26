@@ -1,24 +1,37 @@
-import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
-import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
-import useGetTransactionsList from '@/api/wallet/hooks/useGetTransactionsList'
-import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
-import {DEFAULT_IMAGE} from '@/constants/imagePaths'
+import {Fragment, useCallback, useMemo, useState} from 'react'
+import useGetPointsTransactions from '@/api/wallet/hooks/useGetPointsTransactions'
+import useGetPointsSummary from '@/api/wallet/hooks/useGetPointsSummary'
+import useGetCurrencySummary from '@/api/wallet/hooks/useGetCurrencySummary'
 import LotteryCard from '@/libs/components/cards/wallet/LotteryCard'
 import TransactionsCard from '@/libs/components/cards/wallet/TransactionsCard'
-import {isoStringToString} from '@/libs/utils/date'
 import Box from '@libs/components/atoms/Box'
 import Divider from '@libs/components/atoms/Divider'
-import {Fragment, useCallback, useMemo, useState} from 'react'
+import {DEFAULT_IMAGE} from '@/constants/imagePaths'
+import {isoStringToString} from '@/libs/utils/date'
+import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
+import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
+import {useRouter} from 'next/navigation'
+import {BUY_TICKET} from '@/constants/routes'
+import {addSearchParamsToUrl} from '@/libs/utils/urls'
 
 export default function useWallet() {
-  const {tokenWalletData} = useExtractWallets()
+  const {data: pointsSummary} = useGetPointsSummary()
+  const {data: currencySummary} = useGetCurrencySummary()
   const {lotteryData} = useExtractLotteries()
-  const {data: transactions} = useGetTransactionsList()
+  const {push} = useRouter()
+  const {data: pointsTransactions} = useGetPointsTransactions()
 
   const transactionsData = useMemo(() => {
-    if (!transactions?.result.results) return []
-    return transactions.result.results
-  }, [transactions])
+    if (!pointsTransactions?.result.results) return []
+    return pointsTransactions.result.results.map(transaction => ({
+      title: transaction.type,
+      date: isoStringToString(transaction.date, true, true),
+      amount: transaction.is_positive
+        ? Number(transaction.amount)
+        : -Number(transaction.amount),
+      image: transaction.icon || DEFAULT_IMAGE,
+    }))
+  }, [pointsTransactions])
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
@@ -56,12 +69,12 @@ export default function useWallet() {
       content: (
         <Box display='flex' flexDirection='column' gap={2}>
           {transactionsData.map((transaction, index, array) => (
-            <Fragment key={`${transaction.action_label}-${index}`}>
+            <Fragment key={`${transaction.title}-${index}`}>
               <TransactionsCard
-                title={transaction.action_label}
-                date={isoStringToString(transaction.create_time, true, true)}
-                amount={Number(transaction.amount_sum)}
-                image={DEFAULT_IMAGE}
+                title={transaction.title}
+                date={transaction.date}
+                amount={transaction.amount}
+                image={transaction.image}
               />
               {index < array.length - 1 && <Divider />}
             </Fragment>
@@ -71,10 +84,20 @@ export default function useWallet() {
     },
   ]
 
-  const handleBuyTicket = useCallback(() => alert('hi'), [])
+  const handleBuyTicket = useCallback(
+    (ticketCount: number) => {
+      push(
+        addSearchParamsToUrl(BUY_TICKET.path, {
+          ticketCount: ticketCount.toString(),
+        })
+      )
+    },
+    [push]
+  )
 
   return {
-    tokenWalletData,
+    pointsSummary: pointsSummary?.result,
+    currencySummary: currencySummary?.result,
     walletTabs,
     isDrawerOpen,
     handleDrawerClose,

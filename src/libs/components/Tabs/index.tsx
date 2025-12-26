@@ -101,7 +101,10 @@ const Wrapper = styled(Box)(({theme}) => ({
 }))
 
 const CustomTab = styled(Tab)(({theme}) => ({
+  color: theme.palette.text.primary,
+  fontWeight: theme.typography.fontWeightRegular,
   '&.Mui-selected': {
+    color: theme.palette.error.main,
     fontWeight: theme.typography.fontWeightBold,
     borderTopLeftRadius: theme.shape.borderRadius,
     borderTopRightRadius: theme.shape.borderRadius,

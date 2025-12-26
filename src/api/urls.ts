@@ -19,6 +19,9 @@ export const WALLET = {
   GET_WALLET_ID: 'wallet/',
   GET_WALLETS_LIST: 'wallet/customer/:id/',
   GET_TRANSACTIONS_LIST: 'wallet/transactions/ticket/',
+  GET_POINTS_SUMMARY: 'wallet/points/summary/',
+  GET_CURRENCY_SUMMARY: 'wallet/currency/summary/',
+  GET_POINTS_TRANSACTIONS: 'wallet/points/transactions/',
 }
 
 export const LOTTERY = {

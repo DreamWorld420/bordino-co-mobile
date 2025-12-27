@@ -95,9 +95,20 @@ export default function useWallet() {
     [push]
   )
 
+  const concatWallets = useMemo(() => {
+    const pointsAccounts = pointsSummary?.result?.token_wallet_accounts ?? []
+    const currencyAccounts =
+      currencySummary?.result?.currency_wallet_accounts ?? []
+    return [...pointsAccounts, ...currencyAccounts]
+  }, [
+    pointsSummary?.result?.token_wallet_accounts,
+    currencySummary?.result?.currency_wallet_accounts,
+  ])
+
   return {
     pointsSummary: pointsSummary?.result,
     currencySummary: currencySummary?.result,
+    concatWallets,
     walletTabs,
     isDrawerOpen,
     handleDrawerClose,

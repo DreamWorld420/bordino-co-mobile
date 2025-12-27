@@ -1,20 +1,18 @@
-import styled from '@libs/styles/styled'
-import Box from '@libs/components/atoms/Box'
-import ScoreIconMessage from '@libs/components/IconMessage/ScoreIconMessage'
-import RemainingDayIconMessage from '@libs/components/IconMessage/RemainingDayIconMessage'
-import Avatar from '@libs/components/atoms/Avatar'
-import useUserStore from '@/libs/stores/userStore'
 import useGetCustomerProfile from '@/api/customer/hooks/useGetCustomerProfile'
-import {useEffect, useMemo} from 'react'
-import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
 import {FEMALE, MALE} from '@/constants/imagePaths'
+import useUserStore from '@/libs/stores/userStore'
+import Avatar from '@libs/components/atoms/Avatar'
+import Box from '@libs/components/atoms/Box'
+import RemainingDayIconMessage from '@libs/components/IconMessage/RemainingDayIconMessage'
+import styled from '@libs/styles/styled'
+import {useEffect, useMemo} from 'react'
 
 export default function Navbar() {
   const {setUser} = useUserStore()
 
   const {data} = useGetCustomerProfile()
 
-  const {tokenWalletData} = useExtractWallets()
+  // const {tokenWalletData} = useExtractWallets()
 
   useEffect(() => {
     if (data?.result) {
@@ -35,14 +33,14 @@ export default function Navbar() {
     return FEMALE
   }, [data?.result.image_url, data?.result.gender])
 
-  if (!data?.result || !tokenWalletData) return null
+  // if (!data?.result || !tokenWalletData) return null
 
   return (
     <AppBar>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
-        <ScoreIconMessage score={tokenWalletData?.amount} />
+        {/* <ScoreIconMessage score={tokenWalletData?.amount} /> */}
         <RemainingDayIconMessage
-          remainingDay={data.result.consecutive_active_days}
+          remainingDay={data?.result.consecutive_active_days as number}
         />
       </AppBarItemWrapper>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>

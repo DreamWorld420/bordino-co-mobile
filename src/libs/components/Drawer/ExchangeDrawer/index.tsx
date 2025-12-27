@@ -11,26 +11,25 @@ import type {BaseDrawerModalProps} from '../BaseDrawer'
 import BaseDrawer from '../BaseDrawer'
 // eslint-disable-next-line no-restricted-imports
 import {Divider} from '@mui/material'
+import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 
 interface Props extends Omit<BaseDrawerModalProps, 'children'> {
-  ticketCount: number | string
-  points: number | string
   handleBuyTicket: (ticketCount: number) => void
-  ticketPrice?: number | string
+  metaData: WalletSchema
+  ticketPrice: number | string
 }
 
 export default function ExchangeDrawer({
   open,
   sx,
   handleBuyTicket,
-  points,
-  ticketCount: initialTicketCount,
-  ticketPrice = 0,
+  metaData,
+  ticketPrice,
   ...restProps
 }: Readonly<Props>) {
   const [ticketCount, setTicketCount] = useState(1)
 
-  const numericPoints = Number(points) || 0
+  const numericPoints = Number(metaData.current_points) || 0
   const numericTicketPrice = Number(ticketPrice) || 0
   const totalNeededPoints = ticketCount * numericTicketPrice
   const hasEnoughPoints = numericPoints >= totalNeededPoints
@@ -72,12 +71,12 @@ export default function ExchangeDrawer({
             <BalanceRow>
               <ImageBox src={SCORE_FULL} width={16} height={16} />
               <Typography variant='14-regular' color='text.primary'>
-                امتیازات شما : {points} امتیاز
+                امتیازات شما : {metaData.current_points} امتیاز
               </Typography>
               <Divider orientation='vertical' sx={{height: 16}} />
               <ImageBox src={TICKET_V2} width={16} height={16} />
               <Typography variant='14-regular' color='text.primary'>
-                بلیت های شما : {initialTicketCount}
+                بلیت های شما : {metaData.total_tickets}
               </Typography>
             </BalanceRow>
           </Box>

@@ -1,5 +1,6 @@
 'use client'
 import useGetCustomerProfile from '@/api/customer/hooks/useGetCustomerProfile'
+import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 import {FEMALE, MALE, SCORE_FULL, TICKET_V2} from '@/constants/imagePaths'
 import ExchangeDrawer from '@/libs/components/Drawer/ExchangeDrawer'
 import ImageBox from '@/libs/components/ImageBox'
@@ -17,8 +18,7 @@ import LinearProgress from '@libs/components/atoms/LinearProgress'
 import Typography from '@libs/components/atoms/Typography'
 import styled from '@libs/styles/styled'
 import {useRouter} from 'next/navigation'
-import {useMemo} from 'react'
-import {isoStringToString} from '@/libs/utils/date'
+import {useMemo, useState} from 'react'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -29,7 +29,6 @@ import useWallet from './useWallet'
 export default function Wallet() {
   const {
     pointsSummary,
-    currencySummary,
     handleExchange,
     isDrawerOpen,
     handleDrawerClose,
@@ -40,43 +39,19 @@ export default function Wallet() {
 
   const {data} = useGetCustomerProfile()
   const {push} = useRouter()
-
+  const [metaData, setMetaData] = useState<WalletSchema>()
   const imageSrc = useMemo(() => {
     if (data?.result?.image_url) return data.result.image_url
     if (data?.result?.gender === 'M') return MALE
     return FEMALE
   }, [data?.result?.image_url, data?.result?.gender])
 
-  // Create wallet cards array (currently single card, but can be extended)
-  const walletCards = useMemo(() => {
-    if (!pointsSummary) return []
-    return [pointsSummary]
-  }, [pointsSummary])
-
-  // Format expiration date from currencySummary
-  const expirationDate = useMemo(() => {
-    if (!currencySummary?.expire_date) return '۱۴۱۴.۰۱'
-    try {
-      const formatted = isoStringToString(
-        currencySummary.expire_date,
-        true,
-        false
-      )
-      return formatted.replace(/\//g, '.')
-    } catch {
-      return '۱۴۱۴.۰۱'
-    }
-  }, [currencySummary?.expire_date])
-
-  const renderWalletCard = (
-    walletData: typeof pointsSummary,
-    index: number
-  ) => {
-    const totalPoints = Number(walletData?.total_points) || 0
-    const tickets = walletData?.total_tickets || 0
-    const currentPoints = Number(walletData?.current_points) || 0
-    const requiredPoints = Number(walletData?.required_points) || 100
-    const remainingPoints = Number(walletData?.remaining_points) || 100
+  const renderWalletCard = (walletData: WalletSchema, index: number) => {
+    const totalPoints = Number(walletData?.total_points)
+    const tickets = walletData?.total_tickets
+    const currentPoints = Number(walletData?.current_points)
+    const requiredPoints = Number(walletData?.required_points)
+    const remainingPoints = Number(walletData?.remaining_points)
     const progressPercentage =
       requiredPoints > 0
         ? Math.min(100, (currentPoints / requiredPoints) * 100)
@@ -88,7 +63,7 @@ export default function Wallet() {
           <Box display='flex' alignItems='center' gap={1}>
             <WalletIcon strokeColor='#E63946' />
             <Typography variant='14-medium' color='text.primary'>
-              کیف امتیاز کل
+              {walletData.name}
             </Typography>
           </Box>
           <Box
@@ -186,13 +161,16 @@ export default function Wallet() {
               امتیاز باقیمانده برای گرفتن بلیت : {remainingPoints}
             </Typography>
             <Typography variant='12-regular' color='text.secondary'>
-              تاریخ انقضا: {expirationDate}
+              تاریخ انقضا:
             </Typography>
           </Box>
 
           <Box display='flex' justifyContent='center'>
             <Button
-              onClick={handleExchange}
+              onClick={() => {
+                handleExchange()
+                setMetaData(walletData)
+              }}
               sx={theme => ({
                 backgroundColor: '#FFBA51',
                 color: 'common.black',
@@ -244,15 +222,17 @@ export default function Wallet() {
       <SwiperContainer>
         <Swiper
           modules={[Navigation]}
-          slidesPerView={1.01}
+          slidesPerView={1}
           navigation={false}
           style={{padding: '0 16px'}}
+          spaceBetween={20}
         >
-          {walletCards.map((card, index) => (
-            <SwiperSlide key={index}>
-              {renderWalletCard(card, index)}
-            </SwiperSlide>
-          ))}
+          {pointsSummary &&
+            pointsSummary.token_wallet_accounts.map((card, index) => (
+              <SwiperSlide key={index}>
+                {renderWalletCard(card, index)}
+              </SwiperSlide>
+            ))}
         </Swiper>
       </SwiperContainer>
 
@@ -270,15 +250,14 @@ export default function Wallet() {
       />
 
       {/* Exchange Drawer */}
-      {ticketPrice && pointsSummary && (
+      {metaData && (
         <ExchangeDrawer
           open={isDrawerOpen}
           onClose={handleDrawerClose}
           title={'تبدیل امتیاز به بلیت'}
           handleBuyTicket={handleBuyTicket}
-          ticketCount={pointsSummary.total_tickets || 0}
-          points={pointsSummary.total_points || '0'}
-          ticketPrice={+ticketPrice}
+          metaData={metaData as WalletSchema}
+          ticketPrice={ticketPrice ?? 0}
         />
       )}
     </PwaAppPageLayout>

@@ -5,6 +5,13 @@ export const registerSchema = yup.object({
     .string()
     .trim()
     .required('این فیلد اجباری میباشد')
+    .test(
+      'english-keyboard',
+      'شماره تلفن باید فقط با اعداد انگلیسی وارد شود',
+      value => {
+        return /^[0-9]*$/.test(value || '')
+      }
+    )
     .test('start-with-0-or-9', 'شماره تلفن باید با ۰ یا ۹ شروع شود', value => {
       return value?.startsWith('0') || value?.startsWith('9')
     })

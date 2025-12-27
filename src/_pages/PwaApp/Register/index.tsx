@@ -141,6 +141,7 @@ export default function Register() {
             name={'phone_number'}
             form={form}
             label='شماره همراه'
+            maxLen={11}
             inputType='number'
           />
         </Box>

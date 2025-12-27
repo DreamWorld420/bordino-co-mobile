@@ -11,13 +11,14 @@ export interface ApiResponse<TData> {
   data: TData
   statusCode: number
 }
-
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
+const apiBaseWithoutVersion = apiBaseUrl?.replace(/\/api\/v1\/?$/, '')
 async function refreshAccessToken(refreshToken: string) {
   const response = await requester.post<{
     result: {
       access: string
     }
-  }>('http://194.5.188.36:8000/token/refresh/', {
+  }>(apiBaseWithoutVersion + '/token/refresh/', {
     refresh: refreshToken,
   })
 
@@ -72,11 +73,10 @@ function createDefaultFetcher(
     fetchWithAuth(url, refreshToken ?? '', headers ?? undefined)
 }
 
-export interface QueryOptions<D, E>
-  extends Modify<
-    UseQueryOptions<D, E>,
-    {queryKey?: UseQueryOptions<D, E>['queryKey']}
-  > {
+export interface QueryOptions<D, E> extends Modify<
+  UseQueryOptions<D, E>,
+  {queryKey?: UseQueryOptions<D, E>['queryKey']}
+> {
   url: string
   headers?: boolean
 }

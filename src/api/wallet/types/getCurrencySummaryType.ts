@@ -1,7 +1,17 @@
 import type {ResponseApiData} from '@/libs/http/interfaces'
 
 export interface CurrencySummaryResponse {
-  total_balance: string
+  currency_wallet_accounts: Array<CurrecncyWalletSchema>
+}
+
+export interface CurrecncyWalletSchema {
+  id: string
+  name: string
+  preset_wallet: string
+  wallet_type: 'customer'
+  primary: true
+  balance: string
+  status: string
   expire_date: string
 }
 

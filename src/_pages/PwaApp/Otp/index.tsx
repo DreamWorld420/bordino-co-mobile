@@ -3,7 +3,7 @@ import useResendOtp from '@/api/login/hooks/useResendOtp'
 import type {LoginApiDataResponse} from '@/api/login/types/loginType'
 import {AUTH_URLS} from '@/api/urls'
 import {PANDA_AUTH} from '@/constants/imagePaths'
-import {ONBOARDING, REGISTER} from '@/constants/routes'
+import {MAIN_APP, ONBOARDING, REGISTER} from '@/constants/routes'
 import Modal from '@/libs/components/atoms/Modal'
 import Slide from '@/libs/components/atoms/Slide'
 import TextField from '@/libs/components/fields/Textfield'
@@ -23,6 +23,7 @@ import {useCallback, useEffect, useState} from 'react'
 import OtpInput from 'react-otp-input'
 import useLoginForm from './loginForm/useForm'
 import type {loginFormValue} from './loginForm/validations'
+import {toast} from 'react-toastify'
 
 export default function SendOtp() {
   const [otp, setOtp] = useState('')
@@ -50,8 +51,19 @@ export default function SendOtp() {
   >({
     url: AUTH_URLS.LOGIN,
     hasHeader: false,
-    onError(error) {
-      console.log(error)
+    onSuccess(res: any) {
+      if (res.is_successful && userAlreadyExist) {
+        push(MAIN_APP.path)
+      }
+      if (res.is_successful && !userAlreadyExist) {
+        push(ONBOARDING.path)
+      }
+    },
+    onError(err: any) {
+      const error = err.response.data.errors.non_field_errors
+      if (error && error.length > 0) {
+        toast.error(error[0])
+      }
     },
   })
 
@@ -63,10 +75,10 @@ export default function SendOtp() {
   }, [response?.result?.tokens, login])
 
   useEffect(() => {
-    if (accessToken) {
-      push(ONBOARDING.path)
+    if (accessToken && userAlreadyExist) {
+      push(MAIN_APP.path)
     }
-  }, [accessToken, push])
+  }, [accessToken, push, userAlreadyExist])
 
   const handleChangeOtp = useCallback(
     (otp: string) => {

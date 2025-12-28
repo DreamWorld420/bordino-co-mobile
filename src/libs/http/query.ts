@@ -3,7 +3,7 @@ import {
   type UseQueryOptions,
 } from '@tanstack/react-query'
 import requester, {type RequestError} from './requester'
-import {useMemo} from 'react'
+import {useMemo, useCallback} from 'react'
 import useAuthStore from '@libs/stores/authStore'
 import type {Modify} from '@libs/utils/ts'
 
@@ -13,17 +13,34 @@ export interface ApiResponse<TData> {
 }
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
 const apiBaseWithoutVersion = apiBaseUrl?.replace(/\/api\/v1\/?$/, '')
-async function refreshAccessToken(refreshToken: string) {
-  const response = await requester.post<{
-    result: {
-      access: string
-    }
-  }>(apiBaseWithoutVersion + '/token/refresh/', {
-    refresh: refreshToken,
-  })
 
-  const {result} = response.data
-  return {newAccessToken: result.access}
+// Track ongoing refresh to prevent concurrent refresh attempts
+let refreshPromise: Promise<{newAccessToken: string}> | null = null
+
+async function refreshAccessToken(refreshToken: string) {
+  // If a refresh is already in progress, wait for it instead of starting a new one
+  if (refreshPromise) {
+    return refreshPromise
+  }
+
+  refreshPromise = requester
+    .post<{
+      result: {
+        access: string
+      }
+    }>(apiBaseWithoutVersion + '/token/refresh/', {
+      refresh: refreshToken,
+    })
+    .then(response => {
+      const {result} = response.data
+      return {newAccessToken: result.access}
+    })
+    .finally(() => {
+      // Clear the promise after completion (success or failure)
+      refreshPromise = null
+    })
+
+  return refreshPromise
 }
 
 async function fetchWithAuth(
@@ -64,15 +81,6 @@ async function fetchWithAuth(
   }
 }
 
-function createDefaultFetcher(
-  url: string,
-  headers?: Record<string, string>,
-  refreshToken?: string
-) {
-  return async () =>
-    fetchWithAuth(url, refreshToken ?? '', headers ?? undefined)
-}
-
 export interface QueryOptions<D, E> extends Modify<
   UseQueryOptions<D, E>,
   {queryKey?: UseQueryOptions<D, E>['queryKey']}
@@ -86,37 +94,55 @@ export default function useQuery<TData, TError = RequestError | null>(
 ) {
   const {accessToken, refreshToken} = useAuthStore()
 
+  // Determine query parameters
+  const url = typeof options === 'string' ? options : options.url
+  const useAuth =
+    typeof options === 'string' ? true : (options.headers ?? false)
+  const queryKey =
+    typeof options === 'string'
+      ? [options]
+      : (options.queryKey ?? [options.url])
+  const enabled =
+    typeof options === 'string'
+      ? undefined
+      : useAuth && options.enabled
+        ? !!accessToken && options.enabled
+        : options.enabled
+
+  // Create stable queryFn that reads token dynamically
+  // This prevents refetch when token changes, only refetches when url/refreshToken changes
+  const queryFn = useCallback(
+    () => {
+      const {getState} = useAuthStore
+      const currentAccessToken = getState().accessToken
+      const headers =
+        useAuth && currentAccessToken
+          ? {Authorization: `Bearer ${currentAccessToken}`}
+          : undefined
+
+      return fetchWithAuth(url, refreshToken ?? '', headers)
+    },
+    [url, useAuth, refreshToken] // Only depend on stable values
+  )
+
   const queryOptions: UseQueryOptions<
     ApiResponse<TData>,
     TError
   > = useMemo(() => {
     if (typeof options === 'string') {
       return {
-        queryKey: [options],
-        queryFn: createDefaultFetcher(
-          options,
-          accessToken ? {Authorization: `Bearer ${accessToken}`} : undefined,
-          refreshToken ?? undefined
-        ),
+        queryKey,
+        queryFn,
       }
     }
 
-    const headers = options.headers
-      ? {Authorization: `Bearer ${accessToken}`}
-      : undefined
-
     return {
       ...options,
-      queryKey: options.queryKey ?? [options.url],
-      enabled:
-        options.headers && options.enabled
-          ? !!accessToken && options.enabled
-          : options.enabled,
-      queryFn:
-        options.queryFn ??
-        createDefaultFetcher(options.url, headers, refreshToken ?? undefined),
+      queryKey,
+      enabled,
+      queryFn: options.queryFn ?? queryFn,
     }
-  }, [accessToken, options, refreshToken])
+  }, [options, queryKey, enabled, queryFn])
 
   const {data: response, ...rest} = useTanStackQuery<
     ApiResponse<TData>,

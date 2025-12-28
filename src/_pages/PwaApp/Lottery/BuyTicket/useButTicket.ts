@@ -74,9 +74,7 @@ export default function useButTicket() {
 
   const {submitHandler, isSending} = useMutate<
     ResponseApiData<BuyTicketResponse>,
-    {
-      numbers: number[]
-    }
+    {}
   >({
     url: LOTTERY_URLS.BUY_TICKET,
     method: 'POST',
@@ -84,8 +82,8 @@ export default function useButTicket() {
   })
 
   const handleSubmit = useCallback(() => {
-    submitHandler({numbers: selectedBalls})
-  }, [selectedBalls, submitHandler])
+    submitHandler({})
+  }, [submitHandler])
 
   const handleOpenModal = () => {
     setIsModalOpen(true)

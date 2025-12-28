@@ -6,6 +6,7 @@ import Box from '@libs/components/atoms/Box'
 import RemainingDayIconMessage from '@libs/components/IconMessage/RemainingDayIconMessage'
 import styled from '@libs/styles/styled'
 import {useEffect, useMemo} from 'react'
+import ScoreIconMessage from '../IconMessage/ScoreIconMessage'
 
 export default function Navbar() {
   const {setUser} = useUserStore()
@@ -38,7 +39,7 @@ export default function Navbar() {
   return (
     <AppBar>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
-        {/* <ScoreIconMessage score={tokenWalletData?.amount} /> */}
+        <ScoreIconMessage score={20} />
         <RemainingDayIconMessage
           remainingDay={data?.result.consecutive_active_days as number}
         />

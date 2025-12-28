@@ -12,9 +12,13 @@ export const registerSchema = yup.object({
         return /^[0-9]*$/.test(value || '')
       }
     )
-    .test('start-with-0-or-9', 'شماره تلفن باید با ۰ یا ۹ شروع شود', value => {
-      return value?.startsWith('0') || value?.startsWith('9')
-    })
+    .test(
+      'start-with-09-or-9',
+      'شماره تلفن باید با 09 یا 9 شروع شود',
+      value => {
+        return value?.startsWith('09') || value?.startsWith('9')
+      }
+    )
     .test('length', 'شماره تلفن باید 10 یا 11 رقم باشد', value => {
       if (!value) return false
       if (value.startsWith('0')) {

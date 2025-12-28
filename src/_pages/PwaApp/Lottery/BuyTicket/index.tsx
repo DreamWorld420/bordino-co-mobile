@@ -60,7 +60,7 @@ export default function BuyTicket() {
           </Typography>
         </Box>
         <BallGrid>
-          {[...Array(99)].map((_, i) => {
+          {[...Array(40)].map((_, i) => {
             const num = i + 1
             const isSelected = selectedBalls.includes(num)
 
@@ -146,9 +146,6 @@ export default function BuyTicket() {
           isLoading={isSubmitting}
           disabled={selectedBalls.length !== 6 || isSubmitting}
           onClick={handleSubmit}
-          sx={{
-            mt: 3,
-          }}
         >
           ثبت بلیط
         </LoadingButton>

@@ -1,24 +1,18 @@
 'use client'
-import useGetCustomerProfile from '@/api/customer/hooks/useGetCustomerProfile'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
-import {FEMALE, MALE, SCORE_FULL, TICKET_V2} from '@/constants/imagePaths'
+import {SCORE_FULL, TICKET_V2} from '@/constants/imagePaths'
 import ExchangeDrawer from '@/libs/components/Drawer/ExchangeDrawer'
 import ImageBox from '@/libs/components/ImageBox'
 import BasicTabs from '@/libs/components/Tabs'
-import BackIcon from '@/libs/components/icons/components/Back'
-import GameIcon from '@/libs/components/icons/components/Game'
 import WalletIcon from '@/libs/components/icons/components/Wallet'
 import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
-import Avatar from '@libs/components/atoms/Avatar'
 import Box from '@libs/components/atoms/Box'
 import Button from '@libs/components/atoms/Button'
 import Divider from '@libs/components/atoms/Divider'
-import IconButton from '@libs/components/atoms/IconButton'
 import LinearProgress from '@libs/components/atoms/LinearProgress'
 import Typography from '@libs/components/atoms/Typography'
 import styled from '@libs/styles/styled'
-import {useRouter} from 'next/navigation'
-import {useMemo, useState} from 'react'
+import {useState} from 'react'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -37,14 +31,7 @@ export default function Wallet() {
     handleBuyTicket,
   } = useWallet()
 
-  const {data} = useGetCustomerProfile()
-  const {push} = useRouter()
   const [metaData, setMetaData] = useState<WalletSchema>()
-  const imageSrc = useMemo(() => {
-    if (data?.result?.image_url) return data.result.image_url
-    if (data?.result?.gender === 'M') return MALE
-    return FEMALE
-  }, [data?.result?.image_url, data?.result?.gender])
 
   const renderWalletCard = (walletData: WalletSchema, index: number) => {
     const totalPoints = Number(walletData?.total_points)
@@ -202,22 +189,6 @@ export default function Wallet() {
         gap: 2,
       }}
     >
-      {/* Header */}
-      <HeaderWrapper>
-        <Box display='flex' alignItems='center' gap={1}>
-          <IconButton onClick={() => push('/pwa/main')}>
-            <BackIcon />
-          </IconButton>
-          <Typography variant='14-regular' color='text.primary'>
-            بازگشت
-          </Typography>
-        </Box>
-        <Box display='flex' alignItems='center' gap={1.5}>
-          <Avatar sx={{width: 32, height: 32}} src={imageSrc} />
-          <GameIcon />
-        </Box>
-      </HeaderWrapper>
-
       {/* Wallet Cards Slider */}
       <SwiperContainer>
         <Swiper
@@ -263,13 +234,6 @@ export default function Wallet() {
     </PwaAppPageLayout>
   )
 }
-
-const HeaderWrapper = styled(Box)(({theme}) => ({
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  padding: theme.spacing(2, 2, 1, 2),
-}))
 
 const SwiperContainer = styled(Box)(() => ({
   width: '100%',

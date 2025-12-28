@@ -1,10 +1,10 @@
 'use client'
+import type {CurrecncyWalletSchema} from '@/api/wallet/types/getCurrencySummaryType'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 import {SCORE_FULL, TICKET_V2} from '@/constants/imagePaths'
 import ExchangeDrawer from '@/libs/components/Drawer/ExchangeDrawer'
 import ImageBox from '@/libs/components/ImageBox'
 import BasicTabs from '@/libs/components/Tabs'
-import WalletIcon from '@/libs/components/icons/components/Wallet'
 import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
 import Box from '@libs/components/atoms/Box'
 import Button from '@libs/components/atoms/Button'
@@ -19,26 +19,96 @@ import 'swiper/css/pagination'
 import {Navigation} from 'swiper/modules'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import useWallet from './useWallet'
+import {isoStringToString} from '@/libs/utils/date'
 
 export default function Wallet() {
   const {
-    pointsSummary,
+    concatWallets,
     handleExchange,
     isDrawerOpen,
     handleDrawerClose,
     walletTabs,
+    currencyWalletTabs,
     ticketPrice,
     handleBuyTicket,
   } = useWallet()
 
   const [metaData, setMetaData] = useState<WalletSchema>()
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
 
-  const renderWalletCard = (walletData: WalletSchema, index: number) => {
-    const totalPoints = Number(walletData?.total_points)
-    const tickets = walletData?.total_tickets
-    const currentPoints = Number(walletData?.current_points)
-    const requiredPoints = Number(walletData?.required_points)
-    const remainingPoints = Number(walletData?.remaining_points)
+  const renderWalletCard = (
+    walletData: WalletSchema | CurrecncyWalletSchema,
+    index: number
+  ) => {
+    const isPointsWallet = 'total_points' in walletData
+    if (!isPointsWallet) {
+      const currencyWallet = walletData as CurrecncyWalletSchema
+      return (
+        <WalletCard
+          key={index}
+          sx={{backgroundColor: '#E9EEF3', border: '1px solid #9AB2C9'}}
+        >
+          <CardHeader>
+            <Box display='flex' alignItems='center' gap={1}>
+              <ImageBox src='/media/App/wallet/currency.svg' />
+              <Typography variant='14-medium' color='text.primary'>
+                کیف نقدی
+              </Typography>
+            </Box>
+          </CardHeader>
+          <CardContent>
+            <Box
+              display='flex'
+              width={'100%'}
+              justifyContent={'space-between'}
+              gap={1.5}
+            >
+              <Typography variant='14-regular'>موجودی:</Typography>
+              <Typography variant='14-medium' color='text.primary'>
+                {currencyWallet.balance} تومان
+              </Typography>
+            </Box>
+            <Box
+              display='flex'
+              width={'100%'}
+              justifyContent={'space-between'}
+              gap={1.5}
+            >
+              <Typography variant='14-regular'>تاریخ انقضا:</Typography>
+              <Typography variant='14-medium' color='text.primary'>
+                {isoStringToString(currencyWallet.expire_date)}
+              </Typography>
+            </Box>
+            <Box display='flex' justifyContent='center'>
+              <Button
+                onClick={() => {
+                  handleExchange()
+                  setMetaData(pointsWallet)
+                }}
+                sx={theme => ({
+                  backgroundColor: '#235789',
+                  borderRadius: '16px 16px 0 0',
+                  padding: theme.spacing(1.5, 2),
+                  border: '1px solid #BBCBDA',
+                  width: '80%',
+                })}
+              >
+                <Typography variant='14-medium' color='white'>
+                  برداشت موجودی
+                </Typography>
+              </Button>
+            </Box>
+          </CardContent>
+        </WalletCard>
+      )
+    }
+
+    const pointsWallet = walletData as WalletSchema
+    const totalPoints = Number(pointsWallet?.total_points)
+    const tickets = pointsWallet?.total_tickets
+    const currentPoints = Number(pointsWallet?.current_points)
+    const requiredPoints = Number(pointsWallet?.required_points)
+    const remainingPoints = Number(pointsWallet?.remaining_points)
     const progressPercentage =
       requiredPoints > 0
         ? Math.min(100, (currentPoints / requiredPoints) * 100)
@@ -48,9 +118,9 @@ export default function Wallet() {
       <WalletCard key={index}>
         <CardHeader>
           <Box display='flex' alignItems='center' gap={1}>
-            <WalletIcon strokeColor='#E63946' />
+            <ImageBox src='/media/App/wallet/points.svg' />
             <Typography variant='14-medium' color='text.primary'>
-              {walletData.name}
+              {pointsWallet.name}
             </Typography>
           </Box>
           <Box
@@ -156,7 +226,7 @@ export default function Wallet() {
             <Button
               onClick={() => {
                 handleExchange()
-                setMetaData(walletData)
+                setMetaData(pointsWallet)
               }}
               sx={theme => ({
                 backgroundColor: '#FFBA51',
@@ -197,9 +267,10 @@ export default function Wallet() {
           navigation={false}
           style={{padding: '0 16px'}}
           spaceBetween={20}
+          onSlideChange={swiper => setActiveSlideIndex(swiper.activeIndex)}
         >
-          {pointsSummary &&
-            pointsSummary.token_wallet_accounts.map((card, index) => (
+          {concatWallets &&
+            concatWallets.map((card, index) => (
               <SwiperSlide key={index}>
                 {renderWalletCard(card, index)}
               </SwiperSlide>
@@ -208,17 +279,23 @@ export default function Wallet() {
       </SwiperContainer>
 
       {/* Tabs */}
-      <BasicTabs
-        tabs={walletTabs}
-        TabSx={{fontSize: 13, padding: theme => theme.spacing(1)}}
-        contentSx={theme => ({padding: theme.spacing(3, 2)})}
-        indicatorColor='error.main'
-        variants='standard'
-        headerSx={{
-          borderBottom: '1px solid',
-          borderColor: 'grey.200',
-        }}
-      />
+      {concatWallets && concatWallets[activeSlideIndex] && (
+        <BasicTabs
+          tabs={
+            'total_points' in concatWallets[activeSlideIndex]
+              ? walletTabs
+              : currencyWalletTabs
+          }
+          TabSx={{fontSize: 13, padding: theme => theme.spacing(1)}}
+          contentSx={theme => ({padding: theme.spacing(3, 2)})}
+          indicatorColor='error.main'
+          variants='standard'
+          headerSx={{
+            borderBottom: '1px solid',
+            borderColor: 'grey.200',
+          }}
+        />
+      )}
 
       {/* Exchange Drawer */}
       {metaData && (

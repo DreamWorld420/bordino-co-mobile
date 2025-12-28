@@ -12,6 +12,8 @@ import BaseDrawer from '../BaseDrawer'
 // eslint-disable-next-line no-restricted-imports
 import {Divider} from '@mui/material'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
+import useMutate from '@/libs/http/useMutate'
+import type {ResponseApiData} from '@/libs/http/interfaces'
 
 interface Props extends Omit<BaseDrawerModalProps, 'children'> {
   handleBuyTicket: (ticketCount: number) => void
@@ -42,11 +44,20 @@ export default function ExchangeDrawer({
     []
   )
 
+  const {submitHandler: buyTicketSubmit} = useMutate<
+    ResponseApiData<unknown>,
+    {}
+  >({
+    url: 'https://api.dev.bordino.co/api/v1/lotteries/ticket/',
+    method: 'POST',
+  })
+
   const handleBuyTicketClick = useCallback(() => {
     if (hasEnoughPoints) {
+      buyTicketSubmit({})
       handleBuyTicket(ticketCount)
     }
-  }, [hasEnoughPoints, handleBuyTicket, ticketCount])
+  }, [hasEnoughPoints, handleBuyTicket, ticketCount, buyTicketSubmit])
 
   return (
     <BaseDrawer

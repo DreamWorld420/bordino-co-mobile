@@ -1,5 +1,4 @@
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
-import {LOTTERY as LOTTERY_URLS} from '@/api/urls'
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
 import {MAIN_APP, WALLET} from '@/constants/routes'
 import type {ResponseApiData} from '@/libs/http/interfaces'
@@ -74,15 +73,15 @@ export default function useButTicket() {
 
   const {submitHandler, isSending} = useMutate<
     ResponseApiData<BuyTicketResponse>,
-    {}
+    {numbers: number[]}
   >({
-    url: LOTTERY_URLS.BUY_TICKET,
-    method: 'POST',
+    url: 'https://api.dev.bordino.co/api/v1/lotteries/ticket/numbers/',
+    method: 'PATCH',
     onSuccess: handleButTicketSuccess,
   })
 
   const handleSubmit = useCallback(() => {
-    submitHandler({})
+    submitHandler({numbers: [100]})
   }, [submitHandler])
 
   const handleOpenModal = () => {

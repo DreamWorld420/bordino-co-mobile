@@ -6,6 +6,7 @@ import LotteryCard from '@/libs/components/cards/wallet/LotteryCard'
 import TransactionsCard from '@/libs/components/cards/wallet/TransactionsCard'
 import Box from '@libs/components/atoms/Box'
 import Divider from '@libs/components/atoms/Divider'
+import Typography from '@libs/components/atoms/Typography'
 import {DEFAULT_IMAGE} from '@/constants/imagePaths'
 import {isoStringToString} from '@/libs/utils/date'
 import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
@@ -84,6 +85,79 @@ export default function useWallet() {
     },
   ]
 
+  const currencyWalletTabs = [
+    {
+      label: 'حسابهای بانکی',
+      content: (
+        <Box display='flex' flexDirection='column' gap={2}>
+          {currencySummary?.result?.currency_wallet_accounts?.map(
+            (account, index, array) => (
+              <Fragment key={account.id}>
+                <Box
+                  sx={{
+                    padding: 2,
+                    borderRadius: 2,
+                    backgroundColor: 'grey.50',
+                    border: '1px solid',
+                    borderColor: 'grey.200',
+                  }}
+                >
+                  <Box
+                    display='flex'
+                    alignItems='center'
+                    justifyContent='space-between'
+                    mb={1}
+                  >
+                    <Box display='flex' alignItems='center' gap={1}>
+                      {account.status === 'valid' && (
+                        <Box
+                          sx={{
+                            padding: '2px 8px',
+                            borderRadius: 1,
+                            backgroundColor: 'success.main',
+                            color: 'common.white',
+                            fontSize: 12,
+                          }}
+                        >
+                          تایید شده
+                        </Box>
+                      )}
+                      <Typography variant='14-medium'>
+                        {account.name}
+                      </Typography>
+                    </Box>
+                  </Box>
+                  <Typography variant='12-regular' color='text.secondary'>
+                    {account.balance} تومان
+                  </Typography>
+                </Box>
+                {index < array.length - 1 && <Divider />}
+              </Fragment>
+            )
+          )}
+        </Box>
+      ),
+    },
+    {
+      label: 'تراکنش ها',
+      content: (
+        <Box display='flex' flexDirection='column' gap={2}>
+          {transactionsData.map((transaction, index, array) => (
+            <Fragment key={`${transaction.title}-${index}`}>
+              <TransactionsCard
+                title={transaction.title}
+                date={transaction.date}
+                amount={transaction.amount}
+                image={transaction.image}
+              />
+              {index < array.length - 1 && <Divider />}
+            </Fragment>
+          ))}
+        </Box>
+      ),
+    },
+  ]
+
   const handleBuyTicket = useCallback(
     (ticketCount: number) => {
       push(
@@ -110,6 +184,7 @@ export default function useWallet() {
     currencySummary: currencySummary?.result,
     concatWallets,
     walletTabs,
+    currencyWalletTabs,
     isDrawerOpen,
     handleDrawerClose,
     handleExchange,

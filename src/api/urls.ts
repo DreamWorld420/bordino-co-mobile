@@ -22,6 +22,11 @@ export const WALLET = {
   GET_POINTS_SUMMARY: 'wallet/points/summary/',
   GET_CURRENCY_SUMMARY: 'wallet/currency/summary/',
   GET_POINTS_TRANSACTIONS: 'wallet/points/transactions/',
+  GET_CURRENCY_TRANSACTIONS: 'wallet/currency/transactions/',
+  GET_BANKS: 'wallet/banks/',
+  GET_BANK_ACCOUNTS: 'wallet/bank-accounts/',
+  CREATE_BANK_ACCOUNT: 'wallet/bank-accounts/',
+  WITHDRAW_CURRENCY: 'wallet/currency/withdraw/',
 }
 
 export const LOTTERY = {

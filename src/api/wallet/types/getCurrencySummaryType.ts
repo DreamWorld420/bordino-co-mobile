@@ -13,6 +13,8 @@ export interface CurrecncyWalletSchema {
   balance: string
   status: string
   expire_date: string
+  iban?: string
+  bank_logo?: string
 }
 
 export type CurrencySummaryApiResponse =

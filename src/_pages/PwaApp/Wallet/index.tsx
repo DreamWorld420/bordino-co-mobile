@@ -3,6 +3,8 @@ import type {CurrecncyWalletSchema} from '@/api/wallet/types/getCurrencySummaryT
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 import {SCORE_FULL, TICKET_V2} from '@/constants/imagePaths'
 import ExchangeDrawer from '@/libs/components/Drawer/ExchangeDrawer'
+import AddBankAccountDrawer from '@/libs/components/Drawer/AddBankAccountDrawer'
+import WithdrawCurrencyDrawer from '@/libs/components/Drawer/WithdrawCurrencyDrawer'
 import ImageBox from '@/libs/components/ImageBox'
 import BasicTabs from '@/libs/components/Tabs'
 import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
@@ -22,19 +24,31 @@ import useWallet from './useWallet'
 import {isoStringToString} from '@/libs/utils/date'
 
 export default function Wallet() {
+  const [metaData, setMetaData] = useState<WalletSchema>()
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
+
   const {
     concatWallets,
     handleExchange,
     isDrawerOpen,
     handleDrawerClose,
+    isAddBankAccountDrawerOpen,
+    handleAddBankAccountDrawerClose,
+    handleAddAccount,
+    isCreatingBankAccount,
+    isWithdrawCurrencyDrawerOpen,
+    handleWithdrawCurrencyDrawerOpen,
+    handleWithdrawCurrencyDrawerClose,
+    handleWithdraw,
+    isWithdrawingCurrency,
+    handleAddIbanFromWithdraw,
+    selectedCurrencyWallet,
+    bankAccounts,
     walletTabs,
     currencyWalletTabs,
     ticketPrice,
     handleBuyTicket,
-  } = useWallet()
-
-  const [metaData, setMetaData] = useState<WalletSchema>()
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
+  } = useWallet({activeSlideIndex})
 
   const renderWalletCard = (
     walletData: WalletSchema | CurrecncyWalletSchema,
@@ -81,10 +95,7 @@ export default function Wallet() {
             </Box>
             <Box display='flex' justifyContent='center'>
               <Button
-                onClick={() => {
-                  handleExchange()
-                  setMetaData(pointsWallet)
-                }}
+                onClick={() => handleWithdrawCurrencyDrawerOpen(currencyWallet)}
                 sx={theme => ({
                   backgroundColor: '#235789',
                   borderRadius: '16px 16px 0 0',
@@ -306,6 +317,33 @@ export default function Wallet() {
           handleBuyTicket={handleBuyTicket}
           metaData={metaData as WalletSchema}
           ticketPrice={ticketPrice ?? 0}
+        />
+      )}
+
+      {/* Add Bank Account Drawer */}
+      <AddBankAccountDrawer
+        open={isAddBankAccountDrawerOpen}
+        onClose={() => {
+          handleAddBankAccountDrawerClose()
+          // If withdraw drawer was open, keep it open
+          if (isWithdrawCurrencyDrawerOpen && selectedCurrencyWallet) {
+            // Don't close withdraw drawer
+          }
+        }}
+        onAddAccount={handleAddAccount}
+        isCreating={isCreatingBankAccount}
+      />
+
+      {/* Withdraw Currency Drawer */}
+      {selectedCurrencyWallet && (
+        <WithdrawCurrencyDrawer
+          open={isWithdrawCurrencyDrawerOpen}
+          onClose={handleWithdrawCurrencyDrawerClose}
+          currencyWallet={selectedCurrencyWallet}
+          bankAccounts={bankAccounts}
+          onWithdraw={handleWithdraw}
+          onAddIban={handleAddIbanFromWithdraw}
+          isWithdrawing={isWithdrawingCurrency}
         />
       )}
     </PwaAppPageLayout>

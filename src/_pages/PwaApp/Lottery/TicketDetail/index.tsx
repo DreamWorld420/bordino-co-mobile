@@ -96,6 +96,7 @@ export default function TicketDetail() {
         >
           <Typography>توپ‌های انتخاب‌شده</Typography>
           <SelectedBallsRow sx={{mx: 'auto', flexDirection: 'row'}}>
+            {/* TODO: Should send from Mahdi */}
             {(data?.result?.numbers || []).map(number => (
               <Ball key={number} num={number} />
             ))}

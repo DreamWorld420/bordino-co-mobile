@@ -93,5 +93,4 @@ const TransactionCardWrapper = styled(Box)(({theme}) => ({
   backgroundColor: theme.palette.common.white,
   border: '1px solid',
   borderColor: theme.palette.grey[200],
-  width: '100%',
 }))

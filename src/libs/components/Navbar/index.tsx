@@ -3,15 +3,16 @@ import {FEMALE, MALE} from '@/constants/imagePaths'
 import useUserStore from '@/libs/stores/userStore'
 import Avatar from '@libs/components/atoms/Avatar'
 import Box from '@libs/components/atoms/Box'
-import RemainingDayIconMessage from '@libs/components/IconMessage/RemainingDayIconMessage'
 import styled from '@libs/styles/styled'
 import {useEffect, useMemo} from 'react'
 import ScoreIconMessage from '../IconMessage/ScoreIconMessage'
+import useGetPointsSummary from '@/api/wallet/hooks/useGetPointsSummary'
 
 export default function Navbar() {
   const {setUser} = useUserStore()
 
   const {data} = useGetCustomerProfile()
+  const {data: pointsSummary} = useGetPointsSummary()
 
   // const {tokenWalletData} = useExtractWallets()
 
@@ -39,10 +40,12 @@ export default function Navbar() {
   return (
     <AppBar>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
-        <ScoreIconMessage score={20} />
-        <RemainingDayIconMessage
-          remainingDay={data?.result.consecutive_active_days as number}
+        <ScoreIconMessage
+          score={pointsSummary?.result?.token_wallet_accounts[0].amount ?? 0}
         />
+        {/* <RemainingDayIconMessage
+          remainingDay={data?.result.consecutive_active_days as number}
+        /> */}
       </AppBarItemWrapper>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
         <Avatar sx={{width: 32, height: 32}} src={imageSrc} />

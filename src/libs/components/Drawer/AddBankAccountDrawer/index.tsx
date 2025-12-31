@@ -96,6 +96,7 @@ export default function AddBankAccountDrawer({
             maxWidth: '100%',
             margin: 0,
           }),
+          zIndex: 12001,
           ...sx,
         }}
         {...restProps}

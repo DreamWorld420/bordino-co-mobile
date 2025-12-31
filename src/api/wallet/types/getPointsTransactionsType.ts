@@ -5,7 +5,7 @@ export interface PointsTransaction {
   type: string
   amount: string
   is_positive: boolean
-  date: string
+  create_time: string
   icon: string | null
 }
 

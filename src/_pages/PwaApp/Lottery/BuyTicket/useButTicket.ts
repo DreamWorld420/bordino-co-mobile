@@ -92,6 +92,10 @@ export default function useButTicket() {
     setIsModalOpen(false)
   }
 
+  const handleBack = () => {
+    push(WALLET.path)
+  }
+
   return {
     isSnackbarOpen,
     handleCloseSnackbar,
@@ -104,5 +108,6 @@ export default function useButTicket() {
     handleOpenModal,
     handleCloseModal,
     isModalOpen,
+    handleBack,
   }
 }

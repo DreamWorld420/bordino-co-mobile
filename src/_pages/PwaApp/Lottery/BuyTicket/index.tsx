@@ -26,6 +26,7 @@ export default function BuyTicket() {
     handleOpenModal,
     handleCloseModal,
     isModalOpen,
+    handleBack,
   } = useButTicket()
 
   return (
@@ -36,6 +37,7 @@ export default function BuyTicket() {
         gap={1}
         mt={2}
         sx={{cursor: 'pointer'}}
+        onClick={handleBack}
       >
         <ArrowBackIo sx={{rotate: '180deg'}} />
         <Typography variant='14-medium'>بازگشت</Typography>

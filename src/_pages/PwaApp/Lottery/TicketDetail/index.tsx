@@ -2,8 +2,9 @@
 
 import useGetTicketDetail from '@/api/lottery/hooks/useGetTIcketDetail'
 import {TICKET_DETAIL as TicketDetailImage} from '@/constants/imagePaths'
-import {MAIN_APP} from '@/constants/routes'
+import {BUY_TICKET, MAIN_APP} from '@/constants/routes'
 import ImageBox from '@/libs/components/ImageBox'
+import {addSearchParamsToUrl} from '@/libs/utils/urls'
 import Box from '@/libs/components/atoms/Box'
 import Button from '@/libs/components/atoms/Button'
 import Divider from '@/libs/components/atoms/Divider'
@@ -24,7 +25,7 @@ export default function TicketDetail() {
   const {id} = useParams<{id: string}>()
   const searchParams = useSearchParams()
   const {push} = useRouter()
-  const {data} = useGetTicketDetail({id})
+  const {data, isLoading} = useGetTicketDetail({id})
 
   const ticketCount = Number(searchParams.get('ticketCount')) || 0
   const boughtCount = Number(searchParams.get('boughtCount')) || 0
@@ -44,7 +45,12 @@ export default function TicketDetail() {
       push(MAIN_APP.path)
     }
     if (boughtCount < ticketCount) {
-      alert('hi')
+      push(
+        addSearchParamsToUrl(BUY_TICKET.path, {
+          ticketCount: ticketCount.toString(),
+          boughtCount: boughtCount.toString(),
+        })
+      )
     }
   }, [boughtCount, push, ticketCount])
 
@@ -57,22 +63,24 @@ export default function TicketDetail() {
     }
   }, [boughtCount, ticketCount])
 
-  const ticketNameSplit = useMemo(() => {
-    return data?.result.name.split('-')
-  }, [data])
-
   const detailRowData = useMemo(() => {
+    if (!data?.result) return []
+
     return [
       {
         key: 'title',
-        value: ticketNameSplit?.[2],
+        value: data.result.name,
       },
       {
         key: 'id',
-        value: ticketNameSplit?.[1],
+        value: data.result.id,
       },
     ]
-  }, [ticketNameSplit])
+  }, [data])
+
+  if (isLoading || !data) {
+    return null
+  }
 
   return (
     <PwaAppPageLayout sx={{gap: 10}}>
@@ -88,7 +96,7 @@ export default function TicketDetail() {
         >
           <Typography>توپ‌های انتخاب‌شده</Typography>
           <SelectedBallsRow sx={{mx: 'auto', flexDirection: 'row'}}>
-            {data?.result?.numbers.map(number => (
+            {(data?.result?.numbers || []).map(number => (
               <Ball key={number} num={number} />
             ))}
           </SelectedBallsRow>

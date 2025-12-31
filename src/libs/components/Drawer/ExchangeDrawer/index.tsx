@@ -6,17 +6,20 @@ import InputAdornment from '@libs/components/atoms/InputAdornment'
 import TextFieldAtom from '@libs/components/atoms/TextField'
 import Typography from '@libs/components/atoms/Typography'
 import styled from '@libs/styles/styled'
-import React, {useCallback, useState} from 'react'
+import React, {useCallback, useMemo, useState} from 'react'
 import type {BaseDrawerModalProps} from '../BaseDrawer'
 import BaseDrawer from '../BaseDrawer'
 // eslint-disable-next-line no-restricted-imports
 import {Divider} from '@mui/material'
+import {WALLET} from '@/api/urls'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
+import type {ConvertPointsApiResponse} from '@/api/wallet/types/convertPointsType'
 import useMutate from '@/libs/http/useMutate'
-import type {ResponseApiData} from '@/libs/http/interfaces'
+import {addSearchParamsToUrl} from '@/libs/utils/urls'
+import {useRouter} from 'next/navigation'
+import {BUY_TICKET} from '@/constants/routes'
 
 interface Props extends Omit<BaseDrawerModalProps, 'children'> {
-  handleBuyTicket: (ticketCount: number) => void
   metaData: WalletSchema
   ticketPrice: number | string
 }
@@ -24,12 +27,12 @@ interface Props extends Omit<BaseDrawerModalProps, 'children'> {
 export default function ExchangeDrawer({
   open,
   sx,
-  handleBuyTicket,
   metaData,
   ticketPrice,
   ...restProps
 }: Readonly<Props>) {
   const [ticketCount, setTicketCount] = useState(1)
+  const {push} = useRouter()
 
   const numericPoints = Number(metaData.amount) || 0
   const numericTicketPrice = Number(ticketPrice) || 0
@@ -44,22 +47,49 @@ export default function ExchangeDrawer({
     []
   )
 
+  const url = useMemo(
+    () =>
+      addSearchParamsToUrl(WALLET.CONVERT_POINTS, {
+        token_wallet_account_id: metaData.id,
+      }),
+    [metaData.id]
+  )
+
+  const handleConvertSuccess = useCallback(
+    (data: ConvertPointsApiResponse) => {
+      const ticketsCreated = data.result?.tickets_created || 0
+      if (ticketsCreated > 0) {
+        // Close drawer and navigate to buy ticket page with ticket count
+        if (restProps.onClose) {
+          restProps.onClose()
+        }
+        push(
+          addSearchParamsToUrl(BUY_TICKET.path, {
+            ticketCount: ticketsCreated.toString(),
+            boughtCount: '0',
+          })
+        )
+      }
+    },
+    [push, restProps]
+  )
+
   const {submitHandler: buyTicketSubmit} = useMutate<
-    ResponseApiData<unknown>,
-    {}
+    ConvertPointsApiResponse,
+    {number_of_tickets: number}
   >({
-    url: 'https://api.dev.bordino.co/api/v1/lotteries/ticket/',
+    url,
     method: 'POST',
-    onSuccess: () => handleBuyTicket(ticketCount),
+    onSuccess: handleConvertSuccess,
   })
 
   const handleBuyTicketClick = useCallback(() => {
     if (hasEnoughPoints) {
       buyTicketSubmit({
-        token_wallet_account_id: metaData.id,
+        number_of_tickets: ticketCount,
       })
     }
-  }, [hasEnoughPoints, buyTicketSubmit, metaData.id])
+  }, [hasEnoughPoints, buyTicketSubmit, ticketCount])
 
   return (
     <BaseDrawer

@@ -1,13 +1,13 @@
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
+import {LOTTERY} from '@/api/urls'
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
-import {MAIN_APP, WALLET} from '@/constants/routes'
+import {TICKET_DETAIL, WALLET} from '@/constants/routes'
 import type {ResponseApiData} from '@/libs/http/interfaces'
-// import {LOTTERY, TICKET_DETAIL, WALLET} from '@/constants/routes'
 import useMutate from '@/libs/http/useMutate'
 import {addParamsToUrl, addSearchParamsToUrl} from '@/libs/utils/urls'
 // import {addSearchParamsToUrl} from '@/libs/utils/urls'
 import {useSearchParams, useRouter} from 'next/navigation'
-import {useCallback, useEffect, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 
 interface BuyTicketResponse {
   id: string
@@ -58,7 +58,7 @@ export default function useButTicket() {
     (data: ResponseApiData<BuyTicketResponse>) => {
       push(
         addSearchParamsToUrl(
-          addParamsToUrl(MAIN_APP.path, {
+          addParamsToUrl(TICKET_DETAIL.path, {
             id: data.result.id,
           }),
           {
@@ -75,14 +75,14 @@ export default function useButTicket() {
     ResponseApiData<BuyTicketResponse>,
     {numbers: number[]}
   >({
-    url: 'https://api.dev.bordino.co/api/v1/lotteries/ticket/numbers/',
+    url: LOTTERY.BUY_TICKET_NUMBERS,
     method: 'PATCH',
     onSuccess: handleButTicketSuccess,
   })
 
   const handleSubmit = useCallback(() => {
-    submitHandler({numbers: [100]})
-  }, [submitHandler])
+    submitHandler({numbers: selectedBalls})
+  }, [selectedBalls, submitHandler])
 
   const handleOpenModal = () => {
     setIsModalOpen(true)
@@ -95,6 +95,13 @@ export default function useButTicket() {
   const handleBack = () => {
     push(WALLET.path)
   }
+
+  const submitButtonText = useMemo(() => {
+    if (ticketCount > 1 && boughtCount < ticketCount) {
+      return `ثبت بلیط بعدی ${boughtCount + 1}/${ticketCount}`
+    }
+    return 'ثبت بلیط'
+  }, [ticketCount, boughtCount])
 
   return {
     isSnackbarOpen,
@@ -109,5 +116,6 @@ export default function useButTicket() {
     handleCloseModal,
     isModalOpen,
     handleBack,
+    submitButtonText,
   }
 }

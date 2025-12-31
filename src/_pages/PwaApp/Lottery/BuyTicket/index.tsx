@@ -27,6 +27,7 @@ export default function BuyTicket() {
     handleCloseModal,
     isModalOpen,
     handleBack,
+    submitButtonText,
   } = useButTicket()
 
   return (
@@ -149,7 +150,7 @@ export default function BuyTicket() {
           disabled={selectedBalls.length !== 6 || isSubmitting}
           onClick={handleSubmit}
         >
-          ثبت بلیط
+          {submitButtonText}
         </LoadingButton>
         <Snackbar
           open={isSnackbarOpen}

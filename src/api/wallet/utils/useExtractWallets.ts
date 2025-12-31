@@ -1,14 +1,16 @@
-import useGetWalletId from '@/api/wallet/hooks/useGetWalletId'
-import useGetWallets from '@/api/wallet/hooks/useGetWallets'
+import useGetPointsSummary from '@/api/wallet/hooks/useGetPointsSummary'
 import {useMemo} from 'react'
 
 export default function useExtractWallets() {
-  const {data} = useGetWalletId()
-  const {data: wallets} = useGetWallets({id: data?.result.results[0].id})
+  const {data: pointsSummary} = useGetPointsSummary()
 
   const tokenWalletData = useMemo(() => {
-    return wallets?.result.token_wallet_accounts[0]
-  }, [wallets])
+    return pointsSummary?.result?.token_wallet_accounts?.[0]
+  }, [pointsSummary])
+
+  const wallets = useMemo(() => {
+    return pointsSummary?.result
+  }, [pointsSummary])
 
   return {wallets, tokenWalletData}
 }

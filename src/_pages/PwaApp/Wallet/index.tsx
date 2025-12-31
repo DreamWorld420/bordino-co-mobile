@@ -47,7 +47,6 @@ export default function Wallet() {
     walletTabs,
     currencyWalletTabs,
     ticketPrice,
-    handleBuyTicket,
   } = useWallet({activeSlideIndex})
 
   const renderWalletCard = (
@@ -317,7 +316,6 @@ export default function Wallet() {
           open={isDrawerOpen}
           onClose={handleDrawerClose}
           title={'تبدیل امتیاز به بلیت'}
-          handleBuyTicket={handleBuyTicket}
           metaData={metaData as WalletSchema}
           ticketPrice={ticketPrice ?? 0}
         />

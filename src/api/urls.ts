@@ -16,7 +16,6 @@ export const CUSTOMER_URLS = {
 }
 
 export const WALLET = {
-  GET_WALLET_ID: 'wallet/',
   GET_WALLETS_LIST: 'wallet/customer/:id/',
   GET_TRANSACTIONS_LIST: 'wallet/transactions/ticket/',
   GET_POINTS_SUMMARY: 'wallet/points/summary/',
@@ -27,6 +26,7 @@ export const WALLET = {
   GET_BANK_ACCOUNTS: 'wallet/bank-accounts/',
   CREATE_BANK_ACCOUNT: 'wallet/bank-accounts/',
   WITHDRAW_CURRENCY: 'wallet/currency/withdraw/',
+  CONVERT_POINTS: 'wallet/points/convert-points/',
 }
 
 export const LOTTERY = {
@@ -36,4 +36,5 @@ export const LOTTERY = {
   BUY_TICKET: 'lotteries/ticket/',
   GET_TICKET_DETAIL: 'lotteries/ticket/:id/',
   GET_LOTTERY_FULL_DETAIL: 'lotteries/:id/results/',
+  BUY_TICKET_NUMBERS: 'lotteries/ticket/numbers/',
 }

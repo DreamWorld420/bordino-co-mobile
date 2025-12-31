@@ -82,17 +82,20 @@ export default function Wallet() {
                 {currencyWallet.balance} تومان
               </Typography>
             </Box>
-            <Box
-              display='flex'
-              width={'100%'}
-              justifyContent={'space-between'}
-              gap={1.5}
-            >
-              <Typography variant='14-regular'>تاریخ انقضا:</Typography>
-              <Typography variant='14-medium' color='text.primary'>
-                {isoStringToString(currencyWallet.expire_date)}
-              </Typography>
-            </Box>
+            {currencyWallet.expire_date && (
+              <Box
+                display='flex'
+                width={'100%'}
+                justifyContent={'space-between'}
+                gap={1.5}
+              >
+                <Typography variant='14-regular'>تاریخ انقضا:</Typography>
+                <Typography variant='14-medium' color='text.primary'>
+                  {isoStringToString(currencyWallet.expire_date)}
+                </Typography>
+              </Box>
+            )}
+
             <Box display='flex' justifyContent='center'>
               <Button
                 onClick={() => handleWithdrawCurrencyDrawerOpen(currencyWallet)}
@@ -129,7 +132,7 @@ export default function Wallet() {
       <WalletCard key={index}>
         <CardHeader>
           <Box display='flex' alignItems='center' gap={1}>
-            <ImageBox src='/media/App/wallet/points.svg' />
+            <ImageBox src='/media/App/wallet/point.svg' />
             <Typography variant='14-medium' color='text.primary'>
               {pointsWallet.name}
             </Typography>
@@ -228,9 +231,9 @@ export default function Wallet() {
             <Typography variant='12-regular' color='text.primary'>
               امتیاز باقیمانده برای گرفتن بلیت : {remainingPoints}
             </Typography>
-            <Typography variant='12-regular' color='text.secondary'>
+            {/* <Typography variant='12-regular' color='text.secondary'>
               تاریخ انقضا:
-            </Typography>
+            </Typography> */}
           </Box>
 
           <Box display='flex' justifyContent='center'>
@@ -361,7 +364,7 @@ const WalletCard = styled(Box)(({theme}) => ({
   display: 'flex',
   flexDirection: 'column',
   borderRadius: theme.shape.borderRadius * 4,
-  backgroundColor: theme.palette.common.white,
+  backgroundColor: ' rgba(255, 251, 251, 1)',
   border: '1px solid #FFC1CC',
   overflow: 'hidden',
   boxShadow: theme.shadows[2],

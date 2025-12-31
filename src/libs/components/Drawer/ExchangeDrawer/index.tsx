@@ -31,7 +31,7 @@ export default function ExchangeDrawer({
 }: Readonly<Props>) {
   const [ticketCount, setTicketCount] = useState(1)
 
-  const numericPoints = Number(metaData.current_points) || 0
+  const numericPoints = Number(metaData.amount) || 0
   const numericTicketPrice = Number(ticketPrice) || 0
   const totalNeededPoints = ticketCount * numericTicketPrice
   const hasEnoughPoints = numericPoints >= totalNeededPoints
@@ -50,14 +50,16 @@ export default function ExchangeDrawer({
   >({
     url: 'https://api.dev.bordino.co/api/v1/lotteries/ticket/',
     method: 'POST',
+    onSuccess: () => handleBuyTicket(ticketCount),
   })
 
   const handleBuyTicketClick = useCallback(() => {
     if (hasEnoughPoints) {
-      buyTicketSubmit({})
-      handleBuyTicket(ticketCount)
+      buyTicketSubmit({
+        token_wallet_account_id: metaData.id,
+      })
     }
-  }, [hasEnoughPoints, handleBuyTicket, ticketCount, buyTicketSubmit])
+  }, [hasEnoughPoints, buyTicketSubmit, metaData.id])
 
   return (
     <BaseDrawer
@@ -82,7 +84,7 @@ export default function ExchangeDrawer({
             <BalanceRow>
               <ImageBox src={SCORE_FULL} width={16} height={16} />
               <Typography variant='14-regular' color='text.primary'>
-                امتیازات شما : {metaData.current_points} امتیاز
+                امتیازات شما : {metaData.amount} امتیاز
               </Typography>
               <Divider orientation='vertical' sx={{height: 16}} />
               <ImageBox src={TICKET_V2} width={16} height={16} />
@@ -92,7 +94,6 @@ export default function ExchangeDrawer({
             </BalanceRow>
           </Box>
 
-          {/* Input Fields */}
           <Box display='flex' flexDirection='column' gap={2}>
             <Box>
               <Typography
@@ -147,7 +148,6 @@ export default function ExchangeDrawer({
             </Box>
           </Box>
 
-          {/* Warning Message */}
           <HintWrapper>
             <ImageBox src={HINT_STAR} width={20} height={20} />
             <Typography variant='14-medium' color='text.primary'>
@@ -155,7 +155,6 @@ export default function ExchangeDrawer({
             </Typography>
           </HintWrapper>
 
-          {/* Buy Button */}
           <Button
             onClick={handleBuyTicketClick}
             disabled={!hasEnoughPoints}

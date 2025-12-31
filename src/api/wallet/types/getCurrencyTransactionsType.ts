@@ -2,10 +2,11 @@ import type {ResponseApiData} from '@/libs/http/interfaces'
 
 export interface CurrencyTransaction {
   id: number
-  type: string
+  create_time: string
   amount: string
+  destination_name: string
+  type: string
   is_positive: boolean
-  date: string
   icon: string | null
 }
 

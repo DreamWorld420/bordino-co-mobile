@@ -26,7 +26,7 @@ function BankAccountCard({bankName, bankLogo, iban, status}: Readonly<Props>) {
 
   const getStatusConfig = () => {
     switch (status) {
-      case 'valid':
+      case 'approved':
         return {
           label: 'تایید شده',
           bgColor: '#EAFFF6',

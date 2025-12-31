@@ -77,7 +77,7 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     if (!pointsTransactions?.result.results) return []
     return pointsTransactions.result.results.map(transaction => ({
       title: transaction.type,
-      date: isoStringToString(transaction.date, true, true),
+      date: isoStringToString(transaction.create_time, true, true),
       amount: transaction.is_positive
         ? Number(transaction.amount)
         : -Number(transaction.amount),
@@ -88,18 +88,17 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
   const currencyTransactionsData = useMemo(() => {
     if (!currencyTransactions?.result.results) return []
     return currencyTransactions.result.results.map(transaction => {
-      const dateWithTime = isoStringToString(transaction.date, true, true)
-      const parts = dateWithTime.split(' ')
-      const timePart = parts.find(part => part.includes(':')) || ''
-      const datePart = parts.find(part => part.includes('/')) || ''
-      const formattedDate =
-        datePart && timePart ? `${datePart} - ${timePart}` : dateWithTime
+      const dateWithTime = isoStringToString(
+        transaction.create_time,
+        true,
+        true
+      )
       return {
         id: transaction.id,
         title: transaction.type,
-        date: formattedDate,
+        date: dateWithTime,
         amount: transaction.amount,
-        is_positive: transaction.is_positive,
+        destination: transaction.destination_name,
       }
     })
   }, [currencyTransactions])
@@ -273,10 +272,10 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
           {currencyTransactionsData.map((transaction, index, array) => (
             <Fragment key={`${transaction.id}-${index}`}>
               <CurrencyTransactionCard
-                title={transaction.title}
+                title={'انتقال وجه'}
                 date={transaction.date}
                 amount={transaction.amount}
-                destination={undefined}
+                destination={transaction.destination}
                 identifierNumber={undefined}
               />
               {index < array.length - 1 && <Divider />}

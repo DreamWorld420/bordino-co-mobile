@@ -7,7 +7,7 @@ import {useMemo} from 'react'
 
 export default function useLottery() {
   const {tokenWalletData} = useExtractWallets()
-  const {remainingTime} = useExtractLotteries()
+  const {remainingTime, activeLotteries} = useExtractLotteries()
   const {lotteryTickets} = useExtractLotteryTickets()
 
   const hasBall = useMemo(
@@ -32,5 +32,6 @@ export default function useLottery() {
     remainingTime,
     hasBallLength: hasBall?.length ?? 0,
     allTicket: lotteryTickets?.result.length,
+    activeLotteries,
   }
 }

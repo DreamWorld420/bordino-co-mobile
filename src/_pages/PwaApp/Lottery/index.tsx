@@ -17,8 +17,14 @@ import Typography from '@/libs/components/atoms/Typography'
 import {useRouter} from 'next/navigation'
 
 export default function Lottery() {
-  const {amount, lotteryTabs, remainingTime, allTicket, hasBallLength} =
-    useLottery()
+  const {
+    amount,
+    lotteryTabs,
+    remainingTime,
+    allTicket,
+    hasBallLength,
+    activeLotteries,
+  } = useLottery()
   const {push} = useRouter()
 
   return (
@@ -42,7 +48,7 @@ export default function Lottery() {
         giftPrice={120000000}
         remainingTime={remainingTime}
         sx={{mx: 1}}
-        title='قرعه‌کشی ماه دی'
+        title={activeLotteries?.name}
         dividerSx={{backgroundColor: '#A88D90'}}
         giftSx={{backgroundColor: '#2B1754', color: 'common.white', border: 0}}
         inputSx={{
@@ -51,7 +57,7 @@ export default function Lottery() {
           backgroundColor: '#FFA721',
         }}
         extraContent={
-          allTicket &&
+          !!allTicket &&
           !(allTicket === hasBallLength) && (
             <Button
               onClick={() => push(BUY_TICKET.path)}

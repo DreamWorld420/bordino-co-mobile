@@ -237,9 +237,6 @@ export default function Wallet() {
             <Typography variant='12-regular' color='text.primary'>
               امتیاز باقیمانده برای گرفتن بلیت : {remainingPoints}
             </Typography>
-            {/* <Typography variant='12-regular' color='text.secondary'>
-              تاریخ انقضا:
-            </Typography> */}
           </Box>
 
           <Box display='flex' justifyContent='center'>
@@ -271,6 +268,15 @@ export default function Wallet() {
       </WalletCard>
     )
   }
+
+  const currentWallet = concatWallets && concatWallets[activeSlideIndex]
+  const isPointsWallet = currentWallet && 'total_points' in currentWallet
+  const tabsData = currentWallet
+    ? isPointsWallet
+      ? walletTabs
+      : currencyWalletTabs
+    : []
+  const hasTabsData = tabsData && tabsData.length > 0
 
   return (
     <PwaAppPageLayout
@@ -304,40 +310,90 @@ export default function Wallet() {
       </Box>
 
       <SwiperContainer>
-        <Swiper
-          modules={[Navigation]}
-          slidesPerView={1}
-          navigation={false}
-          style={{padding: '0 16px'}}
-          spaceBetween={20}
-          onSlideChange={swiper => setActiveSlideIndex(swiper.activeIndex)}
-        >
-          {concatWallets &&
-            concatWallets.map((card, index) => (
+        {concatWallets && concatWallets.length > 0 ? (
+          <Swiper
+            modules={[Navigation]}
+            slidesPerView={1}
+            navigation={false}
+            style={{padding: '0 16px'}}
+            spaceBetween={20}
+            onSlideChange={swiper => setActiveSlideIndex(swiper.activeIndex)}
+          >
+            {concatWallets.map((card, index) => (
               <SwiperSlide key={index}>
                 {renderWalletCard(card, index)}
               </SwiperSlide>
             ))}
-        </Swiper>
+          </Swiper>
+        ) : (
+          <EmptyStateContainer>
+            <ImageBox src={QUESTION_ICON} width={64} height={64} />
+
+            <Typography
+              variant='16-medium'
+              color='text.secondary'
+              textAlign='center'
+            >
+              کیف پولی یافت نشد
+            </Typography>
+            <Typography
+              variant='12-regular'
+              color='text.disabled'
+              textAlign='center'
+            >
+              در حال حاضر هیچ کیف پول فعالی ندارید
+            </Typography>
+          </EmptyStateContainer>
+        )}
       </SwiperContainer>
+
       {/* Tabs */}
-      {concatWallets && concatWallets[activeSlideIndex] && (
-        <BasicTabs
-          tabs={
-            'total_points' in concatWallets[activeSlideIndex]
-              ? walletTabs
-              : currencyWalletTabs
-          }
-          TabSx={{fontSize: 13, padding: theme => theme.spacing(1)}}
-          contentSx={theme => ({padding: theme.spacing(3, 2)})}
-          indicatorColor='error.main'
-          variants='standard'
-          headerSx={{
-            borderBottom: '1px solid',
-            borderColor: 'grey.200',
-          }}
-        />
+      {currentWallet ? (
+        hasTabsData ? (
+          <BasicTabs
+            tabs={tabsData}
+            TabSx={{fontSize: 13, padding: theme => theme.spacing(1)}}
+            contentSx={theme => ({padding: theme.spacing(3, 2)})}
+            indicatorColor='error.main'
+            variants='standard'
+            headerSx={{
+              borderBottom: '1px solid',
+              borderColor: 'grey.200',
+            }}
+          />
+        ) : (
+          <EmptyStateContainer>
+            <ImageBox src={QUESTION_ICON} width={64} height={64} />
+            <Typography
+              variant='14-medium'
+              color='text.secondary'
+              textAlign='center'
+            >
+              اطلاعات تراکنشی برای این کیف پول موجود نیست
+            </Typography>
+          </EmptyStateContainer>
+        )
+      ) : concatWallets && concatWallets.length === 0 ? null : (
+        <EmptyStateContainer>
+          <ImageBox src={QUESTION_ICON} width={64} height={64} />
+
+          <Typography
+            variant='16-medium'
+            color='text.secondary'
+            textAlign='center'
+          >
+            کیف پولی یافت نشد
+          </Typography>
+          <Typography
+            variant='12-regular'
+            color='text.disabled'
+            textAlign='center'
+          >
+            در حال حاضر هیچ کیف پول فعالی ندارید
+          </Typography>
+        </EmptyStateContainer>
       )}
+
       {/* Exchange Drawer */}
       {metaData && (
         <ExchangeDrawer
@@ -431,4 +487,18 @@ const HeaderWrapper = styled(Box)(({theme}) => ({
   padding: theme.spacing(2, 1),
   paddingBottom: 0,
   width: '95%',
+}))
+
+const EmptyStateContainer = styled(Box)(({theme}) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: theme.spacing(6, 2),
+  gap: theme.spacing(2),
+  backgroundColor: theme.palette.grey[50],
+  borderRadius: theme.shape.borderRadius * 2,
+  border: `1px dashed ${theme.palette.grey[300]}`,
+  margin: theme.spacing(2, 0),
+  minHeight: '200px',
 }))

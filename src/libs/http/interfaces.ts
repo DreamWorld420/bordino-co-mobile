@@ -1,4 +1,4 @@
-import type {ApiResponse, QueryOptions} from './query'
+import type {Options, Res} from './query'
 import type {RequestError} from './requester'
 
 export interface ResponseApiData<Data> {
@@ -8,5 +8,7 @@ export interface ResponseApiData<Data> {
   status_code: number
 }
 
-export interface ExtendableOptions<D, E = RequestError | null>
-  extends Omit<QueryOptions<ApiResponse<D>, E>, 'url'> {}
+export interface ExtendableOptions<D, E = RequestError | null> extends Omit<
+  Options<Res<D>, E>,
+  'url'
+> {}

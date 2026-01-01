@@ -7,15 +7,16 @@ import ImageBox from '@libs/components/ImageBox'
 import styled from '@libs/styles/styled'
 import {useCallback} from 'react'
 import {useRouter} from 'next/navigation'
-import {APP_HOME} from '@/constants/routes'
+import {APP_HOME, MAIN_APP} from '@/constants/routes'
 import {LOGO_ADDRESS} from '@/constants/imagePaths'
+import useAuthStore from '@/libs/stores/authStore'
 
 export default function Navbar() {
   const {push} = useRouter()
-
+  const {isLoggedIn} = useAuthStore()
   const redirectToApp = useCallback(() => {
-    push(APP_HOME.path)
-  }, [push])
+    isLoggedIn ? push(MAIN_APP.path) : push(APP_HOME.path)
+  }, [isLoggedIn, push])
 
   return (
     <AppBar>

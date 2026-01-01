@@ -3,85 +3,83 @@ import {
   type UseQueryOptions,
 } from '@tanstack/react-query'
 import requester, {type RequestError} from './requester'
-import {useMemo, useCallback} from 'react'
+import {useMemo} from 'react'
 import useAuthStore from '@libs/stores/authStore'
-import type {Modify} from '@libs/utils/ts'
+// import useUserStore from '../stores/userStore'
+import axios from 'axios'
 
-export interface ApiResponse<TData> {
+export interface Res<TData> {
   data: TData
   statusCode: number
 }
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
-const apiBaseWithoutVersion = apiBaseUrl?.replace(/\/api\/v1\/?$/, '')
-
-// Track ongoing refresh to prevent concurrent refresh attempts
-let refreshPromise: Promise<{newAccessToken: string}> | null = null
+export type Modify<T, R> = Omit<T, keyof R> & R
 
 async function refreshAccessToken(refreshToken: string) {
-  // If a refresh is already in progress, wait for it instead of starting a new one
-  if (refreshPromise) {
-    return refreshPromise
-  }
-
-  refreshPromise = requester
-    .post<{
+  try {
+    const response = await axios.post<{
       result: {
         access: string
+        refresh: string
       }
-    }>(apiBaseWithoutVersion + '/token/refresh/', {
+    }>(`${process.env.NEXT_PUBLIC_WEB_SITE_URl}token/refresh/`, {
       refresh: refreshToken,
     })
-    .then(response => {
-      const {result} = response.data
-      return {newAccessToken: result.access}
-    })
-    .finally(() => {
-      // Clear the promise after completion (success or failure)
-      refreshPromise = null
-    })
 
-  return refreshPromise
+    const {
+      result: {access, refresh},
+    } = response.data
+    return {newAccessToken: access, newRefreshToken: refresh}
+  } catch (error: any) {
+    const status = error.response?.status
+    if (status === 401) {
+      // useAuthStore.getState().logout()
+      // useUserStore.getState().clearUser()
+      //un comment after fix this
+    }
+    throw error
+  }
 }
 
-async function fetchWithAuth(
-  url: string,
-  refreshToken: string,
-  headers?: Record<string, string>
-) {
-  const {getState} = useAuthStore
+async function fetchWithAuth(url: string, headers?: Record<string, string>) {
+  const {refreshToken: currentRefreshToken} = useAuthStore.getState()
 
   try {
     const {status, data} = await requester.get(url, {headers})
     return {statusCode: status, data}
   } catch (error: any) {
-    const accessToken = getState().accessToken
+    const {accessToken: currentAccessToken} = useAuthStore.getState()
 
     if (
       headers &&
-      (error.response?.status === 401 || !accessToken) &&
-      refreshToken
+      (error.response?.status === 401 || !currentAccessToken) &&
+      currentRefreshToken
     ) {
       try {
-        const {newAccessToken} = await refreshAccessToken(refreshToken)
-        getState().login(newAccessToken, refreshToken)
+        const {newAccessToken, newRefreshToken} =
+          await refreshAccessToken(currentRefreshToken)
+        useAuthStore.getState().login(newAccessToken, newRefreshToken)
 
         const {status, data} = await requester.get(url, {
           headers: {...headers, Authorization: `Bearer ${newAccessToken}`},
         })
         return {statusCode: status, data}
       } catch (refreshError: any) {
-        if (refreshError.response?.status === 401) {
-          getState().logout()
-        }
+        console.log(refreshError)
         throw refreshError
       }
     }
-
     throw error
   }
 }
 
-export interface QueryOptions<D, E> extends Modify<
+function createDefaultFetcher(url: string, headers?: Record<string, string>) {
+  async function fetcher() {
+    return await fetchWithAuth(url, headers ?? undefined)
+  }
+  return fetcher
+}
+
+export interface Options<D, E> extends Modify<
   UseQueryOptions<D, E>,
   {queryKey?: UseQueryOptions<D, E>['queryKey']}
 > {
@@ -90,68 +88,49 @@ export interface QueryOptions<D, E> extends Modify<
 }
 
 export default function useQuery<TData, TError = RequestError | null>(
-  options: QueryOptions<ApiResponse<TData>, TError> | string
+  options: Options<Res<TData>, TError> | string
 ) {
-  const {accessToken, refreshToken} = useAuthStore()
-
-  // Determine query parameters
-  const url = typeof options === 'string' ? options : options.url
-  const useAuth =
-    typeof options === 'string' ? true : (options.headers ?? false)
-  const queryKey =
-    typeof options === 'string'
-      ? [options]
-      : (options.queryKey ?? [options.url])
-  const enabled =
-    typeof options === 'string'
-      ? undefined
-      : useAuth && options.enabled
-        ? !!accessToken && options.enabled
-        : options.enabled
-
-  // Create stable queryFn that reads token dynamically
-  // This prevents refetch when token changes, only refetches when url/refreshToken changes
-  const queryFn = useCallback(
-    () => {
-      const {getState} = useAuthStore
-      const currentAccessToken = getState().accessToken
-      const headers =
-        useAuth && currentAccessToken
-          ? {Authorization: `Bearer ${currentAccessToken}`}
-          : undefined
-
-      return fetchWithAuth(url, refreshToken ?? '', headers)
-    },
-    [url, useAuth, refreshToken] // Only depend on stable values
-  )
-
-  const queryOptions: UseQueryOptions<
-    ApiResponse<TData>,
-    TError
-  > = useMemo(() => {
+  const _options: UseQueryOptions<Res<TData>, TError> = useMemo(() => {
     if (typeof options === 'string') {
+      const {accessToken: currentAccessToken} = useAuthStore.getState()
+
       return {
-        queryKey,
-        queryFn,
+        queryKey: [options],
+        queryFn: createDefaultFetcher(
+          options,
+          currentAccessToken
+            ? {Authorization: `Bearer ${currentAccessToken}`}
+            : undefined
+        ),
       }
     }
 
+    const {accessToken: currentAccessToken} = useAuthStore.getState()
+    const headers =
+      options.headers && currentAccessToken
+        ? {Authorization: `Bearer ${currentAccessToken}`}
+        : undefined
+
+    const queryFn =
+      options.queryFn ?? createDefaultFetcher(options.url, headers)
+
+    const queryKey = options.queryKey ?? [options.url]
+
     return {
       ...options,
+      queryFn,
       queryKey,
-      enabled,
-      queryFn: options.queryFn ?? queryFn,
     }
-  }, [options, queryKey, enabled, queryFn])
+  }, [options])
 
-  const {data: response, ...rest} = useTanStackQuery<
-    ApiResponse<TData>,
-    TError
-  >(queryOptions)
+  const {data: res, ...rest} = useTanStackQuery<Res<TData>, TError>(_options)
+
+  const data = res?.data
+  const statusCode = res?.statusCode
 
   return {
-    data: response?.data,
-    statusCode: response?.statusCode,
+    data,
+    statusCode,
     ...rest,
   }
 }

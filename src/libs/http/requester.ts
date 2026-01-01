@@ -19,7 +19,7 @@ export type ApiError<T> = {
   }
 }
 
-const DISABLE_SHOW_ERROR_CLIENT_PATHS = ['/pwa/otp']
+const DISABLE_SHOW_ERROR_CLIENT_PATHS = ['/pwa/otp', '/pwa/main', '/pwa/wallet']
 
 export type RequestError<Res = ResponseApiData<unknown>> = AxiosError<Res>
 export type RequestSuccess<Res = ResponseApiData<unknown>> = AxiosResponse<Res>

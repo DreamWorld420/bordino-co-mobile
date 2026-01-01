@@ -20,7 +20,6 @@ export default function Lottery() {
   const {amount, lotteryTabs, remainingTime, allTicket, hasBallLength} =
     useLottery()
   const {push} = useRouter()
-  if (!amount) return null
 
   return (
     <PwaAppPageLayout
@@ -28,8 +27,8 @@ export default function Lottery() {
         mx: 0,
       }}
     >
-      <HeaderWrapper>
-        <ScoreIconMessage score={amount} />
+      <HeaderWrapper sx={{justifyContent: amount ? 'space-between' : 'end'}}>
+        {!!amount && <ScoreIconMessage score={amount} />}
         <Box display={'flex'} gap={1.5}>
           <Link href={MAIN_APP.path}>
             <HomeIcon strokeColor='black' />

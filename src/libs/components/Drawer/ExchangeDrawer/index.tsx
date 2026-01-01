@@ -63,12 +63,7 @@ export default function ExchangeDrawer({
         if (restProps.onClose) {
           restProps.onClose()
         }
-        push(
-          addSearchParamsToUrl(BUY_TICKET.path, {
-            ticketCount: ticketsCreated.toString(),
-            boughtCount: '0',
-          })
-        )
+        push(BUY_TICKET.path)
       }
     },
     [push, restProps]
@@ -100,8 +95,6 @@ export default function ExchangeDrawer({
         '& .MuiDrawer-paper': theme => ({
           borderTopLeftRadius: theme.shape.borderRadius * 6,
           borderTopRightRadius: theme.shape.borderRadius * 6,
-          maxWidth: '100%',
-          margin: 0,
         }),
         ...sx,
       }}

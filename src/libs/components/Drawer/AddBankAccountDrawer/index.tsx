@@ -93,8 +93,6 @@ export default function AddBankAccountDrawer({
           '& .MuiDrawer-paper': theme => ({
             borderTopLeftRadius: theme.shape.borderRadius * 6,
             borderTopRightRadius: theme.shape.borderRadius * 6,
-            maxWidth: '100%',
-            margin: 0,
           }),
           zIndex: 12001,
           ...sx,

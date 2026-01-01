@@ -1,5 +1,5 @@
 'use client'
-import {MAIN_APP} from '@/constants/routes'
+import {BUY_TICKET, MAIN_APP} from '@/constants/routes'
 import IconButton from '@/libs/components/atoms/IconButton'
 import ScoreIconMessage from '@/libs/components/IconMessage/ScoreIconMessage'
 import HomeIcon from '@/libs/components/icons/components/Home'
@@ -12,10 +12,14 @@ import {QUESTION_ICON} from '@/constants/imagePaths'
 import BigLotteryCountdown from '@/libs/components/common/BigLotteryCountdown'
 import BasicTabs from '@/libs/components/Tabs'
 import useLottery from './useLottery'
+import Button from '@/libs/components/atoms/Button'
+import Typography from '@/libs/components/atoms/Typography'
+import {useRouter} from 'next/navigation'
 
 export default function Lottery() {
-  const {amount, lotteryTabs, remainingTime} = useLottery()
-
+  const {amount, lotteryTabs, remainingTime, allTicket, hasBallLength} =
+    useLottery()
+  const {push} = useRouter()
   if (!amount) return null
 
   return (
@@ -47,6 +51,31 @@ export default function Lottery() {
           border: '1px solid white',
           backgroundColor: '#FFA721',
         }}
+        extraContent={
+          allTicket &&
+          !(allTicket === hasBallLength) && (
+            <Button
+              onClick={() => push(BUY_TICKET.path)}
+              sx={theme => ({
+                backgroundColor: '#FFBA51',
+                color: 'common.black',
+                borderRadius: '0 0 16px 16px ',
+                padding: theme.spacing(1.5, 2),
+                backgroundImage:
+                  'linear-gradient(180deg, #FFD391 0%, #FFBA51 93.75%)',
+                border: '1px solid #EFB763',
+                '&:hover': {
+                  backgroundColor: '#FFBA51',
+                },
+                width: '50%',
+              })}
+            >
+              <Typography variant='14-medium' color='text.primary'>
+                ثبت بلیت بعدی ({`${allTicket} / ${hasBallLength}`})
+              </Typography>
+            </Button>
+          )
+        }
       />
       <BasicTabs
         tabs={lotteryTabs}

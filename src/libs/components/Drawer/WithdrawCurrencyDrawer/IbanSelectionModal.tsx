@@ -8,7 +8,6 @@ import BaseDrawer from '../BaseDrawer'
 import type {BankAccount} from '@/api/wallet/types/getBankAccountsType'
 // eslint-disable-next-line no-restricted-imports
 import Radio from '@mui/material/Radio'
-import BackIcon from '../../icons/components/Back'
 
 interface Props {
   open: boolean
@@ -48,65 +47,55 @@ function IbanSelectionModal({
         '& .MuiDrawer-paper': theme => ({
           borderTopLeftRadius: theme.shape.borderRadius * 6,
           borderTopRightRadius: theme.shape.borderRadius * 6,
-          maxWidth: '100%',
-          margin: 0,
         }),
       }}
     >
       <ModalContent>
-        <Button
-          variant='text'
-          color='primary'
-          sx={{placeSelf: 'end', position: 'absolute', top: 20, right: 20}}
-          endIcon={<BackIcon />}
-          onClick={onClose}
-        >
-          بازگشت
-        </Button>
         <Box display='flex' flexDirection='column' gap={3} mt={4}>
           {/* IBANs List */}
           <Box display='flex' flexDirection='column' gap={1.5}>
-            {bankAccounts.map(account => (
-              <IbanItem
-                key={account.id}
-                onClick={() => handleIbanClick(account.id)}
-                selected={selectedIbanId === account.id}
-              >
-                <Box display='flex' alignItems='center' gap={1.5} flex={1}>
-                  {account.bank.icon && (
-                    <ImageBox
-                      src={account.bank.icon}
-                      alt={account.bank.name}
-                      width={40}
-                      height={40}
-                      sx={{borderRadius: '50%'}}
-                    />
-                  )}
-                  <Box display='flex' flexDirection='column' gap={0.5}>
-                    <Typography variant='12-medium' color='text.primary'>
+            {bankAccounts
+              .filter(item => item.status === 'approved')
+              .map(account => (
+                <IbanItem
+                  key={account.id}
+                  onClick={() => handleIbanClick(account.id)}
+                  selected={selectedIbanId === account.id}
+                >
+                  <Box display='flex' alignItems='center' gap={1.5} flex={1}>
+                    {account.bank.icon && (
+                      <ImageBox
+                        src={account.bank.icon}
+                        alt={account.bank.name}
+                        width={40}
+                        height={40}
+                        sx={{borderRadius: '50%'}}
+                      />
+                    )}
+                    <Typography variant='14-medium' color='text.primary'>
                       {account.bank.name}
                     </Typography>
+                  </Box>
+                  <Box display={'flex'} alignItems={'center'} gap={1}>
                     {account.iban && (
-                      <Typography variant='11-regular' color='text.secondary'>
+                      <Typography variant='14-regular' color='text.secondary'>
                         {account.iban}
                       </Typography>
                     )}
+                    <Radio
+                      checked={selectedIbanId === account.id}
+                      sx={{
+                        padding: 0,
+                        '&.Mui-checked': {
+                          color: '#235789',
+                        },
+                      }}
+                    />
                   </Box>
-                </Box>
-                <Radio
-                  checked={selectedIbanId === account.id}
-                  sx={{
-                    padding: 0,
-                    '&.Mui-checked': {
-                      color: '#235789',
-                    },
-                  }}
-                />
-              </IbanItem>
-            ))}
+                </IbanItem>
+              ))}
           </Box>
 
-          {/* Add IBAN Link */}
           {onAddIban && (
             <Box>
               <Button
@@ -133,7 +122,6 @@ function IbanSelectionModal({
             </Box>
           )}
 
-          {/* Confirm Button */}
           <Button
             onClick={handleConfirm}
             disabled={!selectedIbanId}

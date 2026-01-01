@@ -4,6 +4,7 @@ import styled from '@libs/styles/styled'
 import Typography from '@libs/components/atoms/Typography'
 import Divider, {type DividerProps} from '@libs/components/atoms/Divider'
 import ShowRemainingTime from './ShowRemainingTime'
+import type {ReactNode} from 'react'
 import {useEffect, useState} from 'react'
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
   giftSx?: BoxProps['sx']
   inputSx?: BoxProps['sx']
   dividerSx?: DividerProps['sx']
+  extraContent?: ReactNode
 }
 
 export default function BigLotteryCountdown({
@@ -26,6 +28,7 @@ export default function BigLotteryCountdown({
   onShowDetails,
   inputSx,
   dividerSx,
+  extraContent,
 }: Readonly<Props>) {
   const [count, setCount] = useState<number>(0)
 
@@ -60,17 +63,20 @@ export default function BigLotteryCountdown({
           </Typography>
         )}
       </Box>
-      <GiftWrapper sx={giftSx}>
-        <ShowRemainingTime inputSx={inputSx} seconds={count} />
-        <Divider
-          orientation='vertical'
-          sx={{height: '100%', ...dividerSx}}
-          flexItem
-        />
-        <Typography variant='14-regular'>
-          مبلغ جایزه : {giftPrice.toLocaleString()} تومان
-        </Typography>
-      </GiftWrapper>
+      <Box display={'flex'} flexDirection={'column'} alignItems={'center'}>
+        <GiftWrapper sx={{width: '95%', ...giftSx}}>
+          <ShowRemainingTime inputSx={inputSx} seconds={count} />
+          <Divider
+            orientation='vertical'
+            sx={{height: '100%', ...dividerSx}}
+            flexItem
+          />
+          <Typography variant='14-regular'>
+            مبلغ جایزه : {giftPrice.toLocaleString()} تومان
+          </Typography>
+        </GiftWrapper>{' '}
+        {extraContent}
+      </Box>
     </Wrapper>
   )
 }

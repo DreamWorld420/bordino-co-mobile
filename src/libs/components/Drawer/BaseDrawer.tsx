@@ -43,7 +43,7 @@ export default memo(BaseDrawer)
 
 const StyledDrawer = styled(Drawer)(() => ({
   '& .MuiPaper-root': {
-    maxWidth: '400px',
+    maxWidth: '600px',
     margin: '0 auto',
   },
 }))

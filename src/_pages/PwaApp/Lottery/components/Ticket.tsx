@@ -23,10 +23,10 @@ function TicketComponent({
   return (
     <TicketWrapper>
       <TicketNumberBox>
-        <Typography variant='16-medium'>بلیط شماره {ticketNumber}</Typography>
+        <Typography variant='14-medium'>بلیت شماره {ticketNumber}</Typography>
         <ImageBox
           src={TICKET_V2}
-          width={22}
+          width={18}
           height={22}
           alt='ticket'
           sx={{ml: 0.5}}
@@ -42,20 +42,26 @@ function TicketComponent({
           جزئیات
         </Typography>
       </Header>
-      <BallsRow>
-        {ballsNumber.map((num, idx) => (
-          <Fragment key={`${num}-${idx}`}>
-            <Ball sx={ballSx} num={num} />
-            {idx !== ballsNumber.length - 1 && (
-              <Divider
-                orientation='vertical'
-                flexItem
-                sx={{mx: 1 / 4, borderColor: '#e0e0e0'}}
-              />
-            )}
-          </Fragment>
-        ))}
-      </BallsRow>
+      {!!ballsNumber?.length ? (
+        <BallsRow>
+          {ballsNumber?.map((num, idx) => (
+            <Fragment key={`${num}-${idx}`}>
+              <Ball sx={ballSx} num={num} />
+              {idx !== ballsNumber.length - 1 && (
+                <Divider
+                  orientation='vertical'
+                  flexItem
+                  sx={{mx: 1 / 4, borderColor: '#e0e0e0'}}
+                />
+              )}
+            </Fragment>
+          ))}
+        </BallsRow>
+      ) : (
+        <Typography textAlign={'center'} variant='14-regular' color='#444'>
+          توپی انتخاب نشده
+        </Typography>
+      )}
     </TicketWrapper>
   )
 }

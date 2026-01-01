@@ -7,6 +7,7 @@ export interface PointsTransaction {
   is_positive: boolean
   create_time: string
   icon: string | null
+  date: string
 }
 
 interface PaginatedResponse {

@@ -40,9 +40,12 @@ export default function Navbar() {
   return (
     <AppBar>
       <AppBarItemWrapper display={'flex'} alignItems={'center'} gap={1}>
-        <ScoreIconMessage
-          score={pointsSummary?.result?.token_wallet_accounts[0].amount ?? 0}
-        />
+        {!!pointsSummary?.result?.token_wallet_accounts[0]?.amount && (
+          <ScoreIconMessage
+            score={pointsSummary?.result?.token_wallet_accounts[0].amount ?? 0}
+          />
+        )}
+
         {/* <RemainingDayIconMessage
           remainingDay={data?.result.consecutive_active_days as number}
         /> */}

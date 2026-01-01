@@ -1,12 +1,12 @@
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
+import useExtractLotteryTickets from '@/api/lottery/utils/useExtractLotteryTickets'
 import {LOTTERY} from '@/api/urls'
 import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
 import {TICKET_DETAIL, WALLET} from '@/constants/routes'
 import type {ResponseApiData} from '@/libs/http/interfaces'
 import useMutate from '@/libs/http/useMutate'
-import {addParamsToUrl, addSearchParamsToUrl} from '@/libs/utils/urls'
-// import {addSearchParamsToUrl} from '@/libs/utils/urls'
-import {useSearchParams, useRouter} from 'next/navigation'
+import {addParamsToUrl} from '@/libs/utils/urls'
+import {useRouter} from 'next/navigation'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 
 interface BuyTicketResponse {
@@ -14,17 +14,21 @@ interface BuyTicketResponse {
 }
 
 export default function useButTicket() {
-  const searchParams = useSearchParams()
   const {push} = useRouter()
   const {lotteryDetail} = useExtractLotteryDetail()
-  //   const {lotteryTickets} = useExtractLotteryTickets()
+  const {lotteryTickets} = useExtractLotteryTickets()
+
+  const hasBall = useMemo(
+    () => lotteryTickets?.result.filter(item => item.numbers),
+    [lotteryTickets?.result]
+  )
+
   const [isSnackbarOpen, setIsSnackbarOpen] = useState(false)
   const [selectedBalls, setSelectedBalls] = useState<number[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
   const {tokenWalletData} = useExtractWallets()
-
-  const ticketCount = Number(searchParams.get('ticketCount')) || 0
-  const boughtCount = Number(searchParams.get('boughtCount')) || 0
+  const assignCount = hasBall?.length ?? 0
+  const ticketCount = lotteryTickets?.result.length ?? 0
   const ticketPrice = Number(lotteryDetail?.result?.ticket_price) || 0
 
   useEffect(() => {
@@ -57,18 +61,12 @@ export default function useButTicket() {
   const handleButTicketSuccess = useCallback(
     (data: ResponseApiData<BuyTicketResponse>) => {
       push(
-        addSearchParamsToUrl(
-          addParamsToUrl(TICKET_DETAIL.path, {
-            id: data.result.id,
-          }),
-          {
-            ticketCount: ticketCount.toString(),
-            boughtCount: (boughtCount + 1).toString(),
-          }
-        )
+        addParamsToUrl(TICKET_DETAIL.path, {
+          id: data.result.id,
+        })
       )
     },
-    [boughtCount, push, ticketCount]
+    [push]
   )
 
   const {submitHandler, isSending} = useMutate<
@@ -97,11 +95,11 @@ export default function useButTicket() {
   }
 
   const submitButtonText = useMemo(() => {
-    if (ticketCount > 1 && boughtCount < ticketCount) {
-      return `ثبت بلیط بعدی ${boughtCount + 1}/${ticketCount}`
+    if (ticketCount > 1 && assignCount < ticketCount) {
+      return `ثبت بلیت بعدی ${assignCount + 1}/${ticketCount}`
     }
-    return 'ثبت بلیط'
-  }, [ticketCount, boughtCount])
+    return 'ثبت بلیت'
+  }, [ticketCount, assignCount])
 
   return {
     isSnackbarOpen,
@@ -117,5 +115,6 @@ export default function useButTicket() {
     isModalOpen,
     handleBack,
     submitButtonText,
+    lotteryTickets,
   }
 }

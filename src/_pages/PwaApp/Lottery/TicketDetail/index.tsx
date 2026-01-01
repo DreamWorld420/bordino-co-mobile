@@ -2,66 +2,70 @@
 
 import useGetTicketDetail from '@/api/lottery/hooks/useGetTIcketDetail'
 import {TICKET_DETAIL as TicketDetailImage} from '@/constants/imagePaths'
-import {BUY_TICKET, MAIN_APP} from '@/constants/routes'
+import {BUY_TICKET, LOTTERY, MAIN_APP} from '@/constants/routes'
 import ImageBox from '@/libs/components/ImageBox'
-import {addSearchParamsToUrl} from '@/libs/utils/urls'
 import Box from '@/libs/components/atoms/Box'
 import Button from '@/libs/components/atoms/Button'
 import Divider from '@/libs/components/atoms/Divider'
 import Typography from '@/libs/components/atoms/Typography'
 import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
 import styled from '@/libs/styles/styled'
-import {useParams, useRouter, useSearchParams} from 'next/navigation'
+import {useParams, useRouter} from 'next/navigation'
 import {Fragment, useCallback, useEffect, useMemo} from 'react'
 import {SelectedBallsRow} from '../BuyTicket'
 import Ball from '../components/Ball'
+import {isoStringToString} from '@/libs/utils/date'
+import LinearProgress from '@libs/components/atoms/LinearProgress'
+import useExtractLotteryTickets from '@/api/lottery/utils/useExtractLotteryTickets'
 
 const transformName = {
-  title: 'عنوان بلیط',
-  id: 'شناسه بلیط',
+  title: 'عنوان بلیت',
+  id: 'شناسه بلیت',
+  date: 'تاریخ و ساعت',
 }
 
 export default function TicketDetail() {
   const {id} = useParams<{id: string}>()
-  const searchParams = useSearchParams()
   const {push} = useRouter()
   const {data, isLoading} = useGetTicketDetail({id})
 
-  const ticketCount = Number(searchParams.get('ticketCount')) || 0
-  const boughtCount = Number(searchParams.get('boughtCount')) || 0
+  const {lotteryTickets} = useExtractLotteryTickets()
+
+  const hasBall = useMemo(
+    () => lotteryTickets?.result.filter(item => item.numbers),
+    [lotteryTickets?.result]
+  )
+
+  const assignCount = hasBall?.length ?? 0
+  const ticketCount = lotteryTickets?.result.length ?? 0
 
   useEffect(() => {
     if (
-      (ticketCount && !boughtCount) ||
-      boughtCount > ticketCount ||
-      (boughtCount && !ticketCount)
+      (ticketCount && !assignCount) ||
+      assignCount > ticketCount ||
+      (assignCount && !ticketCount)
     ) {
       push(MAIN_APP.path)
     }
-  }, [boughtCount, push, ticketCount])
+  }, [assignCount, push, ticketCount])
 
   const actionButtonOnClick = useCallback(() => {
-    if (ticketCount === boughtCount) {
-      push(MAIN_APP.path)
+    if (ticketCount === assignCount) {
+      push(LOTTERY.path)
     }
-    if (boughtCount < ticketCount) {
-      push(
-        addSearchParamsToUrl(BUY_TICKET.path, {
-          ticketCount: ticketCount.toString(),
-          boughtCount: boughtCount.toString(),
-        })
-      )
+    if (assignCount < ticketCount) {
+      push(BUY_TICKET.path)
     }
-  }, [boughtCount, push, ticketCount])
+  }, [assignCount, push, ticketCount])
 
   const actionButtonText = useMemo(() => {
-    if (ticketCount === boughtCount) {
-      return 'بازگشت به صفحه قرعه‌کشی'
+    if (ticketCount === assignCount) {
+      return 'خروج'
     }
-    if (boughtCount < ticketCount) {
-      return `ثبت بلیط بعدی ${boughtCount + 1}/${ticketCount}`
+    if (assignCount < ticketCount) {
+      return `ثبت بلیط بعدی ${assignCount + 1}/${ticketCount}`
     }
-  }, [boughtCount, ticketCount])
+  }, [assignCount, ticketCount])
 
   const detailRowData = useMemo(() => {
     if (!data?.result) return []
@@ -75,6 +79,10 @@ export default function TicketDetail() {
         key: 'id',
         value: data.result.id,
       },
+      {
+        key: 'date',
+        value: isoStringToString(data.result.update_time, true, true),
+      },
     ]
   }, [data])
 
@@ -83,10 +91,20 @@ export default function TicketDetail() {
   }
 
   return (
-    <PwaAppPageLayout sx={{gap: 10}}>
+    <PwaAppPageLayout sx={{pb: 2}}>
       <Wrapper>
-        <Typography variant='20-medium' color='common.black'>
-          {` اطلاعات بلیط ${boughtCount || ''}`}
+        <ProgressBar
+          variant='determinate'
+          value={(assignCount / ticketCount) * 100}
+          sx={{
+            width: '100%',
+            '& .MuiLinearProgress-bar': {
+              borderRadius: '0 39px 39px 0',
+            },
+          }}
+        />
+        <Typography variant='20-medium' mt={2} color='common.black'>
+          {` اطلاعات بلیط شماره ${assignCount || ''}`}
         </Typography>
         <Box
           display={'flex'}
@@ -141,14 +159,29 @@ export default function TicketDetail() {
           height={210}
           sx={{mx: 'auto'}}
         />
-        <Button
-          onClick={actionButtonOnClick}
-          fullWidth
-          variant='outlined'
-          color='secondary'
-        >
-          {actionButtonText}
-        </Button>
+
+        <Box display={'flex'} gap={2}>
+          <Button
+            onClick={actionButtonOnClick}
+            fullWidth
+            color='secondary'
+            sx={{borderWidth: 2}}
+          >
+            <Typography variant='14-medium'> {actionButtonText}</Typography>
+          </Button>
+
+          {!(ticketCount === assignCount) && (
+            <Button
+              onClick={() => push(LOTTERY.path)}
+              fullWidth
+              variant='outlined'
+              color='secondary'
+              sx={{borderWidth: 2}}
+            >
+              <Typography variant='14-medium'> خروج</Typography>
+            </Button>
+          )}
+        </Box>
       </Box>
     </PwaAppPageLayout>
   )
@@ -164,4 +197,15 @@ const DetailRow = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+}))
+
+const ProgressBar = styled(LinearProgress)(({theme}) => ({
+  height: 24,
+  borderRadius: 39,
+  rotate: '180deg',
+  backgroundColor: theme.palette.grey[200],
+  '& .MuiLinearProgress-bar': {
+    borderRadius: 39,
+    backgroundColor: '#E63946',
+  },
 }))

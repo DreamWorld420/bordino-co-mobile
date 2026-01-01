@@ -15,7 +15,7 @@ import {isoStringToString} from '@/libs/utils/date'
 import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
 import {useRouter} from 'next/navigation'
-import {BUY_TICKET} from '@/constants/routes'
+import {BUY_TICKET, LOTTERY} from '@/constants/routes'
 import {addSearchParamsToUrl} from '@/libs/utils/urls'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 import type {CurrecncyWalletSchema} from '@/api/wallet/types/getCurrencySummaryType'
@@ -31,6 +31,7 @@ import type {
   WithdrawCurrencyApiResponse,
   WithdrawCurrencyRequest,
 } from '@/api/wallet/types/withdrawCurrencyType'
+import {useQueryClient} from '@tanstack/react-query'
 
 interface UseWalletProps {
   activeSlideIndex?: number
@@ -42,8 +43,10 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     useGetCurrencySummary()
   const {data: bankAccountsData, refetch: refetchBankAccounts} =
     useGetBankAccounts()
+
   const {lotteryData} = useExtractLotteries()
   const {push} = useRouter()
+  const queryClient = useQueryClient()
 
   const concatWallets = useMemo(() => {
     const pointsAccounts = pointsSummary?.result?.token_wallet_accounts ?? []
@@ -77,7 +80,7 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     if (!pointsTransactions?.result.results) return []
     return pointsTransactions.result.results.map(transaction => ({
       title: transaction.type,
-      date: isoStringToString(transaction.create_time, true, true),
+      date: isoStringToString(transaction.date, true, true),
       amount: transaction.is_positive
         ? Number(transaction.amount)
         : -Number(transaction.amount),
@@ -166,7 +169,8 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     setIsWithdrawCurrencyDrawerOpen(false)
     setSelectedCurrencyWallet(null)
     refetchCurrencySummary()
-  }, [refetchCurrencySummary])
+    queryClient.invalidateQueries()
+  }, [queryClient, refetchCurrencySummary])
 
   const {submitHandler: withdrawCurrency, isSending: isWithdrawingCurrency} =
     useMutate<WithdrawCurrencyApiResponse, WithdrawCurrencyRequest>({
@@ -297,6 +301,10 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     [push]
   )
 
+  const handleBack = () => {
+    push(LOTTERY.path)
+  }
+
   return {
     pointsSummary: pointsSummary?.result,
     currencySummary: currencySummary?.result,
@@ -321,5 +329,6 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
     selectedCurrencyWallet,
     ticketPrice: lotteryDetail?.result.ticket_price,
     handleBuyTicket,
+    handleBack,
   }
 }

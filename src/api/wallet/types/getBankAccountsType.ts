@@ -11,7 +11,7 @@ export interface BankAccount {
   iban: string
   bank: BankAccountBank
   account_holder: string
-  status: 'valid' | 'invalid' | 'pending'
+  status: 'approved' | 'invalid' | 'pending' | 'valid'
   create_time: string
 }
 

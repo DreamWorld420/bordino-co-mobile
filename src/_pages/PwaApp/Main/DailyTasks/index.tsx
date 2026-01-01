@@ -5,6 +5,8 @@ import styled from '@libs/styles/styled'
 import {Fragment, memo, useMemo} from 'react'
 import Divider from '@libs/components/atoms/Divider'
 import TitleComponent from '@/libs/components/TitleComponent'
+import {LOTTERY} from '@/constants/routes'
+import {useRouter} from 'next/navigation'
 
 interface Props {
   tasks: DailyTasksProps[]
@@ -13,15 +15,16 @@ interface Props {
 }
 
 function DailyTasks({tasks, extraContent, title}: Readonly<Props>) {
+  const {push} = useRouter()
   const RenderDailyTasksCard = useMemo(
     () =>
       tasks.map((task, index) => (
         <Fragment key={task.title}>
-          <DailyTaskCard {...task} handleGoTask={() => alert(task.title)} />
+          <DailyTaskCard {...task} handleGoTask={() => push(LOTTERY.path)} />
           {index < tasks.length - 1 && <Divider sx={{color: 'grey.200'}} />}
         </Fragment>
       )),
-    [tasks]
+    [push, tasks]
   )
 
   const doneTasksCount = useMemo(

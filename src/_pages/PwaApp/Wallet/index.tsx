@@ -22,6 +22,12 @@ import {Navigation} from 'swiper/modules'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import useWallet from './useWallet'
 import {isoStringToString} from '@/libs/utils/date'
+import IconButton from '@/libs/components/atoms/IconButton'
+import ArrowBackIo from '@/libs/components/icons/components/ArrowBackIo'
+import Link from '@/libs/components/Link'
+import {MAIN_APP} from '@/constants/routes'
+import HomeIcon from '@/libs/components/icons/components/Home'
+import {QUESTION_ICON} from '@/constants/imagePaths'
 
 export default function Wallet() {
   const [metaData, setMetaData] = useState<WalletSchema>()
@@ -47,6 +53,7 @@ export default function Wallet() {
     walletTabs,
     currencyWalletTabs,
     ticketPrice,
+    handleBack,
   } = useWallet({activeSlideIndex})
 
   const renderWalletCard = (
@@ -272,7 +279,30 @@ export default function Wallet() {
         gap: 2,
       }}
     >
-      {/* Wallet Cards Slider */}
+      <Box display={'flex'} justifyContent={'center'}>
+        {' '}
+        <HeaderWrapper>
+          <Box
+            display={'flex'}
+            alignItems={'center'}
+            gap={1}
+            sx={{cursor: 'pointer'}}
+            onClick={handleBack}
+          >
+            <ArrowBackIo sx={{rotate: '180deg'}} />
+            <Typography variant='14-medium'>بازگشت</Typography>
+          </Box>{' '}
+          <Box display={'flex'} gap={1.5}>
+            <Link href={MAIN_APP.path}>
+              <HomeIcon strokeColor='black' />
+            </Link>
+            <IconButton>
+              <ImageBox src={QUESTION_ICON} />
+            </IconButton>
+          </Box>
+        </HeaderWrapper>{' '}
+      </Box>
+
       <SwiperContainer>
         <Swiper
           modules={[Navigation]}
@@ -290,7 +320,6 @@ export default function Wallet() {
             ))}
         </Swiper>
       </SwiperContainer>
-
       {/* Tabs */}
       {concatWallets && concatWallets[activeSlideIndex] && (
         <BasicTabs
@@ -309,7 +338,6 @@ export default function Wallet() {
           }}
         />
       )}
-
       {/* Exchange Drawer */}
       {metaData && (
         <ExchangeDrawer
@@ -320,7 +348,6 @@ export default function Wallet() {
           ticketPrice={ticketPrice ?? 0}
         />
       )}
-
       {/* Add Bank Account Drawer */}
       <AddBankAccountDrawer
         open={isAddBankAccountDrawerOpen}
@@ -334,7 +361,6 @@ export default function Wallet() {
         onAddAccount={handleAddAccount}
         isCreating={isCreatingBankAccount}
       />
-
       {/* Withdraw Currency Drawer */}
       {selectedCurrencyWallet && (
         <WithdrawCurrencyDrawer
@@ -396,4 +422,13 @@ const ProgressBar = styled(LinearProgress)(({theme}) => ({
     borderRadius: 8,
     backgroundColor: '#E63946',
   },
+}))
+
+const HeaderWrapper = styled(Box)(({theme}) => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  padding: theme.spacing(2, 1),
+  paddingBottom: 0,
+  width: '95%',
 }))

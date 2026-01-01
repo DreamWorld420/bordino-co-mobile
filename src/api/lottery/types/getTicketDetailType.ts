@@ -5,6 +5,7 @@ export interface TicketDetail {
   id: string
   numbers: number[]
   name: string
+  update_time: string
 }
 
 export type TicketDetailApiResponse = ResponseApiData<TicketDetail>

@@ -1,5 +1,6 @@
 import {
   APP_HOME,
+  LOTTERY,
   MAIN_APP,
   ONBOARDING,
   OTP,
@@ -16,6 +17,9 @@ export const EXCLUDE_PATHS = [
   REGISTER.path,
   OTP.path,
   ONBOARDING.path,
-  // LOTTERY.path,
+  LOTTERY.path,
+  WALLET.path,
+  '/pwa/lottery/buy-ticket',
+  '/pwa/lottery/ticket-detail/',
   // BUY_TICKET.path,
 ]

@@ -31,13 +31,15 @@ export default function ExchangeDrawer({
   ticketPrice,
   ...restProps
 }: Readonly<Props>) {
-  const [ticketCount, setTicketCount] = useState(1)
+  const [ticketCount, setTicketCount] = useState(!!metaData.amount ? 1 : 0)
   const {push} = useRouter()
 
   const numericPoints = Number(metaData.amount) || 0
   const numericTicketPrice = Number(ticketPrice) || 0
   const totalNeededPoints = ticketCount * numericTicketPrice
   const hasEnoughPoints = numericPoints >= totalNeededPoints
+
+  // console.log(metaData)
 
   const handleTicketCountChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {

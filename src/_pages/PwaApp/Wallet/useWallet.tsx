@@ -15,7 +15,7 @@ import {isoStringToString} from '@/libs/utils/date'
 import useExtractLotteries from '@/api/lottery/utils/useExtractLotteries'
 import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
 import {useRouter} from 'next/navigation'
-import {BUY_TICKET, LOTTERY} from '@/constants/routes'
+import {BUY_TICKET, MAIN_APP} from '@/constants/routes'
 import {addSearchParamsToUrl} from '@/libs/utils/urls'
 import type {WalletSchema} from '@/api/wallet/types/getPointsSummaryType'
 import type {CurrecncyWalletSchema} from '@/api/wallet/types/getCurrencySummaryType'
@@ -302,7 +302,7 @@ export default function useWallet({activeSlideIndex = 0}: UseWalletProps = {}) {
   )
 
   const handleBack = () => {
-    push(LOTTERY.path)
+    push(MAIN_APP.path)
   }
 
   return {

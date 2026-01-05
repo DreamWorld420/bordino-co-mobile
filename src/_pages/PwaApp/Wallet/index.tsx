@@ -102,15 +102,14 @@ export default function Wallet() {
               </Box>
             )}
 
-            <Box display='flex' justifyContent='center'>
+            <Box display='flex' justifyContent='center' pt={'14px'}>
               <Button
                 onClick={() => handleWithdrawCurrencyDrawerOpen(currencyWallet)}
                 sx={theme => ({
                   backgroundColor: '#235789',
                   borderRadius: '16px 16px 0 0',
-                  padding: theme.spacing(1.5, 2),
+                  padding: theme.spacing(1, 6),
                   border: '1px solid #BBCBDA',
-                  width: '80%',
                 })}
               >
                 <Typography variant='14-medium' color='white'>
@@ -129,6 +128,7 @@ export default function Wallet() {
     const currentPoints = Number(pointsWallet?.current_points)
     const requiredPoints = Number(pointsWallet?.required_points)
     const remainingPoints = Number(pointsWallet?.remaining_points)
+    const expireDate = isoStringToString(pointsWallet?.expire_time, true, true)
     const progressPercentage =
       requiredPoints > 0
         ? Math.min(100, (currentPoints / requiredPoints) * 100)
@@ -176,7 +176,7 @@ export default function Wallet() {
         </CardHeader>
 
         <CardContent>
-          <Box display='flex' flexDirection='column' gap={1.5}>
+          <Box display='flex' flexDirection='column' gap={'6px'}>
             <Typography
               variant='12-regular'
               color='text.secondary'
@@ -184,8 +184,7 @@ export default function Wallet() {
             >
               {requiredPoints} امتیاز
             </Typography>
-
-            <Box position='relative' display='flex' alignItems='center' gap={1}>
+            <Box position='relative' display='flex' alignItems='center'>
               <ImageBox
                 src={TICKET_V2}
                 sx={{
@@ -233,36 +232,36 @@ export default function Wallet() {
                 )}
               </Box>
             </Box>
-
-            <Typography variant='12-regular' color='text.primary'>
+            <Typography variant='12-regular' color='text.primary' height={12}>
               امتیاز باقیمانده برای گرفتن بلیت : {remainingPoints}
+            </Typography>{' '}
+            <Typography variant='12-regular' color='rgba(113, 113, 113, 1)'>
+              تاریخ انقصا: {expireDate}
             </Typography>
-          </Box>
-
-          <Box display='flex' justifyContent='center'>
-            <Button
-              onClick={() => {
-                handleExchange()
-                setMetaData(pointsWallet)
-              }}
-              sx={theme => ({
-                backgroundColor: '#FFBA51',
-                color: 'common.black',
-                borderRadius: '16px 16px 0 0',
-                padding: theme.spacing(1.5, 2),
-                backgroundImage:
-                  'linear-gradient(180deg, #FFD391 0%, #FFBA51 93.75%)',
-                border: '1px solid #EFB763',
-                '&:hover': {
+            <Box display='flex' justifyContent='center'>
+              <Button
+                onClick={() => {
+                  handleExchange()
+                  setMetaData(pointsWallet)
+                }}
+                sx={theme => ({
                   backgroundColor: '#FFBA51',
-                },
-                width: '80%',
-              })}
-            >
-              <Typography variant='14-medium' color='text.primary'>
-                تبدیل امتیاز به بلیت
-              </Typography>
-            </Button>
+                  color: 'common.black',
+                  borderRadius: '16px 16px 0 0',
+                  padding: theme.spacing(1, 6),
+                  backgroundImage:
+                    'linear-gradient(180deg, #FFD391 0%, #FFBA51 93.75%)',
+                  border: '1px solid #EFB763',
+                  '&:hover': {
+                    backgroundColor: '#FFBA51',
+                  },
+                })}
+              >
+                <Typography variant='14-medium' color='text.primary'>
+                  تبدیل امتیاز به بلیت
+                </Typography>
+              </Button>
+            </Box>
           </Box>
         </CardContent>
       </WalletCard>
@@ -448,7 +447,6 @@ const WalletCard = styled(Box)(({theme}) => ({
   border: '1px solid #FFC1CC',
   overflow: 'hidden',
   boxShadow: theme.shadows[2],
-  height: '100%',
   width: '100%',
 }))
 
@@ -457,17 +455,17 @@ const CardHeader = styled(Box)(({theme}) => ({
   alignItems: 'center',
   gap: theme.spacing(1),
   padding: theme.spacing(2, 2.5),
+  paddingBottom: 14,
 }))
 
 const CardContent = styled(Box)(({theme}) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(2),
-  padding: theme.spacing(2.5),
+  paddingInline: theme.spacing(2.5),
   paddingBottom: 0,
   paddingTop: 0,
   overflowY: 'auto',
-  maxHeight: '60vh',
 }))
 
 const ProgressBar = styled(LinearProgress)(({theme}) => ({

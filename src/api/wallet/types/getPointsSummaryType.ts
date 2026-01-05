@@ -16,6 +16,7 @@ export interface WalletSchema {
   current_points: string | number
   required_points: string | number
   remaining_points: string | number
+  expire_time: string
 }
 
 export type PointsSummaryApiResponse = ResponseApiData<PointsSummaryResponse>

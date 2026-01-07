@@ -10,6 +10,11 @@ import {useRouter} from 'next/navigation'
 import {APP_HOME, MAIN_APP} from '@/constants/routes'
 import {LOGO_ADDRESS} from '@/constants/imagePaths'
 import useAuthStore from '@/libs/stores/authStore'
+import MenuIcon from '@mui/icons-material/Menu'
+
+const LandingButton = styled(Button)(() => ({
+  borderRadius: 16,
+}))
 
 export default function Navbar() {
   const {push} = useRouter()
@@ -23,26 +28,49 @@ export default function Navbar() {
       <Toolbar
         sx={{
           justifyContent: 'space-between',
-          paddingInline: {xs: '16px !important', lg: '50px !important'},
+          paddingInline: {xs: '16px !important', lg: '80px !important'},
         }}
       >
-        <Box display={'flex'} gap={1.5} alignItems={'center'}>
+        <Box display='flex' alignItems='center'>
+          <MenuIcon
+            fontSize='large'
+            sx={{
+              fill: theme => theme.bdn.grey.g600,
+            }}
+          />
+          <ImageBox
+            src={LOGO_ADDRESS}
+            height={48}
+            sx={{
+              display: {lg: 'none', xs: 'block'},
+              marginInlineStart: {xs: 1, lg: 0},
+            }}
+          />
+        </Box>
+        <LandingButton onClick={redirectToApp}>نصب اپلکیشن</LandingButton>
+
+        <Box display={{lg: 'flex', xs: 'none'}} gap={1.5} alignItems={'center'}>
           <ImageBox src={LOGO_ADDRESS} height={70} />
           <Typography variant='23-bold' color='primary'>
             بردینو
           </Typography>
         </Box>
-        <Button onClick={redirectToApp}>! شروع کنید</Button>
       </Toolbar>
     </AppBar>
   )
 }
 
 const AppBar = styled(BaseAppBar)(({theme}) => ({
-  borderBottom: `2px solid ${theme.palette.grey[300]}`,
-  height: 120,
+  [theme.breakpoints.up('xs')]: {
+    height: 80,
+  },
+  [theme.breakpoints.up('lg')]: {
+    height: 104,
+  },
+
+  display: 'flex',
   justifyContent: 'center',
-  backgroundColor: theme.palette.common.white,
+  backgroundColor: theme.palette['primary-light'][200],
   boxShadow: theme.shadows[0],
   position: 'static',
 }))

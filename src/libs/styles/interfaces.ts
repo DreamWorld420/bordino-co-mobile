@@ -27,6 +27,7 @@ interface BdnGrey {
   g100: string
   g200: string
   g500: string
+  g600: string
   g700: string
   g800: string
 }
@@ -46,20 +47,27 @@ type FontWeight = 'regular' | 'medium' | 'bold'
 type TypographyVariant = `${FontSize}-${FontWeight}`
 
 declare module '@mui/material/styles' {
-  interface TypographyVariants
-    extends Record<TypographyVariant, CSSProperties> {}
+  interface TypographyVariants extends Record<
+    TypographyVariant,
+    CSSProperties
+  > {}
 
-  interface TypographyVariantsOptions
-    extends Partial<Record<TypographyVariant, CSSProperties>> {}
+  interface TypographyVariantsOptions extends Partial<
+    Record<TypographyVariant, CSSProperties>
+  > {}
 
   interface PaletteColor extends BdColorsPalette {}
 
   interface Palette {
     extra: ExtraColors
+    'primary-light': Partial<BdColorsPalette>
+    blue: Partial<BdColorsPalette>
   }
 
   interface PaletteOptions {
     extra?: ExtraColors
+    'primary-light'?: Partial<BdColorsPalette>
+    blue?: Partial<BdColorsPalette>
   }
 
   interface Theme {
@@ -76,8 +84,10 @@ declare module '@mui/material/styles' {
 }
 
 declare module '@mui/material/Typography' {
-  interface TypographyPropsVariantOverrides
-    extends Record<TypographyVariant, true> {}
+  interface TypographyPropsVariantOverrides extends Record<
+    TypographyVariant,
+    true
+  > {}
 }
 
 export interface PaletteProps {

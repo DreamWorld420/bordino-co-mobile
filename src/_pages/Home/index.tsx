@@ -1,56 +1,85 @@
 'use client'
-import styled from '@libs/styles/styled'
-import Box from '@libs/components/atoms/Box'
-import ImageText from '@/libs/components/ImageText'
-import useHomeData from './useHomeData'
-import {useMemo} from 'react'
-import LuckyWheel from '@/libs/components/games/Roulette'
-import Puzzle from '@/libs/components/games/Puzzle'
-import {LOGO_ADDRESS} from '@/constants/imagePaths'
+
+import LandingButton from '@/libs/components/atoms/LandingButton'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import Image from 'next/image'
 
 export default function Home() {
-  const {homeData} = useHomeData()
-
-  const renderComponents = useMemo(
-    () =>
-      homeData.map((item, index) => (
-        <ImageText
-          key={item.title}
-          sx={{
-            justifyContent: 'space-around',
-            flexDirection: index % 2 === 0 ? 'row' : 'row-reverse',
-          }}
-          content={item.content}
-          title={item.title}
-          titleProps={item.titleProps}
-          src={item.src}
-          imageSx={{
-            width: {xs: 300, md: 400, lg: 470},
-            height: {xs: 330, md: 370, lg: 436},
-          }}
-        />
-      )),
-    [homeData]
-  )
   return (
-    <Wrapper>
-      <WheelWrapper>
-        <LuckyWheel items={[{option: 'جایزه ۱'}, {option: 'پوچ'}]} />
-      </WheelWrapper>
-      <Puzzle onComplete={() => alert('complete')} imageUrl={LOGO_ADDRESS} />
-      {renderComponents}
-    </Wrapper>
+    <Stack position='relative'>
+      <Box
+        sx={{
+          backgroundColor: theme => theme.palette['primary-light'][800],
+          width: '500px',
+          height: '600px',
+          borderRadius: '50%',
+          position: 'absolute',
+          zIndex: -10,
+          filter: 'blur(300px)',
+          top: '200px',
+          left: '-100px',
+        }}
+      />
+      <Box
+        sx={{
+          backgroundColor: theme => theme.palette.blue[800],
+          width: '300px',
+          height: '400px',
+          borderRadius: '50%',
+          position: 'absolute',
+          zIndex: -10,
+          filter: 'blur(300px)',
+          top: '500px',
+          right: '-100px',
+        }}
+      />
+
+      <Stack alignItems={'center'} width={'100%'} marginTop={{lg: '100px'}}>
+        <Stack maxWidth={'891px'} alignItems={'center'}>
+          <Typography fontSize={{lg: 20}} textAlign={'center'} fontWeight={500}>
+            <Typography
+              component='span'
+              fontSize={'inherit'}
+              color='primary.main'
+              fontWeight={700}
+            >
+              بوردینو
+            </Typography>
+            &nbsp;پلتفرم سرگرمی–تسک محور است که به کاربران اجازه میدهد با انجام
+            ماموریت ها امتیاز کسب کنند. این امتیازها را کاربر می‌تواند به بلیط
+            قرعه کشی یا شانس چرخاندن گردونه تبدیل و جایزه دریافت کند.
+          </Typography>
+          <LandingButton
+            sx={{
+              maxWidth: 'fit-content',
+              paddingY: '7.5px',
+              paddingX: '38px',
+              fontSize: 18,
+              lineHeight: '25px',
+              marginTop: '24px',
+            }}
+          >
+            شروع کن
+          </LandingButton>
+          <Box
+            sx={{
+              position: 'relative',
+              width: {xs: '211px', lg: '282px'},
+              height: {xs: '432px', lg: '577px'},
+              marginTop: '32px',
+            }}
+          >
+            <Image
+              src='/media/home/hero-mobile.svg'
+              alt='hero image'
+              fill
+              objectFit='contain'
+            />
+          </Box>
+        </Stack>
+      </Stack>
+    </Stack>
   )
 }
-const Wrapper = styled(Box)(({theme}) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(15),
-}))
-const WheelWrapper = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '20px',
-})

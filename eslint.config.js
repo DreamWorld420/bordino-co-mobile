@@ -112,7 +112,7 @@ export default [
               message: 'Importing from @mui is not allowed in this project.',
             },
           ],
-          patterns: ['@mui/*'],
+          patterns: [{regex: '^@mui/[^/]+$'}],
         },
       ],
     },

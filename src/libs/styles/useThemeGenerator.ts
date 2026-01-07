@@ -27,6 +27,7 @@ const useDynamicTheme = ({direction = 'rtl'}: Props = {}) => {
           g100: '#F3F4F6',
           g200: '#E5E7EB',
           g500: '#6B7280',
+          g600: '#353535',
           g700: '#374151',
           g800: '#1F2937',
         },
@@ -40,6 +41,11 @@ const useDynamicTheme = ({direction = 'rtl'}: Props = {}) => {
         },
         blue: {
           400: '#60A5FA',
+          800: '#0038FF',
+        },
+        'primary-light': {
+          200: '#FBE2E6',
+          800: '#FF006B',
         },
       },
       shadows: [

@@ -21,10 +21,19 @@ const BackgroundBlob = styled(Box)({
 
 export default function Home() {
   return (
-    <Stack position='relative' width={'100%'}>
-      <Stack alignItems={'center'} width={'100%'} marginTop={{lg: '100px'}}>
-        <Stack maxWidth={'891px'} alignItems={'center'}>
-          <Typography fontSize={{lg: 20}} textAlign={'center'} fontWeight={500}>
+    <Stack position='relative' width={'100%'} maxWidth={'100svw'}>
+      <Stack
+        alignItems={'center'}
+        width={{xs: 'auto', lg: '100%'}}
+        paddingX={{lg: '0px', xs: '16px'}}
+        marginTop={{lg: '100px', xs: '56px'}}
+      >
+        <Stack maxWidth={{lg: '891px', xs: 'none'}} alignItems={'center'}>
+          <Typography
+            fontSize={{lg: 20, xs: '14px'}}
+            textAlign={'center'}
+            fontWeight={500}
+          >
             <Typography
               component='span'
               fontSize={'inherit'}
@@ -96,7 +105,12 @@ export default function Home() {
           marginTop: '200px',
         }}
       >
-        <Stack direction='row' justifyContent={'space-between'}>
+        <Stack
+          direction={{xs: 'column', lg: 'row'}}
+          justifyContent={'space-between'}
+          alignItems={{lg: null, xs: 'center'}}
+          gap={{lg: null, xs: '36px'}}
+        >
           <Stack gap={'28px'}>
             <Typography
               sx={{
@@ -106,6 +120,7 @@ export default function Home() {
                 paddingX: '8px',
                 color: theme => theme.palette.blue[900],
                 maxWidth: 'fit-content',
+                fontSize: {lg: 16, xs: 12},
               }}
             >
               در این قرعه کشی، همه برنده اند.
@@ -114,7 +129,7 @@ export default function Home() {
               sx={{
                 color: theme => theme.palette['primary-light'][900],
                 fontWeight: 700,
-                fontSize: '36px',
+                fontSize: {xs: 16, lg: '36px'},
               }}
             >
               قرعه کشی های خفن و واقعی.
@@ -122,7 +137,7 @@ export default function Home() {
             <Typography
               sx={{
                 color: theme => theme.bdn.grey.g550,
-                fontSize: '24px',
+                fontSize: {xs: 14, lg: '24px'},
                 fontWeight: 500,
                 maxWidth: {lg: '680px'},
               }}
@@ -150,10 +165,12 @@ export default function Home() {
         </Stack>
 
         <Stack
-          direction='row-reverse'
+          direction={{xs: 'column', lg: 'row-reverse'}}
           justifyContent={'space-between'}
           marginTop={'166px'}
           position={'relative'}
+          alignItems={{lg: null, xs: 'center'}}
+          gap={{lg: null, xs: '36px'}}
         >
           <BackgroundBlob
             sx={{
@@ -175,6 +192,7 @@ export default function Home() {
                 paddingX: '8px',
                 color: theme => theme.palette.primary.main,
                 maxWidth: 'fit-content',
+                fontSize: {lg: 16, xs: 12},
               }}
             >
               بازی های هیجان انگیز
@@ -183,7 +201,7 @@ export default function Home() {
               sx={{
                 color: theme => theme.palette.blue[900],
                 fontWeight: 700,
-                fontSize: '36px',
+                fontSize: {xs: 16, lg: '36px'},
               }}
             >
               بازی کنید و برنده شوید.
@@ -191,7 +209,7 @@ export default function Home() {
             <Typography
               sx={{
                 color: theme => theme.bdn.grey.g550,
-                fontSize: '24px',
+                fontSize: {xs: 14, lg: '24px'},
                 fontWeight: 500,
                 maxWidth: {lg: '680px'},
               }}
@@ -219,9 +237,11 @@ export default function Home() {
         </Stack>
 
         <Stack
-          direction='row'
+          direction={{xs: 'column', lg: 'row'}}
           justifyContent={'space-between'}
           marginTop={'138px'}
+          alignItems={{lg: null, xs: 'center'}}
+          gap={{lg: null, xs: '36px'}}
         >
           <Stack gap={'28px'}>
             <Typography
@@ -232,6 +252,7 @@ export default function Home() {
                 paddingX: '8px',
                 color: theme => theme.palette.blue[900],
                 maxWidth: 'fit-content',
+                fontSize: {lg: 16, xs: 12},
               }}
             >
               چالش‌های جذاب و خاص
@@ -240,7 +261,7 @@ export default function Home() {
               sx={{
                 color: theme => theme.palette['primary-light'][900],
                 fontWeight: 700,
-                fontSize: '36px',
+                fontSize: {xs: 16, lg: '36px'},
               }}
             >
               هر روز چالش هارو انجام بده و امتیاز بگیر.
@@ -248,7 +269,7 @@ export default function Home() {
             <Typography
               sx={{
                 color: theme => theme.bdn.grey.g550,
-                fontSize: '24px',
+                fontSize: {xs: 14, lg: '24px'},
                 fontWeight: 500,
                 maxWidth: {lg: '680px'},
               }}
@@ -284,7 +305,7 @@ export default function Home() {
           paddingBottom: '40px',
           alignItems: 'center',
           color: theme => theme.bdn.grey.g25,
-          fontSize: 24,
+          fontSize: {lg: 24, xs: 16},
           position: 'relative',
         }}
         gap={'12px'}
@@ -297,6 +318,7 @@ export default function Home() {
             right: 0,
             top: -30,
             overflow: 'hidden',
+            display: {lg: 'block', xs: 'none'},
           }}
         >
           <Image
@@ -327,8 +349,8 @@ export default function Home() {
           endIcon={
             <ArrowBackIosIcon
               sx={{
-                width: '30px',
-                height: '30px',
+                width: {xs: '16px', lg: '30px'},
+                height: {xs: '16px', lg: '30px'},
               }}
             />
           }
@@ -344,37 +366,71 @@ export default function Home() {
 
       <Stack
         component={'footer'}
-        direction={'row'}
+        direction={{xs: 'column', lg: 'row'}}
         sx={{
           marginTop: '56px',
           backgroundColor: theme => theme.palette.secondary[50],
-          height: '181px',
-          alignItems: 'start',
+          height: {xs: 'auto', lg: '181px'},
+          alignItems: {xs: 'center', lg: 'start'},
           paddingTop: '46px',
+          paddingBottom: {lg: null, xs: '46px'},
           justifyContent: 'center',
         }}
-        gap={'55px'}
+        gap={{xs: '32px', lg: '55px'}}
       >
         <Stack gap={1}>
           <Stack direction={'row'} justifyContent={'space-between'}>
-            <Box display={{lg: 'flex'}} gap={1} alignItems={'center'}>
+            <Box display={'flex'} gap={1} alignItems={'center'}>
               <ImageBox src={LOGO_ADDRESS} height={42} />
               <Typography variant='24-bold' color='primary'>
                 بردینو
               </Typography>
             </Box>
-            <Link href={MAIN_APP.path}>
-              <LandingButton>شروع کن</LandingButton>
-            </Link>
+            <Box
+              sx={{
+                display: {lg: 'block', xs: 'none'},
+              }}
+            >
+              <Link href={MAIN_APP.path}>
+                <LandingButton>شروع کن</LandingButton>
+              </Link>
+            </Box>
           </Stack>
-          <Typography variant='16-regular' maxWidth={'330px'}>
+          <Typography
+            sx={{
+              fontSize: {xs: 14, lg: 16},
+            }}
+            maxWidth={'330px'}
+          >
             متن نمونه، مثال، معرفی و نمایش برای قرار دادن در قسمت هیرو پیج
             لندینگ
           </Typography>
+          <Box
+            sx={{
+              display: {xs: 'block', lg: 'none'},
+            }}
+          >
+            <Link href={MAIN_APP.path}>
+              <LandingButton>شروع کن</LandingButton>
+            </Link>
+          </Box>
         </Stack>
         <Stack>
-          <Typography>ارتباط با ما:</Typography>
-          <Typography marginTop={'20px'}>
+          <Typography
+            sx={{
+              fontSize: {xs: 14, lg: 16},
+              fontWeight: 500,
+            }}
+          >
+            ارتباط با ما:
+          </Typography>
+          <Typography
+            marginTop={{xs: '8px', lg: '20px'}}
+            sx={{
+              fontSize: {xs: 14, lg: 16},
+              fontWeight: 500,
+            }}
+          >
             ما را در شبکه های اجتماعی دنبال کنید:
           </Typography>
           <Stack

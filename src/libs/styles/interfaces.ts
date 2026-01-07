@@ -23,10 +23,12 @@ interface BdColorsPalette {
 }
 
 interface BdnGrey {
+  g25: string
   g50: string
   g100: string
   g200: string
   g500: string
+  g550: string
   g600: string
   g700: string
   g800: string
@@ -62,12 +64,14 @@ declare module '@mui/material/styles' {
     extra: ExtraColors
     'primary-light': Partial<BdColorsPalette>
     blue: Partial<BdColorsPalette>
+    'secondary-light': Partial<BdColorsPalette>
   }
 
   interface PaletteOptions {
     extra?: ExtraColors
     'primary-light'?: Partial<BdColorsPalette>
     blue?: Partial<BdColorsPalette>
+    'secondary-light'?: Partial<BdColorsPalette>
   }
 
   interface Theme {

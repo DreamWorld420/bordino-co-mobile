@@ -32,6 +32,7 @@ interface BdnGrey {
   g600: string
   g700: string
   g800: string
+  g900: string
 }
 
 type FontSize =

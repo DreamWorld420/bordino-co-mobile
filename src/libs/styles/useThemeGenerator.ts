@@ -32,6 +32,7 @@ const useDynamicTheme = ({direction = 'rtl'}: Props = {}) => {
           g600: '#353535',
           g700: '#374151',
           g800: '#1F2937',
+          g900: '#0C0C0C',
         },
       },
       direction,
@@ -55,10 +56,12 @@ const useDynamicTheme = ({direction = 'rtl'}: Props = {}) => {
           200: '#DEE6ED',
         },
       },
+
       shadows: [
         'none',
         '0px 1px 3px 0px rgba(16, 24, 40, 0.1)',
         '0px 12px 16px -4px #10182814',
+        '0px 1px 2.4px 0px #59545421',
         ...defaultTheme.shadows.slice(3),
       ] as Theme['shadows'],
     }

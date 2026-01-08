@@ -1,6 +1,6 @@
 'use client'
 
-import {MAIN_APP} from '@/constants/routes'
+import {APP_HOME} from '@/constants/routes'
 import LandingButton from '@/libs/components/atoms/LandingButton'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
@@ -46,7 +46,7 @@ export default function Home() {
             ماموریت ها امتیاز کسب کنند. این امتیازها را کاربر می‌تواند به بلیط
             قرعه کشی یا شانس چرخاندن گردونه تبدیل و جایزه دریافت کند.
           </Typography>
-          <Link href={MAIN_APP.path}>
+          <Link href={APP_HOME.path}>
             <LandingButton
               sx={{
                 maxWidth: 'fit-content',
@@ -391,7 +391,7 @@ export default function Home() {
                 display: {lg: 'block', xs: 'none'},
               }}
             >
-              <Link href={MAIN_APP.path}>
+              <Link href={APP_HOME.path}>
                 <LandingButton>شروع کن</LandingButton>
               </Link>
             </Box>
@@ -410,7 +410,7 @@ export default function Home() {
               display: {xs: 'block', lg: 'none'},
             }}
           >
-            <Link href={MAIN_APP.path}>
+            <Link href={APP_HOME.path}>
               <LandingButton>شروع کن</LandingButton>
             </Link>
           </Box>

@@ -24,7 +24,7 @@ function LandingLayout({children}: Readonly<Props>) {
 
 const PageWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== 'isTablet',
-})<{isTablet: boolean}>(() => ({
+})<{isTablet: boolean}>(({theme}) => ({
   // maxWidth: 1440,
   display: 'flex',
   flexDirection: 'column',
@@ -32,6 +32,13 @@ const PageWrapper = styled(Box, {
   // margin: 'auto',
   // marginBlock: isTablet ? theme.spacing(4) : theme.spacing(8),
   // width: '90%',
+
+  [theme.breakpoints.up('xs')]: {
+    paddingTop: 80,
+  },
+  [theme.breakpoints.up('lg')]: {
+    paddingTop: 104,
+  },
 }))
 
 export default memo(LandingLayout)

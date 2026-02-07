@@ -1,6 +1,6 @@
 'use client'
 
-import {APP_HOME} from '@/constants/routes'
+import {APP_HOME, MAIN_APP} from '@/constants/routes'
 import LandingButton from '@/libs/components/atoms/LandingButton'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
@@ -12,6 +12,7 @@ import Link from 'next/link'
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos'
 import ImageBox from '@/libs/components/ImageBox'
 import {LOGO_ADDRESS} from '@/constants/imagePaths'
+import useAuthStore from '@/libs/stores/authStore'
 
 const BackgroundBlob = styled(Box)({
   borderRadius: '50%',
@@ -20,6 +21,9 @@ const BackgroundBlob = styled(Box)({
 })
 
 export default function Home() {
+  const {isLoggedIn} = useAuthStore()
+  const redirectUrl = isLoggedIn ? MAIN_APP.path : APP_HOME.path
+
   return (
     <Stack position='relative' width={'100%'} maxWidth={'100svw'}>
       <Stack
@@ -46,7 +50,7 @@ export default function Home() {
             ماموریت ها امتیاز کسب کنند. این امتیازها را کاربر می‌تواند به بلیط
             قرعه کشی یا شانس چرخاندن گردونه تبدیل و جایزه دریافت کند.
           </Typography>
-          <Link href={APP_HOME.path}>
+          <Link href={redirectUrl}>
             <LandingButton
               sx={{
                 maxWidth: 'fit-content',
@@ -391,7 +395,7 @@ export default function Home() {
                 display: {lg: 'block', xs: 'none'},
               }}
             >
-              <Link href={APP_HOME.path}>
+              <Link href={redirectUrl}>
                 <LandingButton>شروع کن</LandingButton>
               </Link>
             </Box>
@@ -410,7 +414,7 @@ export default function Home() {
               display: {xs: 'block', lg: 'none'},
             }}
           >
-            <Link href={APP_HOME.path}>
+            <Link href={redirectUrl}>
               <LandingButton>شروع کن</LandingButton>
             </Link>
           </Box>

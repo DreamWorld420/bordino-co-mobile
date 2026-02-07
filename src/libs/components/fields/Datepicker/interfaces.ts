@@ -2,8 +2,7 @@ import type {DatePickerProps as DatePickerBaseProps} from '@libs/components/atom
 import type {FieldBaseProps} from '../interfaces'
 import type {FieldValues} from 'react-hook-form'
 export interface DatePickerProps<T extends FieldValues>
-  extends Omit<DatePickerBaseProps, 'onChange' | 'name'>,
-    FieldBaseProps<T> {
+  extends Omit<DatePickerBaseProps, 'onChange' | 'name'>, FieldBaseProps<T> {
   label?: string
   onOpen?: () => void
   onClose?: () => void

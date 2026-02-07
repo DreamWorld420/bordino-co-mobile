@@ -5,7 +5,7 @@ import Typography from '@libs/components/atoms/Typography'
 import styled from '@libs/styles/styled'
 import {memo, useCallback} from 'react'
 import BaseDrawer from '../BaseDrawer'
-// eslint-disable-next-line no-restricted-imports
+
 import Checkbox from '@mui/material/Checkbox'
 import type {Bank} from '@/api/wallet/types/getBanksType'
 import LinearProgress from '@libs/components/atoms/LinearProgress'

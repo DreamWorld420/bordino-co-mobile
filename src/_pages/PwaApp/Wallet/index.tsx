@@ -22,12 +22,9 @@ import {Navigation} from 'swiper/modules'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import useWallet from './useWallet'
 import {isoStringToString} from '@/libs/utils/date'
-import IconButton from '@/libs/components/atoms/IconButton'
-import ArrowBackIo from '@/libs/components/icons/components/ArrowBackIo'
-import Link from '@/libs/components/Link'
-import {MAIN_APP} from '@/constants/routes'
-import HomeIcon from '@/libs/components/icons/components/Home'
+
 import {QUESTION_ICON} from '@/constants/imagePaths'
+import Image from 'next/image'
 
 export default function Wallet() {
   const [metaData, setMetaData] = useState<WalletSchema>()
@@ -128,7 +125,11 @@ export default function Wallet() {
     const currentPoints = Number(pointsWallet?.current_points)
     const requiredPoints = Number(pointsWallet?.required_points)
     const remainingPoints = Number(pointsWallet?.remaining_points)
-    const expireDate = isoStringToString(pointsWallet?.expire_time, true, true)
+    const expireDate = isoStringToString(pointsWallet?.expire_time, true, false)
+      .split('/')
+      .slice(0, 2)
+      .join('.')
+
     const progressPercentage =
       requiredPoints > 0
         ? Math.min(100, (currentPoints / requiredPoints) * 100)
@@ -234,7 +235,7 @@ export default function Wallet() {
             </Box>
             <Typography variant='12-regular' color='text.primary' height={12}>
               امتیاز باقیمانده برای گرفتن بلیت : {remainingPoints}
-            </Typography>{' '}
+            </Typography>
             <Typography variant='12-regular' color='rgba(113, 113, 113, 1)'>
               تاریخ انقصا: {expireDate}
             </Typography>
@@ -283,31 +284,25 @@ export default function Wallet() {
         mx: 0,
         gap: 2,
       }}
+      rightAction={
+        <Box
+          display={'flex'}
+          alignItems={'center'}
+          gap={0.5}
+          sx={{cursor: 'pointer'}}
+          onClick={handleBack}
+        >
+          <Image
+            quality={100}
+            alt='back'
+            src={'/media/App/chevron-back.svg'}
+            height={16}
+            width={16}
+          />
+          <Typography variant='16-medium'>بازگشت</Typography>
+        </Box>
+      }
     >
-      <Box display={'flex'} justifyContent={'center'}>
-        {' '}
-        <HeaderWrapper>
-          <Box
-            display={'flex'}
-            alignItems={'center'}
-            gap={1}
-            sx={{cursor: 'pointer'}}
-            onClick={handleBack}
-          >
-            <ArrowBackIo sx={{rotate: '180deg'}} />
-            <Typography variant='14-medium'>بازگشت</Typography>
-          </Box>{' '}
-          <Box display={'flex'} gap={1.5}>
-            <Link href={MAIN_APP.path}>
-              <HomeIcon strokeColor='black' />
-            </Link>
-            <IconButton>
-              <ImageBox src={QUESTION_ICON} />
-            </IconButton>
-          </Box>
-        </HeaderWrapper>{' '}
-      </Box>
-
       <SwiperContainer>
         {concatWallets && concatWallets.length > 0 ? (
           <Swiper
@@ -478,7 +473,7 @@ const ProgressBar = styled(LinearProgress)(({theme}) => ({
   },
 }))
 
-const HeaderWrapper = styled(Box)(({theme}) => ({
+export const HeaderWrapper = styled(Box)(({theme}) => ({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',

@@ -13,7 +13,7 @@ import useDatePickerStyles from './datePickerStyles'
 import type {FieldValues} from 'react-hook-form'
 import {useController} from 'react-hook-form'
 import useFieldError from '../useFieldError'
-// eslint-disable-next-line no-restricted-imports
+
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined'
 
 type Props<T extends FieldValues> = Omit<DatePickerProps<T>, 'label'>

@@ -10,8 +10,9 @@ interface SingleChoiceOption extends BaseChoiceType {
   score: number
 }
 
-export interface SingleChoiceProps<V extends FieldValues>
-  extends FieldBaseProps<V> {
+export interface SingleChoiceProps<
+  V extends FieldValues,
+> extends FieldBaseProps<V> {
   options: SingleChoiceOption[]
 }
 
@@ -19,12 +20,15 @@ interface MultiChoiceOption extends BaseChoiceType {
   icon?: string
 }
 
-export interface MultiChoiceProps<V extends FieldValues>
-  extends FieldBaseProps<V> {
+export interface MultiChoiceProps<
+  V extends FieldValues,
+> extends FieldBaseProps<V> {
   options: MultiChoiceOption[]
 }
 
-export interface MultiPictureChoiceProps<V extends FieldValues>
-  extends Omit<FieldBaseProps<V>, 'label'> {
+export interface MultiPictureChoiceProps<V extends FieldValues> extends Omit<
+  FieldBaseProps<V>,
+  'label'
+> {
   options: {value: string; icon: string; color?: string}[]
 }

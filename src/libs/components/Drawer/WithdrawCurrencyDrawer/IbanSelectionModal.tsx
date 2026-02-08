@@ -6,7 +6,7 @@ import styled from '@libs/styles/styled'
 import {memo, useCallback} from 'react'
 import BaseDrawer from '../BaseDrawer'
 import type {BankAccount} from '@/api/wallet/types/getBankAccountsType'
-// eslint-disable-next-line no-restricted-imports
+
 import Radio from '@mui/material/Radio'
 
 interface Props {

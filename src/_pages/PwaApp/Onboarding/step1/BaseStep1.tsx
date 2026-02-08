@@ -10,14 +10,14 @@ import type {StepProps} from '@/libs/components/Stepper/LinearStepper/interfaces
 import type {Step1FormValue} from './form/validations'
 import type {GENDER} from './interfaces'
 import InputAdornment from '@/libs/components/atoms/InputAdornment'
-// eslint-disable-next-line no-restricted-imports
+
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined'
-// eslint-disable-next-line no-restricted-imports
+
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined'
 import Modal from '@/libs/components/atoms/Modal'
 import Button from '@libs/components/atoms/Button'
 import IconButton from '@libs/components/atoms/IconButton'
-// eslint-disable-next-line no-restricted-imports
+
 import CloseIcon from '@mui/icons-material/Close'
 
 interface Props extends Omit<StepProps, 'handleNext'> {

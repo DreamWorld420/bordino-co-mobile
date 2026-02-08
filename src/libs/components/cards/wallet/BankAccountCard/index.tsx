@@ -5,7 +5,7 @@ import IconButton from '@libs/components/atoms/IconButton'
 import ImageBox from '@/libs/components/ImageBox'
 import {memo, useCallback} from 'react'
 import useCopyToClipboard from '@/libs/uiHooks/copyToClipboard/useCopyToClipboard'
-// eslint-disable-next-line no-restricted-imports
+
 import ContentCopy from '@mui/icons-material/ContentCopy'
 
 interface Props {

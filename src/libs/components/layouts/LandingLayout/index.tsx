@@ -13,30 +13,32 @@ interface Props {
 function LandingLayout({children}: Readonly<Props>) {
   const {isTablet} = useDevice()
   return (
-    <>
+    <Box display='flex' flexDirection='column' minHeight='100svh'>
       <Navbar />
-      <Box display='flex' flexDirection='column' minHeight='100vh'>
-        <Box
-          component='main'
-          flexGrow={1}
-          sx={{paddingBottom: isTablet ? 7 : 'inherit'}}
-        >
-          <PageWrapper isTablet={isTablet}>{children}</PageWrapper>
-        </Box>
+      <Box component='main' flexGrow={1}>
+        <PageWrapper isTablet={isTablet}>{children}</PageWrapper>
       </Box>
-    </>
+    </Box>
   )
 }
 
 const PageWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== 'isTablet',
-})<{isTablet: boolean}>(({theme, isTablet}) => ({
-  maxWidth: 1440,
+})<{isTablet: boolean}>(({theme}) => ({
+  // maxWidth: 1440,
   display: 'flex',
   flexDirection: 'column',
-  margin: 'auto',
-  marginBlock: isTablet ? theme.spacing(4) : theme.spacing(8),
-  width: '90%',
+  alignItems: 'center',
+  // margin: 'auto',
+  // marginBlock: isTablet ? theme.spacing(4) : theme.spacing(8),
+  // width: '90%',
+
+  [theme.breakpoints.up('xs')]: {
+    paddingTop: 80,
+  },
+  [theme.breakpoints.up('lg')]: {
+    paddingTop: 104,
+  },
 }))
 
 export default memo(LandingLayout)

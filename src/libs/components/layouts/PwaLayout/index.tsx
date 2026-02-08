@@ -26,7 +26,8 @@ function PwaLayout({children}: Readonly<Props>) {
   )
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || process.env.NODE_ENV === 'development')
+      return
 
     const handleBeforeInstallPrompt = (e: any) => {
       e.preventDefault()

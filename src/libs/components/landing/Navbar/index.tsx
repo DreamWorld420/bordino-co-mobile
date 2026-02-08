@@ -4,7 +4,7 @@ import Toolbar from '@libs/components/atoms/Toolbar'
 import Button from '@libs/components/atoms/Button'
 import Typography from '@libs/components/atoms/Typography'
 import ImageBox from '@libs/components/ImageBox'
-import styled from '@libs/styles/styled'
+import styled, {useTheme} from '@libs/styles/styled'
 import {useCallback, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {APP_HOME, MAIN_APP} from '@/constants/routes'
@@ -21,6 +21,7 @@ import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import Link from 'next/link'
 import Divider from '@mui/material/Divider'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 const LandingButton = styled(Button)(() => ({
   borderRadius: 16,
@@ -52,6 +53,8 @@ export default function Navbar() {
     isLoggedIn ? push(MAIN_APP.path) : push(APP_HOME.path)
   }, [isLoggedIn, push])
   const [navbarIsOpen, setNavbarIsOpen] = useState(false)
+  const theme = useTheme()
+  const isLgSize = useMediaQuery(theme.breakpoints.up('lg'))
   const containerRef = useRef(null)
 
   const toggleNavbarOpen = () => {
@@ -127,11 +130,11 @@ export default function Navbar() {
         </AppBar>
 
         {/* desktop menu-expanded anchor */}
-        <Slide in={navbarIsOpen} container={containerRef.current}>
+        <Slide in={isLgSize && navbarIsOpen} container={containerRef.current}>
           <Stack
             direction={'row'}
             sx={{
-              display: {lg: 'block', xs: 'none'},
+              display: {lg: 'flex', xs: 'none'},
               paddingInlineStart: '85px',
               columnGap: '32px',
               paddingTop: '50px',
@@ -154,7 +157,11 @@ export default function Navbar() {
         </Slide>
 
         {/* mobile drawer */}
-        <Drawer anchor='left' open={navbarIsOpen} onClose={handleNavbarClose}>
+        <Drawer
+          anchor='left'
+          open={!isLgSize && navbarIsOpen}
+          onClose={handleNavbarClose}
+        >
           <Box
             sx={{
               width: '250px',
@@ -178,18 +185,31 @@ export default function Navbar() {
               </Box>
             </Stack>
             <Divider />
-            <List>
+            <List
+              sx={{
+                pt: '16px',
+                display: 'flex',
+                flexDirection: 'column',
+                rowGap: '32px',
+              }}
+            >
               {navItems.map(item => {
                 return (
-                  <ListItem key={item.content}>
+                  <ListItem key={item.content} sx={{p: 0}}>
                     <Link
                       href={item.href}
                       style={{
                         width: '100%',
+                        textDecoration: 'none',
                       }}
                     >
-                      <ListItemButton>
-                        <ListItemText primary={item.content} />
+                      <ListItemButton sx={{p: 0, paddingInlineStart: '8px'}}>
+                        <ListItemText
+                          sx={{
+                            color: theme => theme.bdn.grey.g900,
+                          }}
+                          primary={item.content}
+                        />
                       </ListItemButton>
                     </Link>
                   </ListItem>

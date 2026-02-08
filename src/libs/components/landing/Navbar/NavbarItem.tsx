@@ -9,7 +9,7 @@ export interface NavbarItemProps {
 
 const NavbarItem: React.FC<NavbarItemProps> = props => {
   return (
-    <Link href={props.href} passHref>
+    <Link href={props.href} passHref legacyBehavior>
       <Box
         component='a'
         sx={{

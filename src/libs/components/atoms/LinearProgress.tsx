@@ -1,6 +1,6 @@
 import LinearProgress, {
-  linearProgressClasses,
-} from '@mui/material/LinearProgress'
+	linearProgressClasses,
+} from "@mui/material/LinearProgress";
 
-export default LinearProgress
-export {linearProgressClasses}
+export default LinearProgress;
+export { linearProgressClasses };

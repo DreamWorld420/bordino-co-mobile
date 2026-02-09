@@ -1,2 +1,3 @@
-import RemoveIcon from '@mui/icons-material/Remove'
-export default RemoveIcon
+import RemoveIcon from "@mui/icons-material/Remove";
+
+export default RemoveIcon;

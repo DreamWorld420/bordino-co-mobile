@@ -1,25 +1,26 @@
-'use client'
-import {
-  createTheme,
-  ThemeProvider as MuiThemeProvider,
-} from '@mui/material/styles'
+"use client";
 
-import {type ReactNode, useMemo} from 'react'
-import Rtl from './Rtl'
-import useDynamicTheme from './useThemeGenerator'
-import {Fonts} from './Font'
+import { type ReactNode, useMemo } from "react";
+
+import { Fonts } from "./Font";
+import Rtl from "./Rtl";
+import useDynamicTheme from "./useThemeGenerator";
+import {
+	ThemeProvider as MuiThemeProvider,
+	createTheme,
+} from "@mui/material/styles";
 
 interface Props {
-  children: ReactNode
+	children: ReactNode;
 }
 
-export default function ThemeProvider({children}: Readonly<Props>) {
-  const dynamicTheme = useDynamicTheme()
-  const theme = useMemo(() => createTheme(dynamicTheme), [dynamicTheme])
-  return (
-    <Rtl>
-      <Fonts />
-      <MuiThemeProvider theme={theme}>{children}</MuiThemeProvider>
-    </Rtl>
-  )
+export default function ThemeProvider({ children }: Readonly<Props>) {
+	const dynamicTheme = useDynamicTheme();
+	const theme = useMemo(() => createTheme(dynamicTheme), [dynamicTheme]);
+	return (
+		<Rtl>
+			<Fonts />
+			<MuiThemeProvider theme={theme}>{children}</MuiThemeProvider>
+		</Rtl>
+	);
 }

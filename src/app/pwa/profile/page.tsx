@@ -1,6 +1,7 @@
-import Profile from '@/_pages/PwaApp/Profile'
-import React from 'react'
+import React from "react";
+
+import Profile from "@/_pages/PwaApp/Profile";
 
 export default function page() {
-  return <Profile />
+	return <Profile />;
 }

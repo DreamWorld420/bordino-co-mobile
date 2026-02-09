@@ -1,7 +1,7 @@
 import type {
-  OverridableComponent as MuiOverridableComponent,
-  OverridableTypeMap,
-} from '@mui/material/OverridableComponent'
+	OverridableComponent as MuiOverridableComponent,
+	OverridableTypeMap,
+} from "@mui/material/OverridableComponent";
 
 export type OverridableComponent<T extends OverridableTypeMap> =
-  MuiOverridableComponent<T>
+	MuiOverridableComponent<T>;

@@ -1,7 +1,7 @@
-import type {ResponseApiData} from '@/libs/http/interfaces'
+import type { ResponseApiData } from "@/libs/http/interfaces";
 
 interface UsageGoalResponse {
-  signup_reasons: string[]
+	signup_reasons: string[];
 }
 
-export type UsageGoaApiResponse = ResponseApiData<UsageGoalResponse>
+export type UsageGoaApiResponse = ResponseApiData<UsageGoalResponse>;

@@ -1,2 +1,3 @@
-import Stack from '@mui/material/Stack'
-export default Stack
+import Stack from "@mui/material/Stack";
+
+export default Stack;

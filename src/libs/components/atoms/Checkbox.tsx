@@ -1,2 +1,3 @@
-import Checkbox from '@mui/material/Checkbox'
-export default Checkbox
+import Checkbox from "@mui/material/Checkbox";
+
+export default Checkbox;

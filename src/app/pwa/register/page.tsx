@@ -1,6 +1,7 @@
-import Register from '@/_pages/PwaApp/Register'
-import React from 'react'
+import React from "react";
+
+import Register from "@/_pages/PwaApp/Register";
 
 export default function page() {
-  return <Register />
+	return <Register />;
 }

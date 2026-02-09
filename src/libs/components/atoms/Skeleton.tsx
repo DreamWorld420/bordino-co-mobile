@@ -1,3 +1,3 @@
-import Skeleton from '@mui/material/Skeleton'
+import Skeleton from "@mui/material/Skeleton";
 
-export default Skeleton
+export default Skeleton;

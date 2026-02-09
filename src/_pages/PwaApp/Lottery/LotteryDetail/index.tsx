@@ -1,35 +1,39 @@
-'use client'
-import useGetLotteryFullDetail from '@/api/lottery/hooks/useGetLotteryFullDetail'
-import Box from '@/libs/components/atoms/Box'
-import styled from '@/libs/styles/styled'
-import {useParams} from 'next/navigation'
-import React from 'react'
-import PwaAppPageLayout from '@/libs/components/layouts/PwaAppLayout'
-import LotteryDetailBanner from './LotteryDetailBanner'
+"use client";
+
+import React from "react";
+
+import { useParams } from "next/navigation";
+
+import LotteryDetailBanner from "./LotteryDetailBanner";
+
+import useGetLotteryFullDetail from "@/api/lottery/hooks/useGetLotteryFullDetail";
+import Box from "@/libs/components/atoms/Box";
+import PwaAppPageLayout from "@/libs/components/layouts/PwaAppLayout";
+import styled from "@/libs/styles/styled";
 
 export default function LotteryDetail() {
-  const {id} = useParams<{id: string}>()
-  const {data} = useGetLotteryFullDetail({
-    id,
-  })
+	const { id } = useParams<{ id: string }>();
+	const { data } = useGetLotteryFullDetail({
+		id,
+	});
 
-  if (!data) return null
+	if (!data) return null;
 
-  return (
-    <PwaAppPageLayout sx={{mx: 0}}>
-      <Wrapper>
-        <LotteryDetailBanner
-          name={data.name}
-          status={data.status}
-          totalPrize={data.total_prize_pool}
-        />
-      </Wrapper>
-    </PwaAppPageLayout>
-  )
+	return (
+		<PwaAppPageLayout sx={{ mx: 0 }}>
+			<Wrapper>
+				<LotteryDetailBanner
+					name={data.name}
+					status={data.status}
+					totalPrize={data.total_prize_pool}
+				/>
+			</Wrapper>
+		</PwaAppPageLayout>
+	);
 }
 
-const Wrapper = styled(Box)(({theme}) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(3),
-}))
+const Wrapper = styled(Box)(({ theme }) => ({
+	display: "flex",
+	flexDirection: "column",
+	gap: theme.spacing(3),
+}));

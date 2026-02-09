@@ -1,11 +1,11 @@
-import {create} from 'zustand'
+import { create } from "zustand";
 
 interface Props {
-  phone_number: string
-  setPhoneNumber: (phone_number: string) => void
+	phone_number: string;
+	setPhoneNumber: (phone_number: string) => void;
 }
 
-export const useRegisterPhoneNumberStore = create<Props>(set => ({
-  phone_number: '',
-  setPhoneNumber: (phone_number: string) => set({phone_number}),
-}))
+export const useRegisterPhoneNumberStore = create<Props>((set) => ({
+	phone_number: "",
+	setPhoneNumber: (phone_number: string) => set({ phone_number }),
+}));

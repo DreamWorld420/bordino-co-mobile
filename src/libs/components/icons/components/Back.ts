@@ -1,2 +1,3 @@
-import BackIcon from '@mui/icons-material/ArrowBack'
-export default BackIcon
+import BackIcon from "@mui/icons-material/ArrowBack";
+
+export default BackIcon;

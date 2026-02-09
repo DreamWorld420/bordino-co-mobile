@@ -1,5 +1,8 @@
-import Tooltip, {type TooltipProps, tooltipClasses} from '@mui/material/Tooltip'
+import Tooltip, {
+	type TooltipProps,
+	tooltipClasses,
+} from "@mui/material/Tooltip";
 
-export default Tooltip
+export default Tooltip;
 
-export {type TooltipProps, tooltipClasses}
+export { type TooltipProps, tooltipClasses };

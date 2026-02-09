@@ -1,5 +1,5 @@
-import Popper, {type PopperProps} from '@mui/material/Popper'
+import Popper, { type PopperProps } from "@mui/material/Popper";
 
-export {type PopperProps}
+export { type PopperProps };
 
-export default Popper
+export default Popper;

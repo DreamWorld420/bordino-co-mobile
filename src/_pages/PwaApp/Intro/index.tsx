@@ -1,14 +1,17 @@
-'use client'
-import {REGISTER} from '@/constants/routes'
-import {useRouter} from 'next/navigation'
-import {useEffect} from 'react'
+"use client";
+
+import { useEffect } from "react";
+
+import { useRouter } from "next/navigation";
+
+import { REGISTER } from "@/constants/routes";
 
 export default function Intro() {
-  const {push} = useRouter()
+	const { push } = useRouter();
 
-  useEffect(() => {
-    push(REGISTER.path)
-  }, [push])
+	useEffect(() => {
+		push(REGISTER.path);
+	}, [push]);
 
-  return null
+	return null;
 }

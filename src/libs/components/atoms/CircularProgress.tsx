@@ -1,2 +1,3 @@
-import CircularProgress from '@mui/material/CircularProgress'
-export default CircularProgress
+import CircularProgress from "@mui/material/CircularProgress";
+
+export default CircularProgress;

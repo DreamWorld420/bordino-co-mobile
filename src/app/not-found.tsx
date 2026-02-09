@@ -1,5 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export default function not_found() {
-  return <div>گشتم نبود نگرد نیست</div>
+	return <div>گشتم نبود نگرد نیست</div>;
 }

@@ -1,30 +1,30 @@
-import {useCallback} from 'react'
+import { useCallback } from "react";
 
-type ErrorCallback = (message: string | null) => void
+type ErrorCallback = (message: string | null) => void;
 
-let errorListeners: ErrorCallback[] = []
+let errorListeners: ErrorCallback[] = [];
 
 export const onError = (callback: ErrorCallback) => {
-  errorListeners.push(callback)
-}
+	errorListeners.push(callback);
+};
 
 export const offError = (callback: ErrorCallback) => {
-  errorListeners = errorListeners.filter(cb => cb !== callback)
-}
+	errorListeners = errorListeners.filter((cb) => cb !== callback);
+};
 
 export const emitError = (message: string | null) => {
-  errorListeners.forEach(callback => callback(message))
-}
+	errorListeners.forEach((callback) => callback(message));
+};
 
 export const useErrorListeners = () => {
-  const subscribe = useCallback((callback: ErrorCallback) => {
-    onError(callback)
-    return () => offError(callback)
-  }, [])
+	const subscribe = useCallback((callback: ErrorCallback) => {
+		onError(callback);
+		return () => offError(callback);
+	}, []);
 
-  const emit = useCallback((message: string | null) => {
-    emitError(message)
-  }, [])
+	const emit = useCallback((message: string | null) => {
+		emitError(message);
+	}, []);
 
-  return {subscribe, emit}
-}
+	return { subscribe, emit };
+};

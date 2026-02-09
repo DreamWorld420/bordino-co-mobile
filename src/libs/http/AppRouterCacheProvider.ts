@@ -1,3 +1,3 @@
-import {AppRouterCacheProvider as MuiAppRouterCacheProvider} from '@mui/material-nextjs/v15-appRouter'
+import { AppRouterCacheProvider as MuiAppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 
-export const AppRouterCacheProvider = MuiAppRouterCacheProvider
+export const AppRouterCacheProvider = MuiAppRouterCacheProvider;

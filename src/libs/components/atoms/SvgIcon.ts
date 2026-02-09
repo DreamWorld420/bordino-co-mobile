@@ -1,1 +1,1 @@
-export {default as SvgIcon, type SvgIconProps} from '@mui/material/SvgIcon'
+export { default as SvgIcon, type SvgIconProps } from "@mui/material/SvgIcon";

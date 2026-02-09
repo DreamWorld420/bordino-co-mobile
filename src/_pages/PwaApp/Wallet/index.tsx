@@ -310,10 +310,10 @@ export default function Wallet() {
 				{concatWallets && concatWallets.length > 0 ? (
 					<Swiper
 						modules={[Navigation]}
-						slidesPerView={1}
+						slidesPerView={1.1}
 						navigation={false}
-						style={{ padding: "0 16px" }}
-						spaceBetween={20}
+						centeredSlides
+						spaceBetween={8}
 						onSlideChange={(swiper) => setActiveSlideIndex(swiper.activeIndex)}
 					>
 						{concatWallets.map((card, index) => (

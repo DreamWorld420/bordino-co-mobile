@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 
 import Box from "@libs/components/atoms/Box";
 import Divider from "@libs/components/atoms/Divider";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { useQueryClient } from "@tanstack/react-query";
 
 import useExtractLotteries from "@/api/lottery/utils/useExtractLotteries";
@@ -249,17 +251,35 @@ export default function useWallet({
 			label: "حسابهای بانکی",
 			content: (
 				<Box display="flex" flexDirection="column" gap={2}>
-					<Box display="flex" flexDirection="column" gap={2}>
+					<Stack
+						direction="row-reverse"
+						alignItems="center"
+						justifyContent="space-between"
+					>
 						<Button
 							variant="outlined"
-							color="primary"
-							sx={{ placeSelf: "end" }}
+							color="secondary"
+							sx={{
+								placeSelf: "end",
+								fontSize: 12,
+								fontWeight: 500,
+								py: "4px",
+								px: "12px",
+							}}
 							endIcon={<AddIcon />}
 							onClick={handleAddBankAccountDrawerOpen}
 						>
 							حساب جدید
 						</Button>
-					</Box>
+						<Typography
+							sx={{
+								fontSize: 14,
+								color: (theme) => theme.bdn.grey.g525,
+							}}
+						>
+							حساب‌های شما
+						</Typography>
+					</Stack>
 					{bankAccountsData?.result?.results?.map((account, index, array) => (
 						<Fragment key={account.id}>
 							<BankAccountCard

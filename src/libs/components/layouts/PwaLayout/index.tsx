@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 
 import { EXCLUDE_PATHS, PWA_BOTTOM_NAVIGATION } from "./constants";
 import BottomNavigation from "@libs/components/BottomNavigation";
-import Navbar from "@libs/components/Navbar";
 import Box from "@libs/components/atoms/Box";
 import Button from "@libs/components/atoms/Button";
 import styled from "@libs/styles/styled";
@@ -73,7 +72,7 @@ function PwaLayout({ children }: Readonly<Props>) {
 		<Wrapper>
 			<link rel="manifest" href="/manifest.json" />
 			<PageWrapper>
-				{checkValidation && <Navbar />}
+				{/* {checkValidation && <Navbar />} */}
 				{children}
 
 				{showPopup && (

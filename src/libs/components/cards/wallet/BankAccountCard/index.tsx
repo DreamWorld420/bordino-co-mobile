@@ -1,12 +1,17 @@
-import { memo, useCallback } from "react";
+import { memo, useCallback, useState } from "react";
+
+import Image from "next/image";
 
 import Box from "@libs/components/atoms/Box";
 import IconButton from "@libs/components/atoms/IconButton";
 import Typography from "@libs/components/atoms/Typography";
 import styled from "@libs/styles/styled";
 import ContentCopy from "@mui/icons-material/ContentCopy";
+import Modal from "@mui/material/Modal";
+import Stack from "@mui/material/Stack";
 
-import ImageBox from "@/libs/components/ImageBox";
+import Button from "@/libs/components/atoms/Button";
+import Snackbar from "@/libs/components/atoms/Snackbar";
 import useCopyToClipboard from "@/libs/uiHooks/copyToClipboard/useCopyToClipboard";
 
 interface Props {
@@ -16,6 +21,8 @@ interface Props {
 	status: "valid" | "invalid" | "pending" | string;
 }
 
+const BANK_IMAGE_PLACEHOLDER = "/media/round-placeholder.png";
+
 function BankAccountCard({
 	bankName,
 	bankLogo,
@@ -23,12 +30,9 @@ function BankAccountCard({
 	status,
 }: Readonly<Props>) {
 	const { copyToClipboard } = useCopyToClipboard();
-
-	const handleCopyIban = useCallback(() => {
-		if (iban) {
-			copyToClipboard(iban);
-		}
-	}, [iban, copyToClipboard]);
+	const [bankImageSource, setBankImageSource] = useState(bankLogo);
+	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+	const [copySnackbarOpen, setCopySnackbarOpen] = useState(false);
 
 	const getStatusConfig = () => {
 		switch (status) {
@@ -55,6 +59,34 @@ function BankAccountCard({
 
 	const statusConfig = getStatusConfig();
 
+	const handleOpenDeleteModal = () => {
+		setDeleteModalOpen(true);
+	};
+
+	const handleCloseDeleteModal = () => {
+		setDeleteModalOpen(false);
+	};
+
+	const handleCloseCopySnackbar = () => {
+		setCopySnackbarOpen(false);
+	};
+
+	const handleOpenCopySnackbar = () => {
+		setCopySnackbarOpen(true);
+	};
+
+	const handleCopyIban = useCallback(() => {
+		if (iban) {
+			copyToClipboard(iban);
+			handleOpenCopySnackbar();
+		}
+	}, [iban, copyToClipboard]);
+
+	const onErrorBankImage = () => {
+		if (bankImageSource !== BANK_IMAGE_PLACEHOLDER)
+			setBankImageSource(BANK_IMAGE_PLACEHOLDER);
+	};
+
 	return (
 		<BankAccountCardWrapper>
 			<Box
@@ -62,6 +94,7 @@ function BankAccountCard({
 				alignItems="center"
 				flexDirection="row-reverse"
 				justifyContent="space-between"
+				height="fit-content"
 			>
 				<StatusTag
 					sx={{
@@ -75,19 +108,128 @@ function BankAccountCard({
 				<Box
 					display="flex"
 					alignItems="center"
-					gap={1}
+					gap={2}
 					justifyContent="flex-end"
+					flexDirection="row-reverse"
 				>
-					<Typography variant="14-medium" color="text.primary">
-						{bankName}
-					</Typography>
-					{bankLogo && (
-						<ImageBox
-							src={bankLogo}
+					<Stack direction="row" alignItems="center" gap={1}>
+						<Typography
+							variant="14-medium"
+							sx={{
+								color: (theme) => theme.bdn.grey.g650,
+							}}
+						>
+							{bankName}
+						</Typography>
+						<IconButton
+							sx={{
+								p: "2px",
+							}}
+							onClick={handleOpenDeleteModal}
+						>
+							<Image
+								src="/media/App/delete.svg"
+								alt="trash"
+								height={20}
+								width={20}
+							/>
+						</IconButton>
+
+						<Modal open={deleteModalOpen} onClose={handleCloseDeleteModal}>
+							<Stack
+								sx={{
+									bgcolor: "white",
+									borderRadius: "24px",
+									maxWidth: "300px",
+									minWidth: "300px",
+									position: "absolute",
+									top: "50%",
+									left: "50%",
+									transform: "translate(-50%, -50%)",
+									p: "18px",
+									gap: "16px",
+								}}
+							>
+								<Stack gap="8px">
+									<Typography
+										sx={{
+											fontSize: 14,
+											fontWeight: 500,
+											color: (theme) => theme.bdn.grey.g600,
+											textAlign: "center",
+										}}
+									>
+										آیا از حذف این بانک اطمینان دارید؟
+									</Typography>
+									<Stack
+										sx={{
+											bgcolor: (theme) => theme.bdn.grey.g25,
+											py: "4px",
+											px: "12px",
+											borderRadius: "8px",
+											gap: "4px",
+										}}
+									>
+										<Stack direction="row" alignItems="center" gap="8px">
+											{bankImageSource && (
+												<Image
+													src={bankImageSource}
+													alt={bankName}
+													height={16}
+													width={16}
+													onError={onErrorBankImage}
+												/>
+											)}
+											<Typography
+												sx={{
+													fontSize: 12,
+													fontWeight: 500,
+													lineHeight: "20px",
+													color: (theme) => theme.bdn.grey.g650,
+												}}
+											>
+												{bankName}
+											</Typography>
+										</Stack>
+										{iban && (
+											<Typography
+												sx={{
+													fontSize: 12,
+													lineHeight: "20px",
+													textAlign: "end",
+												}}
+											>
+												{iban.replace("IR", "IR ")}
+											</Typography>
+										)}
+									</Stack>
+								</Stack>
+								<Stack direction="row" justifyContent="center" gap="12px">
+									<DeleteModalButton
+										onClick={() => {
+											alert("pending api completion to integrate delete");
+										}}
+									>
+										تایید
+									</DeleteModalButton>
+									<DeleteModalButton
+										variant="outlined"
+										onClick={handleCloseDeleteModal}
+									>
+										بازگشت
+									</DeleteModalButton>
+								</Stack>
+							</Stack>
+						</Modal>
+					</Stack>
+
+					{bankImageSource && (
+						<Image
+							src={bankImageSource}
 							alt={bankName}
-							width={32}
-							height={32}
-							sx={{ borderRadius: "50%" }}
+							height={36}
+							width={36}
+							onError={onErrorBankImage}
 						/>
 					)}
 				</Box>
@@ -98,10 +240,15 @@ function BankAccountCard({
 					display="flex"
 					alignItems="center"
 					justifyContent="space-between"
-					mt={1.5}
+					p="12px"
 				>
-					<Typography variant="12-regular" color="text.primary">
-						{iban}
+					<Typography
+						variant="14-regular"
+						sx={{
+							color: (theme) => theme.bdn.grey.g650,
+						}}
+					>
+						{iban.replace("IR", "IR ")}
 					</Typography>
 					<IconButton
 						onClick={handleCopyIban}
@@ -114,6 +261,11 @@ function BankAccountCard({
 					>
 						<ContentCopy sx={{ fontSize: 18, color: "grey.600" }} />
 					</IconButton>
+					<Snackbar
+						open={copySnackbarOpen}
+						onClose={handleCloseCopySnackbar}
+						message="شماره شبا کپی شد."
+					/>
 				</Box>
 			)}
 		</BankAccountCardWrapper>
@@ -125,11 +277,12 @@ export default memo(BankAccountCard);
 const BankAccountCardWrapper = styled(Box)(({ theme }) => ({
 	display: "flex",
 	flexDirection: "column",
-	padding: theme.spacing(2),
+	padding: "12px",
 	borderRadius: theme.shape.borderRadius * 2,
-	backgroundColor: theme.palette.common.white,
+	backgroundColor: theme.bdn.grey.g25,
 	border: "1px solid",
 	borderColor: "#EEEEEE",
+	rowGap: "16px",
 }));
 
 const StatusTag = styled(Box)(({ theme }) => ({
@@ -139,4 +292,9 @@ const StatusTag = styled(Box)(({ theme }) => ({
 	alignItems: "center",
 	justifyContent: "center",
 	minWidth: "fit-content",
+}));
+
+const DeleteModalButton = styled(Button)(() => ({
+	borderRadius: "8px",
+	height: "32px",
 }));

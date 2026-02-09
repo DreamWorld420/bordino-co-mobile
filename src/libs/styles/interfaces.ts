@@ -30,8 +30,10 @@ interface BdnGrey {
 	g100: string;
 	g200: string;
 	g500: string;
+	g525: string;
 	g550: string;
 	g600: string;
+	g650: string;
 	g700: string;
 	g800: string;
 	g900: string;

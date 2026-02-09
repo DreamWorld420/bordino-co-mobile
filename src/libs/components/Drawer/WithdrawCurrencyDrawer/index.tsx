@@ -101,8 +101,8 @@ export default function WithdrawCurrencyDrawer({
 				titleVariant="20-bold"
 				sx={{
 					"& .MuiDrawer-paper": (theme) => ({
-						borderTopLeftRadius: theme.shape.borderRadius * 6,
-						borderTopRightRadius: theme.shape.borderRadius * 6,
+						borderTopLeftRadius: theme.shape.borderRadius * 8,
+						borderTopRightRadius: theme.shape.borderRadius * 8,
 					}),
 					...sx,
 				}}
@@ -118,13 +118,42 @@ export default function WithdrawCurrencyDrawer({
 					>
 						{/* Withdrawal Amount Field */}
 						<Box>
-							<TextField
-								form={form}
-								name="amount"
-								label="مبلغ برداشت (تومان)"
-								required
-								inputType="string"
-							/>
+							<Box
+								sx={{
+									position: "relative",
+								}}
+							>
+								<TextField
+									form={form}
+									name="amount"
+									label="مبلغ برداشت (تومان)"
+									required
+									inputType="string"
+									sx={{
+										borderRadius: "12px",
+									}}
+								/>
+								<Box
+									sx={{
+										cursor: "pointer",
+									}}
+									role="button"
+								>
+									<Typography
+										sx={{
+											position: "absolute",
+											top: -20,
+											right: 0,
+											color: (theme) => theme.palette.primary.main,
+											textDecoration: "underline",
+											fontSize: "12px",
+											lineHeight: "18px",
+										}}
+									>
+										برداشت موجودی
+									</Typography>
+								</Box>
+							</Box>
 							<Typography
 								variant="12-regular"
 								color="text.secondary"
@@ -150,6 +179,15 @@ export default function WithdrawCurrencyDrawer({
 								}}
 								onClick={() => setShowIbanSelection(true)}
 								sx={{
+									"& .MuiOutlinedInput-root": {
+										borderRadius: "12px",
+										"& fieldset": {
+											border: "1px solid #ADADAD",
+										},
+										"&:hover fieldset": {
+											border: "1px solid #ADADAD",
+										},
+									},
 									cursor: "pointer",
 									"& .MuiInputBase-input": {
 										cursor: "pointer",

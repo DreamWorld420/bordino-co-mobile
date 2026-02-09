@@ -17,10 +17,11 @@ export default function useOnboarding() {
 			const calculatedStep =
 				RegistrationStepEnum[
 					data?.result.registration_step as RegistrationStepName
-				] + 1;
-			if (calculatedStep >= 2 && calculatedStep <= 4) {
-				return 5;
-			}
+				];
+			// ] + 1;
+			// if (calculatedStep >= 2 && calculatedStep <= 4) {
+			// 	return 5;
+			// }
 			return calculatedStep;
 		} else {
 			return 1;
@@ -39,10 +40,11 @@ export default function useOnboarding() {
 		}
 	}, [extractCurrentStep, step]);
 	useEffect(() => {
-		if (step >= 2 && step <= 4) {
-			isManualStepRef.current = true;
-			setStep(5);
-		} else if (step > 7) {
+		// if (step >= 2 && step <= 4) {
+		// 	isManualStepRef.current = true;
+		// 	setStep(5);
+		// } else
+		if (step > 7) {
 			push(MAIN_APP.path);
 		}
 	}, [push, step]);
@@ -61,9 +63,9 @@ export default function useOnboarding() {
 		isManualStepRef.current = true;
 		setStep((prevStep) => {
 			const nextStep = prevStep + 1;
-			if (nextStep >= 2 && nextStep <= 4) {
-				return 5;
-			}
+			// if (nextStep >= 2 && nextStep <= 4) {
+			// 	return 5;
+			// }
 			return nextStep;
 		});
 	}, []);
@@ -71,9 +73,9 @@ export default function useOnboarding() {
 	const handlePrev = useCallback(() => {
 		setStep((prevStep) => {
 			const prevStepNum = prevStep - 1;
-			if (prevStepNum >= 2 && prevStepNum <= 4) {
-				return 1;
-			}
+			// if (prevStepNum >= 2 && prevStepNum <= 4) {
+			// 	return 1;
+			// }
 			return prevStepNum;
 		});
 	}, []);

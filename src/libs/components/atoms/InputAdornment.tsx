@@ -1,2 +1,3 @@
-import InputAdornment from '@mui/material/InputAdornment'
-export default InputAdornment
+import InputAdornment from "@mui/material/InputAdornment";
+
+export default InputAdornment;

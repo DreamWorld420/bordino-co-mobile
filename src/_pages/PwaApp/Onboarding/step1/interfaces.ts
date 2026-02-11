@@ -1,1 +1,1 @@
-export type GENDER = 'F' | 'M' | ''
+export type GENDER = "F" | "M" | "";

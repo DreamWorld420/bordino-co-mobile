@@ -1,36 +1,37 @@
-import {css, Global} from '@emotion/react'
-import {useMemo} from 'react'
+import { useMemo } from "react";
+
+import { Global, css } from "@emotion/react";
 
 export function Fonts() {
-  const fontFaces = useMemo(
-    () => [
-      {
-        fontWeight: 'bold',
-        files: {
-          ttf: '/fonts/bold.ttf',
-        },
-      },
-      {
-        fontWeight: 'medium',
-        files: {
-          ttf: '/fonts/medium.ttf',
-        },
-      },
-      {
-        fontWeight: 'normal',
-        files: {
-          ttf: '/fonts/regular.ttf',
-        },
-      },
-    ],
-    []
-  )
-  return (
-    <Global
-      styles={css`
-        ${fontFaces.map(
-          font =>
-            `
+	const fontFaces = useMemo(
+		() => [
+			{
+				fontWeight: "bold",
+				files: {
+					ttf: "/fonts/bold.ttf",
+				},
+			},
+			{
+				fontWeight: "medium",
+				files: {
+					ttf: "/fonts/medium.ttf",
+				},
+			},
+			{
+				fontWeight: "normal",
+				files: {
+					ttf: "/fonts/regular.ttf",
+				},
+			},
+		],
+		[],
+	);
+	return (
+		<Global
+			styles={css`
+				${fontFaces.map(
+					(font) =>
+						`
           @font-face {
             font-family: 'shabnam';
             font-style: normal;
@@ -39,12 +40,12 @@ export function Fonts() {
                  url(${font.files.ttf}) format('truetype')
           }
                 
-        `
-        )}
-        * {
-          font-family: 'shabnam', sans-serif;
-        }
-      `}
-    />
-  )
+        `,
+				)}
+				* {
+					font-family: "shabnam", sans-serif;
+				}
+			`}
+		/>
+	);
 }

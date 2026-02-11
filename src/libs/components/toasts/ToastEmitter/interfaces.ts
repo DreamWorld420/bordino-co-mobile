@@ -1,4 +1,4 @@
 export interface ToastEmitterProps {
-  message: string
-  duration?: number
+	message: string;
+	duration?: number;
 }

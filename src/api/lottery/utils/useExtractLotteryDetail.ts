@@ -1,14 +1,15 @@
-import useExtractLotteries from './useExtractLotteries'
-import useGetLotteryDetail from '../hooks/useGetLotteryDetail'
+import useExtractLotteries from "./useExtractLotteries";
+
+import useGetLotteryDetail from "@/api/lottery/hooks/useGetLotteryDetail";
 
 export default function useExtractLotteryDetail() {
-  const {activeLotteries} = useExtractLotteries()
+	const { activeLotteries } = useExtractLotteries();
 
-  const {data: lotteryDetail} = useGetLotteryDetail({
-    id: activeLotteries?.id,
-  })
+	const { data: lotteryDetail } = useGetLotteryDetail({
+		id: activeLotteries?.id,
+	});
 
-  return {
-    lotteryDetail,
-  }
+	return {
+		lotteryDetail,
+	};
 }

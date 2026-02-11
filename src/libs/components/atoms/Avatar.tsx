@@ -1,5 +1,5 @@
-import Avatar from '@mui/material/Avatar'
-import AvatarGroup from '@mui/material/AvatarGroup'
+import Avatar from "@mui/material/Avatar";
+import AvatarGroup from "@mui/material/AvatarGroup";
 
-export default Avatar
-export {AvatarGroup}
+export default Avatar;
+export { AvatarGroup };

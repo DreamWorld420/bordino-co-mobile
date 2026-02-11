@@ -1,9 +1,9 @@
-import type {ResponseApiData} from '@/libs/http/interfaces'
+import type { ResponseApiData } from "@/libs/http/interfaces";
 
 interface InterestSectionResponse {
-  favorite_categories: string[]
-  registration_step: string
+	favorite_categories: string[];
+	registration_step: string;
 }
 
 export type InterestSectionApiResponse =
-  ResponseApiData<InterestSectionResponse>
+	ResponseApiData<InterestSectionResponse>;

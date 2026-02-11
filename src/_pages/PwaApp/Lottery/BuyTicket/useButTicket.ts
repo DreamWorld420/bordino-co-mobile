@@ -1,120 +1,122 @@
-import useExtractLotteryDetail from '@/api/lottery/utils/useExtractLotteryDetail'
-import useExtractLotteryTickets from '@/api/lottery/utils/useExtractLotteryTickets'
-import {LOTTERY} from '@/api/urls'
-import useExtractWallets from '@/api/wallet/utils/useExtractWallets'
-import {TICKET_DETAIL, WALLET} from '@/constants/routes'
-import type {ResponseApiData} from '@/libs/http/interfaces'
-import useMutate from '@/libs/http/useMutate'
-import {addParamsToUrl} from '@/libs/utils/urls'
-import {useRouter} from 'next/navigation'
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { useRouter } from "next/navigation";
+
+import useExtractLotteryDetail from "@/api/lottery/utils/useExtractLotteryDetail";
+import useExtractLotteryTickets from "@/api/lottery/utils/useExtractLotteryTickets";
+import { LOTTERY } from "@/api/urls";
+import useExtractWallets from "@/api/wallet/utils/useExtractWallets";
+import { TICKET_DETAIL, WALLET } from "@/constants/routes";
+import type { ResponseApiData } from "@/libs/http/interfaces";
+import useMutate from "@/libs/http/useMutate";
+import { addParamsToUrl } from "@/libs/utils/urls";
 
 interface BuyTicketResponse {
-  id: string
+	id: string;
 }
 
 export default function useButTicket() {
-  const {push} = useRouter()
-  const {lotteryDetail} = useExtractLotteryDetail()
-  const {lotteryTickets} = useExtractLotteryTickets()
+	const { push } = useRouter();
+	const { lotteryDetail } = useExtractLotteryDetail();
+	const { lotteryTickets } = useExtractLotteryTickets();
 
-  const hasBall = useMemo(
-    () => lotteryTickets?.result.filter(item => item.numbers),
-    [lotteryTickets?.result]
-  )
+	const hasBall = useMemo(
+		() => lotteryTickets?.result.filter((item) => item.numbers),
+		[lotteryTickets?.result],
+	);
 
-  const [isSnackbarOpen, setIsSnackbarOpen] = useState(false)
-  const [selectedBalls, setSelectedBalls] = useState<number[]>([])
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const {tokenWalletData} = useExtractWallets()
-  const assignCount = hasBall?.length ?? 0
-  const ticketCount = lotteryTickets?.result.length ?? 0
-  const ticketPrice = Number(lotteryDetail?.result?.ticket_price) || 0
+	const [isSnackbarOpen, setIsSnackbarOpen] = useState(false);
+	const [selectedBalls, setSelectedBalls] = useState<number[]>([]);
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const { tokenWalletData } = useExtractWallets();
+	const assignCount = hasBall?.length ?? 0;
+	const ticketCount = lotteryTickets?.result.length ?? 0;
+	const ticketPrice = Number(lotteryDetail?.result?.ticket_price) || 0;
 
-  useEffect(() => {
-    setTimeout(() => {
-      if (ticketCount > 0 && ticketPrice > 0) {
-        const total = ticketCount * ticketPrice
-        if (total > Number(tokenWalletData?.amount)) {
-          setIsSnackbarOpen(true)
-        }
-      }
-    }, 1000)
-  }, [ticketCount, ticketPrice, tokenWalletData?.amount])
+	useEffect(() => {
+		setTimeout(() => {
+			if (ticketCount > 0 && ticketPrice > 0) {
+				const total = ticketCount * ticketPrice;
+				if (total > Number(tokenWalletData?.amount)) {
+					setIsSnackbarOpen(true);
+				}
+			}
+		}, 1000);
+	}, [ticketCount, ticketPrice, tokenWalletData?.amount]);
 
-  const handleCloseSnackbar = useCallback(() => {
-    push(WALLET.path)
-    setIsSnackbarOpen(false)
-  }, [push])
+	const handleCloseSnackbar = useCallback(() => {
+		push(WALLET.path);
+		setIsSnackbarOpen(false);
+	}, [push]);
 
-  const handleBallClick = useCallback(
-    (num: number) => {
-      if (selectedBalls.includes(num)) {
-        setSelectedBalls(selectedBalls.filter(n => n !== num))
-      } else if (selectedBalls.length < 6) {
-        setSelectedBalls([...selectedBalls, num])
-      }
-    },
-    [selectedBalls]
-  )
+	const handleBallClick = useCallback(
+		(num: number) => {
+			if (selectedBalls.includes(num)) {
+				setSelectedBalls(selectedBalls.filter((n) => n !== num));
+			} else if (selectedBalls.length < 6) {
+				setSelectedBalls([...selectedBalls, num]);
+			}
+		},
+		[selectedBalls],
+	);
 
-  const handleButTicketSuccess = useCallback(
-    (data: ResponseApiData<BuyTicketResponse>) => {
-      push(
-        addParamsToUrl(TICKET_DETAIL.path, {
-          id: data.result.id,
-        })
-      )
-    },
-    [push]
-  )
+	const handleButTicketSuccess = useCallback(
+		(data: ResponseApiData<BuyTicketResponse>) => {
+			push(
+				addParamsToUrl(TICKET_DETAIL.path, {
+					id: data.result.id,
+				}),
+			);
+		},
+		[push],
+	);
 
-  const {submitHandler, isSending} = useMutate<
-    ResponseApiData<BuyTicketResponse>,
-    {numbers: number[]}
-  >({
-    url: LOTTERY.BUY_TICKET_NUMBERS,
-    method: 'PATCH',
-    onSuccess: handleButTicketSuccess,
-  })
+	const { submitHandler, isSending } = useMutate<
+		ResponseApiData<BuyTicketResponse>,
+		{ numbers: number[] }
+	>({
+		url: LOTTERY.BUY_TICKET_NUMBERS,
+		method: "PATCH",
+		onSuccess: handleButTicketSuccess,
+	});
 
-  const handleSubmit = useCallback(() => {
-    submitHandler({numbers: selectedBalls})
-  }, [selectedBalls, submitHandler])
+	const handleSubmit = useCallback(() => {
+		submitHandler({ numbers: selectedBalls });
+	}, [selectedBalls, submitHandler]);
 
-  const handleOpenModal = () => {
-    setIsModalOpen(true)
-  }
+	const handleOpenModal = () => {
+		setIsModalOpen(true);
+	};
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false)
-  }
+	const handleCloseModal = () => {
+		setIsModalOpen(false);
+	};
 
-  const handleBack = () => {
-    push(WALLET.path)
-  }
+	const handleBack = () => {
+		push(WALLET.path);
+	};
 
-  const submitButtonText = useMemo(() => {
-    if (ticketCount > 1 && assignCount < ticketCount) {
-      return `ثبت بلیت بعدی ${assignCount + 1}/${ticketCount}`
-    }
-    return 'ثبت بلیت'
-  }, [ticketCount, assignCount])
+	const submitButtonText = useMemo(() => {
+		if (ticketCount > 1 && assignCount < ticketCount) {
+			return `ثبت بلیت بعدی ${assignCount + 1}/${ticketCount}`;
+		}
+		return "ثبت بلیت";
+	}, [ticketCount, assignCount]);
 
-  return {
-    isSnackbarOpen,
-    handleCloseSnackbar,
-    handleBallClick,
-    handleSubmit,
-    push,
-    isSubmitting: isSending,
-    setSelectedBalls,
-    selectedBalls,
-    handleOpenModal,
-    handleCloseModal,
-    isModalOpen,
-    handleBack,
-    submitButtonText,
-    lotteryTickets,
-  }
+	return {
+		isSnackbarOpen,
+		handleCloseSnackbar,
+		handleBallClick,
+		handleSubmit,
+		push,
+		isSubmitting: isSending,
+		setSelectedBalls,
+		selectedBalls,
+		handleOpenModal,
+		handleCloseModal,
+		isModalOpen,
+		handleBack,
+		submitButtonText,
+		lotteryTickets,
+	};
 }

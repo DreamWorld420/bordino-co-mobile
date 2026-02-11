@@ -1,15 +1,15 @@
-import {WALLET} from '@/api/urls'
-import type {ExtendableOptions} from '@/libs/http/interfaces'
-import useQuery from '@/libs/http/query'
-import type {BanksApiResponse} from '../types/getBanksType'
+import { WALLET } from "@/api/urls";
+import type { BanksApiResponse } from "@/api/wallet/types/getBanksType";
+import type { ExtendableOptions } from "@/libs/http/interfaces";
+import useQuery from "@/libs/http/query";
 
 export default function useGetBanks(
-  props: ExtendableOptions<BanksApiResponse> = {}
+	props: ExtendableOptions<BanksApiResponse> = {},
 ) {
-  const {data, isLoading, error, refetch} = useQuery<BanksApiResponse>({
-    url: WALLET.GET_BANKS,
-    headers: true,
-    ...props,
-  })
-  return {data, isLoading, error, refetch}
+	const { data, isLoading, error, refetch } = useQuery<BanksApiResponse>({
+		url: WALLET.GET_BANKS,
+		headers: true,
+		...props,
+	});
+	return { data, isLoading, error, refetch };
 }

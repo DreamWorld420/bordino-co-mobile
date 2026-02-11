@@ -1,6 +1,7 @@
-import SendOtp from '@/_pages/PwaApp/Otp'
-import React from 'react'
+import React from "react";
+
+import SendOtp from "@/_pages/PwaApp/Otp";
 
 export default function page() {
-  return <SendOtp />
+	return <SendOtp />;
 }

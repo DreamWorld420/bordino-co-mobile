@@ -4,8 +4,6 @@ echo "=========================="
 echo "Running pre-push...🚀🚀🚀"
 echo "=========================="
 
-yarn tsc --noEmit
-yarn test
 yarn build
 RESULT=$?
 

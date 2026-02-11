@@ -23,7 +23,9 @@
       "@/*": ["./src/*"],
       "@libs/*": ["./src/libs/*"],
       "@pages/*": ["./src/_pages/*"],
-      "@api/*": ["./src/api/*"]
+      "@api/*": ["./src/api/*"],
+			"@/public/*": ["./public/*"]
+
     }
   },
   "include": [

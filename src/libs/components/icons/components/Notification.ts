@@ -1,2 +1,3 @@
-import NotificationIcon from '@mui/icons-material/NotificationsNoneOutlined'
-export default NotificationIcon
+import NotificationIcon from "@mui/icons-material/NotificationsNoneOutlined";
+
+export default NotificationIcon;

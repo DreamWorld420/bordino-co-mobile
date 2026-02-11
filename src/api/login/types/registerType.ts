@@ -1,14 +1,14 @@
-import type {ResponseApiData} from '@/libs/http/interfaces'
+import type { ResponseApiData } from "@/libs/http/interfaces";
 
 export enum RegistrationType {
-  isRegisteredBefore = 0,
-  isNewUser = 1,
+	isRegisteredBefore = 0,
+	isNewUser = 1,
 }
 
 interface RegisterResponse {
-  status: RegistrationType
-  message: string
-  next_step_url: string
+	status: RegistrationType;
+	message: string;
+	next_step_url: string;
 }
 
-export type RegisterApiDataResponse = ResponseApiData<RegisterResponse>
+export type RegisterApiDataResponse = ResponseApiData<RegisterResponse>;

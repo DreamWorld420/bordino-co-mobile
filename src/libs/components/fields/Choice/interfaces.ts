@@ -1,34 +1,35 @@
-import type {FieldValues} from 'react-hook-form'
-import type {FieldBaseProps} from '@libs/components/fields/interfaces'
+import type { FieldValues } from "react-hook-form";
+
+import type { FieldBaseProps } from "@libs/components/fields/interfaces";
 
 interface BaseChoiceType {
-  label: string
-  value: string
+	label: string;
+	value: string;
 }
 
 interface SingleChoiceOption extends BaseChoiceType {
-  score: number
+	score: number;
 }
 
 export interface SingleChoiceProps<
-  V extends FieldValues,
+	V extends FieldValues,
 > extends FieldBaseProps<V> {
-  options: SingleChoiceOption[]
+	options: SingleChoiceOption[];
 }
 
 interface MultiChoiceOption extends BaseChoiceType {
-  icon?: string
+	icon?: string;
 }
 
 export interface MultiChoiceProps<
-  V extends FieldValues,
+	V extends FieldValues,
 > extends FieldBaseProps<V> {
-  options: MultiChoiceOption[]
+	options: MultiChoiceOption[];
 }
 
 export interface MultiPictureChoiceProps<V extends FieldValues> extends Omit<
-  FieldBaseProps<V>,
-  'label'
+	FieldBaseProps<V>,
+	"label"
 > {
-  options: {value: string; icon: string; color?: string}[]
+	options: { value: string; icon: string; color?: string }[];
 }

@@ -56,6 +56,7 @@ export default function useOnboarding() {
 		if (!error && !data) {
 			return true;
 		}
+		if (!(data?.result.birthdate && data.result.username)) return true;
 		return false;
 	}, [data, error]);
 
@@ -63,9 +64,9 @@ export default function useOnboarding() {
 		isManualStepRef.current = true;
 		setStep((prevStep) => {
 			const nextStep = prevStep + 1;
-			// if (nextStep >= 2 && nextStep <= 4) {
-			// 	return 5;
-			// }
+			if (nextStep >= 2 && nextStep <= 4) {
+				return 5;
+			}
 			return nextStep;
 		});
 	}, []);
@@ -73,9 +74,9 @@ export default function useOnboarding() {
 	const handlePrev = useCallback(() => {
 		setStep((prevStep) => {
 			const prevStepNum = prevStep - 1;
-			// if (prevStepNum >= 2 && prevStepNum <= 4) {
-			// 	return 1;
-			// }
+			if (prevStepNum >= 2 && prevStepNum <= 4) {
+				return 1;
+			}
 			return prevStepNum;
 		});
 	}, []);

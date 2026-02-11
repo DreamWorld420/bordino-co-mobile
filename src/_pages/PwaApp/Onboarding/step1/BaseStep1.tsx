@@ -141,10 +141,10 @@ export default function BaseStep1({
 				onClose={handleWelcomeDialogClose}
 				sx={{
 					"& .MuiDialog-paper": {
-						borderRadius: "16px",
+						borderRadius: "24px",
 						padding: 0,
-						maxWidth: "400px",
-						width: "90%",
+						maxWidth: "300px",
+						width: "300px",
 					},
 				}}
 			>
@@ -163,39 +163,51 @@ export default function BaseStep1({
 						onClick={handleWelcomeDialogClose}
 						sx={{
 							position: "absolute",
-							top: 8,
-							right: 8,
+							top: 16,
+							right: 14,
 						}}
 					>
 						<CloseIcon />
 					</IconButton>
-					<Typography variant="20-bold">بوردینو</Typography>
-					<EmojiEventsOutlinedIcon
-						sx={{
-							fontSize: 24,
-							color: "#FFA721",
-						}}
-					/>
-					<Box display="flex" flexDirection="column" alignItems="center">
-						<Typography variant="16-bold" color="primary.main">
-							{username}
-						</Typography>
-						<Typography variant="16-regular" textAlign="center">
-							به بردینو خوش آمدی!
-						</Typography>
-						<Typography
-							variant="16-regular"
-							textAlign="center"
-							color="primary.main"
-						>
-							۵۰ امتیاز هدیه گرفتی!
+					<Typography variant="14-bold">بوردینو</Typography>
+
+					<Box
+						display="flex"
+						flexDirection="column"
+						alignItems="center"
+						gap={0.5}
+					>
+						<EmojiEventsOutlinedIcon
+							sx={{
+								fontSize: 24,
+								color: "#FFA721",
+							}}
+						/>
+						<Typography variant="14-regular" textAlign="center">
+							&quot;
+							<Typography
+								variant="14-regular"
+								color="primary.main"
+								component="span"
+							>
+								{username}
+							</Typography>
+							&quot;&nbsp;به بردینو خوش آمدی!
+							<Typography
+								variant="14-regular"
+								textAlign="center"
+								// color="primary.main"
+								component="p"
+							>
+								۵۰ امتیاز هدیه گرفتی!
+							</Typography>
 						</Typography>
 					</Box>
 					<Button
 						variant="contained"
 						fullWidth
 						onClick={handleWelcomeDialogClose}
-						sx={{ borderRadius: "12px", mt: 2, py: "12px" }}
+						sx={{ borderRadius: "16px", py: "12px", fontWeight: 700 }}
 					>
 						بزن بریم!
 					</Button>

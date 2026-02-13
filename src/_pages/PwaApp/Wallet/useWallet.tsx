@@ -274,7 +274,7 @@ export default function useWallet({
 						<Typography
 							sx={{
 								fontSize: 14,
-								color: (theme) => theme.bdn.grey.g525,
+								color: (theme) => theme.bdn?.grey.g525,
 							}}
 						>
 							حساب‌های شما

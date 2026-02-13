@@ -26,7 +26,7 @@ const NavbarItem: React.FC<NavbarItemProps> = (props) => {
 			>
 				<Typography
 					sx={{
-						color: (theme) => theme.bdn.grey.g900,
+						color: (theme) => theme.bdn?.grey.g900,
 						fontWeight: 500,
 						fontSize: 18,
 					}}

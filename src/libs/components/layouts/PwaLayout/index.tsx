@@ -70,7 +70,6 @@ function PwaLayout({ children }: Readonly<Props>) {
 
 	return (
 		<Wrapper>
-			<link rel="manifest" href="/manifest.json" />
 			<PageWrapper>
 				{/* {checkValidation && <Navbar />} */}
 				{children}

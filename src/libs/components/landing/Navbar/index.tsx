@@ -105,7 +105,7 @@ export default function Navbar() {
 										fill: (theme) =>
 											navbarIsOpen
 												? theme.palette.primary.main
-												: theme.bdn.grey.g600,
+												: theme.bdn?.grey.g600,
 									}}
 								/>
 							</Box>
@@ -211,7 +211,7 @@ export default function Navbar() {
 											<ListItemButton sx={{ p: 0, paddingInlineStart: "8px" }}>
 												<ListItemText
 													sx={{
-														color: (theme) => theme.bdn.grey.g900,
+														color: (theme) => theme.bdn?.grey.g900,
 													}}
 													primary={item.content}
 												/>

@@ -143,7 +143,7 @@ export default function Home() {
 						</Typography>
 						<Typography
 							sx={{
-								color: (theme) => theme.bdn.grey.g550,
+								color: (theme) => theme.bdn?.grey.g550,
 								fontSize: { xs: 14, lg: "24px" },
 								fontWeight: 500,
 								maxWidth: { lg: "680px" },
@@ -215,7 +215,7 @@ export default function Home() {
 						</Typography>
 						<Typography
 							sx={{
-								color: (theme) => theme.bdn.grey.g550,
+								color: (theme) => theme.bdn?.grey.g550,
 								fontSize: { xs: 14, lg: "24px" },
 								fontWeight: 500,
 								maxWidth: { lg: "680px" },
@@ -276,7 +276,7 @@ export default function Home() {
 						</Typography>
 						<Typography
 							sx={{
-								color: (theme) => theme.bdn.grey.g550,
+								color: (theme) => theme.bdn?.grey.g550,
 								fontSize: { xs: 14, lg: "24px" },
 								fontWeight: 500,
 								maxWidth: { lg: "680px" },
@@ -312,7 +312,7 @@ export default function Home() {
 					paddingTop: "32px",
 					paddingBottom: "40px",
 					alignItems: "center",
-					color: (theme) => theme.bdn.grey.g25,
+					color: (theme) => theme.bdn?.grey.g25,
 					fontSize: { lg: 24, xs: 16 },
 					position: "relative",
 				}}

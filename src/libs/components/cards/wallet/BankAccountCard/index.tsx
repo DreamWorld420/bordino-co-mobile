@@ -116,7 +116,7 @@ function BankAccountCard({
 						<Typography
 							variant="14-medium"
 							sx={{
-								color: (theme) => theme.bdn.grey.g650,
+								color: (theme) => theme.bdn?.grey.g650,
 							}}
 						>
 							{bankName}
@@ -155,7 +155,7 @@ function BankAccountCard({
 										sx={{
 											fontSize: 14,
 											fontWeight: 500,
-											color: (theme) => theme.bdn.grey.g600,
+											color: (theme) => theme.bdn?.grey.g600,
 											textAlign: "center",
 										}}
 									>
@@ -163,7 +163,7 @@ function BankAccountCard({
 									</Typography>
 									<Stack
 										sx={{
-											bgcolor: (theme) => theme.bdn.grey.g25,
+											bgcolor: (theme) => theme.bdn?.grey.g25,
 											py: "4px",
 											px: "12px",
 											borderRadius: "8px",
@@ -185,7 +185,7 @@ function BankAccountCard({
 													fontSize: 12,
 													fontWeight: 500,
 													lineHeight: "20px",
-													color: (theme) => theme.bdn.grey.g650,
+													color: (theme) => theme.bdn?.grey.g650,
 												}}
 											>
 												{bankName}
@@ -245,7 +245,7 @@ function BankAccountCard({
 					<Typography
 						variant="14-regular"
 						sx={{
-							color: (theme) => theme.bdn.grey.g650,
+							color: (theme) => theme.bdn?.grey.g650,
 						}}
 					>
 						{iban.replace("IR", "IR ")}
@@ -279,7 +279,7 @@ const BankAccountCardWrapper = styled(Box)(({ theme }) => ({
 	flexDirection: "column",
 	padding: "12px",
 	borderRadius: theme.shape.borderRadius * 2,
-	backgroundColor: theme.bdn.grey.g25,
+	backgroundColor: theme.bdn?.grey.g25,
 	border: "1px solid",
 	borderColor: "#EEEEEE",
 	rowGap: "16px",

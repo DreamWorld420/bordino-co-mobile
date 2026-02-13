@@ -80,13 +80,13 @@ declare module "@mui/material/styles" {
 	}
 
 	interface Theme {
-		bdn: {
+		bdn?: {
 			grey: BdnGrey;
 		};
 	}
 
 	interface ThemeOptions {
-		bdn: {
+		bdn?: {
 			grey: Partial<BdnGrey>;
 		};
 	}

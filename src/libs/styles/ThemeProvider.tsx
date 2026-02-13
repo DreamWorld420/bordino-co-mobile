@@ -7,20 +7,25 @@ import Rtl from "./Rtl";
 import useDynamicTheme from "./useThemeGenerator";
 import {
 	ThemeProvider as MuiThemeProvider,
+	type Theme,
 	createTheme,
 } from "@mui/material/styles";
 
 interface Props {
 	children: ReactNode;
+	theme?: Theme;
 }
 
-export default function ThemeProvider({ children }: Readonly<Props>) {
+export default function ThemeProvider({ children, theme }: Readonly<Props>) {
 	const dynamicTheme = useDynamicTheme();
-	const theme = useMemo(() => createTheme(dynamicTheme), [dynamicTheme]);
+	const selectedTheme = useMemo(
+		() => theme ?? createTheme(dynamicTheme),
+		[dynamicTheme, theme],
+	);
 	return (
 		<Rtl>
 			<Fonts />
-			<MuiThemeProvider theme={theme}>{children}</MuiThemeProvider>
+			<MuiThemeProvider theme={selectedTheme}>{children}</MuiThemeProvider>
 		</Rtl>
 	);
 }

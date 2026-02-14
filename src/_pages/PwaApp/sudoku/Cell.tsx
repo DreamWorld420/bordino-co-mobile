@@ -1,9 +1,10 @@
 import React from "react";
 
-import { CellButton } from "./styles";
+import { CellButton, NoteGrid, NoteNumber } from "./styles";
 
 import { type CellMeta } from "@/libs/hooks/useSudoku";
-import type { Index } from "@/libs/utils/sudoku-generation";
+import type { CellValue } from "@/libs/utils/sudoku-generation";
+import { type Index, range } from "@/libs/utils/sudoku-generation";
 import {
 	ControlNumberColor,
 	DeepOrange200,
@@ -45,7 +46,17 @@ export function Cell({
 
 	return (
 		<CellButton onClick={onClick} style={{ backgroundColor, color }}>
-			{value || ""}
+			{notes ? (
+				<NoteGrid>
+					{range(9).map((i) => (
+						<NoteNumber key={i}>
+							{notes.has((i + 1) as CellValue) ? i + 1 : ""}
+						</NoteNumber>
+					))}
+				</NoteGrid>
+			) : (
+				value || ""
+			)}
 		</CellButton>
 	);
 }
